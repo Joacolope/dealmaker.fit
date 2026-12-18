@@ -98,6 +98,12 @@ html, body { font-optical-sizing: auto; margin: 0; background: var(--banda); col
 .dimensiones div { padding: 10px 12px; border-radius: 12px; background: var(--banda); }
 .dimensiones b { display: block; font-size: 16px; }
 .dimensiones span { color: var(--sec); }
+.dimensiones.compacta { gap: 5px; }
+.dimensiones.compacta div { padding: 6px 12px; }
+.medida { margin: 10px 0 12px; padding: 10px 12px 10px 15px; border-radius: 12px; background: var(--banda); box-shadow: inset 4px 0 0 var(--acento); }
+.medida small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sec); }
+.medida span { font-weight: 600; }
+.guion { font-style: normal; line-height: 1.45; }
 
 /* Mapa de etapas */
 .mapa { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }

@@ -19,6 +19,8 @@
     if (b.cita) return '<p class="cita">' + esc(b.cita) + '</p>';
     if (b.cadena) return '<div class="cadena">' + b.cadena.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<i aria-hidden="true">→</i>') + '</div>';
     if (b.preguntas) return '<ol class="preguntas">' + b.preguntas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    if (b.medida) return '<div class="medida"><small>Cómo se mide</small><span>' + esc(b.medida) + '</span></div>';
+    if (b.guion) return '<p class="cita guion">' + b.guion.map(esc).join('<br>') + '</p>';
     if (b.sub) return '<h3 class="sub">' + esc(b.sub) + '</h3>';
     if (b.sub2) return '<h4 class="sub2">' + esc(b.sub2) + '</h4>';
     if (b.dimensiones) return '<div class="dimensiones">' + b.dimensiones.map(function (d, i) {
@@ -109,9 +111,21 @@
     S.push({ id: cual + '-como', indice: 'Cómo se ve', sub: true, mini: mini, partes: [titulo('Cómo se ve', 'Etapa 0' + e.n)].concat(bloques(e.comoSeVe)) });
     S.push({ id: cual + '-problema', indice: 'Su problema principal', sub: true, mini: mini, partes: [titulo('Su problema principal', 'Etapa 0' + e.n)]
       .concat(bloques(e.problema)).concat(['<div class="foco"><small>Su prioridad</small><b>' + esc(e.prioridad) + '</b></div>']).concat(bloques(e.prioridadBloques)) });
+    // El funnel de Instagram va una sola vez por documento: en la etapa de hoy, antes de "Qué trabajar"
+    if (cual === 'hoy') {
+      var F = window.FUNNEL;
+      S.push({ id: 'funnel', indice: 'El funnel de Instagram', sub: true, mini: mini, partes: [titulo('El funnel de Instagram', 'Mini Brand Funnel'),
+        bloque({ p: F.p }), bloque({ dimensiones: F.pasos }).replace('"dimensiones"', '"dimensiones compacta"'), bloque({ medida: e.funnelNota }).replace('Cómo se mide', 'En tu etapa')] });
+    }
     e.partes.forEach(function (p, i) {
       S.push({ id: cual + '-p' + i, indice: (i + 1) + '. ' + p.titulo, sub: true, mini: mini, partes: [titulo(p.titulo, 'Qué trabajar · 0' + (i + 1))].concat(bloques(p.bloques)) });
     });
+    // Estrategias de DM: solo en las etapas 1 y 2, cuando son la de hoy
+    if (cual === 'hoy' && e.n <= 2) {
+      window.DM.forEach(function (d, i) {
+        S.push({ id: 'dm' + i, indice: d.titulo, sub: true, mini: mini, partes: [titulo(d.titulo, 'Estrategias de DM')].concat(bloques(d.bloques)) });
+      });
+    }
     (e.extra || []).forEach(function (x, i) {
       S.push({ id: cual + '-x' + i, indice: x.titulo, sub: true, mini: mini, partes: [titulo(x.titulo, 'Etapa 0' + e.n)].concat(bloques(x.bloques)) });
     });
