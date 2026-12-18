@@ -168,7 +168,11 @@
         cuerpo.appendChild(el);
         if (desborda(cuerpo) && !vacio) {
           cuerpo.removeChild(el);
+          // un título o una frase que abre ("Pero:") no queda sola al pie: pasa a la hoja siguiente con lo que presenta
+          var lleva = [], ant;
+          while ((ant = cuerpo.lastElementChild) && cuerpo.children.length > 1 && (/^H\d$/.test(ant.tagName) || (ant.tagName === 'P' && /:$/.test(ant.textContent.trim())))) { cuerpo.removeChild(ant); lleva.unshift(ant); }
           cuerpo = hoja(sec, true);
+          lleva.forEach(function (x) { cuerpo.appendChild(x); });
           cuerpo.appendChild(el);
         }
         vacio = false;
