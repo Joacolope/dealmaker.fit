@@ -23,6 +23,8 @@
   --z: 1;
 }
 * { box-sizing: border-box; }
+/* el iPhone agranda solo el texto de algunas cajas cuando la hoja va achicada con zoom: se le prohíbe */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { font-optical-sizing: auto; margin: 0; background: var(--banda); color: var(--tinta); font-family: var(--font); -webkit-font-smoothing: antialiased; }
 
 /* ===== Visor ===== */
