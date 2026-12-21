@@ -51,11 +51,11 @@ y Lead por CAPI. La etapa (qué documento recibe) sale siempre de la facturació
   Cada etapa cierra con su trampa, su señal de avance y lo que hace falta para pasar a la siguiente.
 - **Acento:** amarillo `#FFEE07`. Sobre blanco no se lee como texto, así que se usa como marcador/subrayado; en las
   hojas oscuras, los títulos van con el degradado amarillo.
-- **GTM:** el subdominio no carga GTM; solo el píxel `1034841362227406` con PageView (eventos automáticos apagados).
+- **GTM:** el subdominio no carga GTM; solo el píxel de Meta (`/api/medicion`, ID en `META_PIXEL_ID`): PageView en todas las páginas y Lead en `/confirmacion-2`, los dos con el mismo `event_id` que manda el servidor.
 
 ## Variables de entorno (Vercel, Sensitive)
 
-`GHL_WEBHOOK_URL` · `META_CAPI_TOKEN` · `META_PIXEL_ID` (opcional, por defecto 1034841362227406) · `META_TEST_EVENT_CODE` (opcional).
+`GHL_WEBHOOK_URL` · `META_PIXEL_ID` · `META_CAPI_ACCESS_TOKEN` · `META_TEST_EVENT_CODE` (opcional).
 
 Base propia: cada registro (califique o no) va a **Neon** (Vercel Marketplace, recurso `dealmaker-leads`, tabla
 `roadmap_registros`, `docs/neon-roadmap.sql`) y de respaldo a Vercel Blob privado (`dealmaker-leads`). Ver `api/_leads.js`.
@@ -64,7 +64,7 @@ El Lead a Meta sale de `/api/recurso` por CAPI (no del workflow de GHL), en para
 Si Meta no responde, se reintenta en el momento (2 intentos) y, si igual falla, el cron diario `/api/reintentar-meta`
 (12:00 UTC, `CRON_SECRET`) lo vuelve a mandar desde Neon con el mismo `event_id`, hasta 7 días.
 Para reenviar calificados que no llegaron (máx. 7 días): exportar el CSV de GHL y correr
-`node herramientas/reenviar-leads-meta.js leads.csv --probar` (después sin `--probar`, con `META_CAPI_TOKEN`).
+`node herramientas/reenviar-leads-meta.js leads.csv --probar` (después sin `--probar`, con `META_PIXEL_ID` y `META_CAPI_ACCESS_TOKEN` en el entorno).
 
 ## Pruebas
 

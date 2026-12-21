@@ -41,6 +41,7 @@
   ],
   "functions": {
     "api/recurso.js": { "maxDuration": 20 },
+    "api/evento.js": { "maxDuration": 10 },
     "api/reintentar-meta.js": { "maxDuration": 60 }
   },
   "crons": [

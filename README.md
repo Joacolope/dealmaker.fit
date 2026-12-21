@@ -26,7 +26,7 @@ El único video es el VSL de la Presentación (Wistia `oe3asyv4rr`). Los testimo
 
 ## Tracking
 
-Google Tag Manager `GTM-NQ8RKDRH` en todas las páginas (desde ahí cargan GA4 y el pixel de Meta).
+Google Tag Manager `GTM-NQ8RKDRH` en las páginas del dominio principal (GA4). El píxel de Meta no va por GTM: ver "Pixel" más abajo.
 
 ## Deploy
 
@@ -39,14 +39,31 @@ En la Presentación cada visitante ve una de dos promesas (título y texto del b
 - **A:** "Convertí tu profesión en un negocio de $60.000 al año en 4 meses"
 - **B:** "Convertí tu profesión en un negocio online de $60k al año en 4 meses"
 
-Para ver una variante a mano: `/?v=a` o `/?v=b`. La variante viaja en el PageView del pixel `1034841362227406`
-como parámetro `headline_variant` y en el dataLayer (evento `headline_variant`). Los textos están en `index.html`
-(clases `headline-a` / `headline-b`).
+Para ver una variante a mano: `/?v=a` o `/?v=b`. Los textos están en `index.html` (clases `headline-a` / `headline-b`).
 
 ## Pixel
 
-Meta Pixel `1034841362227406` cargado directo en todas las páginas, solo con PageView (eventos automáticos desactivados con `autoConfig`). GTM sigue cargando además el pixel
-`1083063284052786` con sus propios eventos.
+Un solo píxel de Meta para los dos dominios. El ID no está escrito en ninguna página: sale de la variable de entorno
+`META_PIXEL_ID` (ver `.env.example`).
+
+- **Navegador:** cada página incluye `<script async src="/api/medicion"></script>`. `api/medicion.js` carga el píxel con ese ID.
+- **Servidor (API de conversiones):** `api/_meta-capi.js`, con el token en `META_CAPI_ACCESS_TOKEN` (solo en Vercel, nunca en el repo).
+- **Deduplicación:** cada evento sale por los dos lados con el mismo `event_id` y Meta se queda con uno.
+
+| Evento | Dónde | Navegador | Servidor |
+|---|---|---|---|
+| PageView | todas las páginas de los dos dominios | `api/medicion.js` | `POST /api/evento` |
+| Schedule | `/gracias` (a donde redirige GHL después de agendar), una vez por pestaña | `api/medicion.js` (`data-evento="Schedule"`) | `POST /api/evento` |
+| Lead | formulario del roadmap, solo si califica | página siguiente (`/confirmacion-2`) | `POST /api/recurso` |
+
+El servidor manda `client_ip_address`, `client_user_agent`, `fbp` y `fbc` (cookies `_fbp` / `_fbc`) y, en el Lead,
+`em`, `ph`, `fn`, `ln`, `country` y `external_id` hasheados en SHA-256.
+
+Probar: abrir cualquier página con `?test_event_code=TEST12345` (el código de "Probar eventos" del Administrador de eventos).
+Los eventos del servidor de esa pestaña caen en "Probar eventos". El Lead de prueba se manda con un email `@resend.dev`.
+
+GTM no tiene que cargar ningún píxel de Meta: si el contenedor tiene etiquetas de Meta (antes cargaba el píxel
+`1083063284052786`), se duplican eventos. Se sacan desde Google Tag Manager, no desde este repo.
 
 ## Casos de éxito
 

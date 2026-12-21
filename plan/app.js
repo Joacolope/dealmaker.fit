@@ -134,6 +134,14 @@
         }
         try {
           sessionStorage.setItem('lm', JSON.stringify({ n: datos.nombre.split(/\s+/)[0], ig: datos.ig, pr: respuestas.profesion, cb: respuestas.bottleneck }));
+          // Lead: el servidor ya lo mandó a Meta; la página que sigue lo manda por el píxel con el mismo event_id (api/medicion.js).
+          // Los datos de la persona quedan en esta pestaña solo hasta que carga esa página, para la coincidencia del píxel.
+          if (j.evento && j.evento.id) {
+            var partes = datos.nombre.toLowerCase().split(/\s+/);
+            var ud = { em: datos.email, ph: datos.telefono.replace(/\D/g, ''), fn: partes[0], country: datos.pais.toLowerCase() };
+            if (partes.length > 1) ud.ln = partes[partes.length - 1];
+            sessionStorage.setItem('dm_meta_pendiente', JSON.stringify({ n: j.evento.nombre, id: j.evento.id, c: j.evento.custom, ud: ud }));
+          }
         } catch (err) {}
         // b = opción del principal desafío (no es un dato personal)
         location.href = '/confirmacion-2?e=' + j.etapa + '&c=' + c + '&v=' + encodeURIComponent(respuestas.profesion) + '&b=' + encodeURIComponent(respuestas.bottleneck);

@@ -1,5 +1,6 @@
 // Reenvía a Meta (CAPI) el evento Lead de calificados que no llegaron, desde un CSV exportado de GHL.
-// Uso:  META_CAPI_TOKEN=... node herramientas/reenviar-leads-meta.js leads.csv [--probar] [--test CODIGO]
+// Uso:  node herramientas/reenviar-leads-meta.js leads.csv [--probar] [--test CODIGO]
+//   con META_PIXEL_ID y META_CAPI_ACCESS_TOKEN cargadas en el entorno (nunca escritas en el comando ni en el repo)
 //   --probar       muestra qué se mandaría, sin mandar nada
 //   --test CODIGO  manda en modo prueba (cae en "Probar eventos" de Meta, no cuenta como conversión)
 // Meta solo acepta eventos de sitio web de los últimos 7 días: los más viejos se saltean.

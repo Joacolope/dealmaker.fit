@@ -1,7 +1,8 @@
 // POST /api/recurso — registro del Roadmap DealMaker FIT (plan.dealmakerconsulting.com)
 // Califica en el servidor; solo si califica manda el lead a GHL y, en paralelo, el Lead a Meta por CAPI desde acá.
+// La respuesta trae el event_id de ese Lead para que el píxel del navegador mande el mismo (deduplicación).
 // Todos los registros (califiquen o no) quedan en la base propia (Neon + respaldo en Vercel Blob, ver _leads.js).
-// Variables de entorno: GHL_WEBHOOK_URL, META_CAPI_TOKEN, DATABASE_URL, BLOB_READ_WRITE_TOKEN, META_PIXEL_ID (opc.), META_TEST_EVENT_CODE (opc.)
+// Variables de entorno: GHL_WEBHOOK_URL, META_PIXEL_ID, META_CAPI_ACCESS_TOKEN, DATABASE_URL, BLOB_READ_WRITE_TOKEN, META_TEST_EVENT_CODE (opc.)
 const { enviarLead, idDeRespaldo } = require('./_meta-capi');
 const { guardarRegistro } = require('./_leads');
 
@@ -135,6 +136,7 @@ module.exports = async (req, res) => {
 
   // 2. Lead por CAPI: solo si califica, aunque GHL falle o tarde
   let pedidoCAPI = Promise.resolve('no corresponde (no califica)');
+  const custom = { recurso: RECURSO, califica, etapa, ejerce: d.ejerce, profesion: d.profesion, facturacion: d.facturacion };
   if (califica) {
     const testEventCode = email.endsWith('@resend.dev') ? texto(b.test_event_code || process.env.META_TEST_EVENT_CODE, 40) : '';
     if (!prueba || testEventCode) {
@@ -143,7 +145,7 @@ module.exports = async (req, res) => {
         fbp, fbc, fbclid: d.fbclid, pagina: d.pagina,
         ip, userAgent: req.headers['user-agent'],
         testEventCode,
-        custom: { recurso: RECURSO, califica, etapa, ejerce: d.ejerce, profesion: d.profesion, facturacion: d.facturacion },
+        custom,
       }).then(r => {
         if (!r.ok) console.error('recurso: Meta no recibió el Lead', r.motivo, email);
         return r.ok ? (r.prueba ? 'prueba' : true) : r.motivo;
@@ -160,6 +162,8 @@ module.exports = async (req, res) => {
 
   return res.status(200).json({
     ok: true, califica, etapa, url,
+    // El navegador manda este mismo Lead por el píxel, con el mismo event_id. Las pruebas no: contarían como lead real.
+    evento: califica && !prueba ? { nombre: 'Lead', id: extra.event_id, custom } : null,
     guardado: { ghl: ghl.ok || ghl.motivo, base: base.ok || base.motivo, respaldo: base.respaldo, mail: 'no se manda', capi, califica, etapa },
   });
 };

@@ -1,7 +1,7 @@
 // GET /api/reintentar-meta — lo llama el cron de Vercel una vez por día (vercel.json)
 // Vuelve a mandar a Meta el Lead de los calificados cuyo envío falló, mientras Meta lo acepte (7 días).
 // Mismo event_id que el envío original: si en realidad había llegado, Meta descarta el repetido.
-// Variables de entorno: CRON_SECRET, DATABASE_URL, META_CAPI_TOKEN
+// Variables de entorno: CRON_SECRET, DATABASE_URL, META_PIXEL_ID, META_CAPI_ACCESS_TOKEN
 const { neon } = require('@neondatabase/serverless');
 const { enviarLead } = require('./_meta-capi');
 
