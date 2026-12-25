@@ -84,7 +84,7 @@ mark {
   letter-spacing: -0.015em;
 }
 
-.hero mark { white-space: nowrap; }
+.hero mark, .hero .junto { white-space: nowrap; }
 /* Subtítulo gris debajo del título */
 .hero-sub { max-width: 640px; margin: 0 auto 36px; font-size: 21px; line-height: 1.4; color: var(--text-2); text-wrap: balance; }
 
@@ -269,7 +269,7 @@ mark {
   .landing section { padding: 56px 16px; }
   .hero { padding-top: 28px !important; }
   .eyebrow { font-size: 13px; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(24px, 8vw, 34px); line-height: 1.18; text-wrap: balance; letter-spacing: -0.012em; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(24px, 7.7vw, 34px); line-height: 1.18; text-wrap: balance; letter-spacing: -0.012em; margin-bottom: 14px; }
   .hero-sub { font-size: 17px; margin-bottom: 24px; }
   .section-head { margin-bottom: 28px; }
   .section-head h2 { font-size: 30px; line-height: 1.1; }
