@@ -86,10 +86,9 @@ mark {
 
 .hero mark, .hero .junto { white-space: nowrap; }
 /* Subtítulo gris debajo del título */
-.hero-sub { max-width: 980px; margin: 0 auto 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 20px; line-height: 1.4; font-weight: 500; color: var(--ink); }
-/* Una frase por tilde: en fila en compu, en lista en celular */
-.hero-sub span { display: inline-flex; align-items: center; gap: 9px; }
-.hero-sub span::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.hero-sub { max-width: 860px; margin: 0 auto 48px; font-size: 22px; line-height: 1.5; color: var(--text-2); text-wrap: balance; }
+/* Cada frase queda entera: una línea en compu, una por renglón en celular */
+.hero-sub span { display: inline-block; }
 
 .video-frame {
   position: relative;
@@ -273,9 +272,9 @@ mark {
   .landing section { padding: 56px 16px; }
   .hero { padding-top: 28px !important; }
   .eyebrow { font-size: 13px; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(24px, 7.7vw, 34px); line-height: 1.18; text-wrap: balance; letter-spacing: -0.012em; margin-bottom: 14px; }
-  .hero-sub { width: fit-content; flex-direction: column; align-items: flex-start; gap: 7px; font-size: 17px; line-height: 1.35; margin-bottom: 24px; }
-  .hero-sub span::before { width: 20px; height: 20px; }
+  .hero h1 { font-size: clamp(22px, 7vw, 31px); line-height: 1.18; text-wrap: balance; letter-spacing: -0.012em; margin-bottom: 14px; }
+  .hero-sub { font-size: 16px; line-height: 1.45; margin-bottom: 24px; }
+  .hero-sub span { display: block; }
   .section-head { margin-bottom: 28px; }
   .section-head h2 { font-size: 30px; line-height: 1.1; }
   .section-sub { font-size: 17px; }
@@ -353,8 +352,3 @@ mark {
 
 /* Área táctil del logo de la barra (44px) */
 .brand { min-height: 44px; }
-
-/* Celulares muy angostos: que la primera frase del hero entre en un renglón */
-@media (max-width: 345px) {
-  .hero-sub { font-size: 15px; }
-}
