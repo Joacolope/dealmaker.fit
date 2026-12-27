@@ -191,7 +191,7 @@ main > * { width: 100%; max-width: 560px; min-width: 0; }
 .tira { -webkit-user-select: none; user-select: none; }
 .tira::-webkit-scrollbar { display: none; }
 .tira > * { flex: none; scroll-snap-align: start; }
-.casos-nota { margin: -8px auto 14px; max-width: 420px; padding: 0 12px; font-size: 13px; line-height: 1.4; color: var(--tinta); }
+.casos-nota { margin: -8px auto 14px; max-width: 420px; text-wrap: balance; padding: 0 12px; font-size: 13px; line-height: 1.4; color: var(--tinta); }
 /* Tarjetas de casos: foto y texto sin cifras */
 .caso { width: 46%; max-width: 190px; margin: 0; border: 1px solid #e8e8ed; border-radius: 16px; background: #fff; overflow: hidden; text-align: left; }
 .caso img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--banda); }
@@ -240,7 +240,10 @@ main > * { width: 100%; max-width: 560px; min-width: 0; }
 @media (min-width: 700px) {
   .previa { zoom: 1.25; }
   .lm-form { padding: 26px 28px 24px; }
-  .titular { margin-top: 30px; }
+  .titular { margin: 44px 0 24px; }
+  .bajada-lm { max-width: 660px; margin-bottom: 36px; font-size: 20px; line-height: 1.5; }
+  .problema { margin-top: 72px; }
+  .prueba-social { margin-top: 72px; }
 }
 /* Celulares angostos: sin el punto amarillo, para que entren "Reels" e "Historias" */
 @media (max-width: 380px) {
