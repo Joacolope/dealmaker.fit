@@ -3,16 +3,17 @@
   // Cuándo aparece la barra (con fade):
   //   data-show="scroll" -> apenas se empieza a scrollear (Presentación)
   //   por defecto       -> después de pasar el botón principal (#cta-principal) (Gracias)
-  // Si la página tiene agenda (#agenda), se esconde al llegar a ella para no tapar el calendario.
+  // Si la página tiene agenda (#agenda), se esconde al llegar a ella para no tapar el calendario,
+  // y también en el pie de página, para no tapar los links legales.
   var bar = document.getElementById('sticky-cta');
   if (!bar) return;
   var cta = document.getElementById('cta-principal');
   var agenda = document.getElementById('agenda');
   var onScroll = bar.getAttribute('data-show') === 'scroll';
-  var shown = false, atAgenda = false;
+  var shown = false, atAgenda = false, atPie = false;
 
   bar.hidden = false;
-  function update() { bar.classList.toggle('is-visible', shown && !atAgenda); }
+  function update() { bar.classList.toggle('is-visible', shown && !atAgenda && !atPie); }
 
   if (onScroll || !cta || !('IntersectionObserver' in window)) {
     var check = function () { shown = window.scrollY > 120; update(); };
@@ -31,6 +32,11 @@
       atAgenda = entries[0].isIntersecting;
       update();
     }, { rootMargin: '0px 0px -30% 0px' }).observe(agenda);
+    var pie = document.querySelector('.site-footer');
+    if (pie) new IntersectionObserver(function (entries) {
+      atPie = entries[0].isIntersecting;
+      update();
+    }, { rootMargin: '0px 0px -60px 0px' }).observe(pie);
   }
 })();
 
