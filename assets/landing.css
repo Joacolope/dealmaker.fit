@@ -86,7 +86,9 @@ mark {
 
 .hero mark, .hero .junto { white-space: nowrap; }
 /* Subtítulo gris debajo del título */
-.hero-sub { max-width: 760px; margin: 0 auto 48px; font-size: 22px; line-height: 1.5; color: var(--text-2); text-wrap: balance; }
+.hero-sub { max-width: 860px; margin: 0 auto 48px; font-size: 22px; line-height: 1.5; color: var(--text-2); text-wrap: balance; }
+/* Cada frase queda entera: una línea en compu, una por renglón en celular */
+.hero-sub span { display: inline-block; }
 
 .video-frame {
   position: relative;
@@ -272,6 +274,7 @@ mark {
   .eyebrow { font-size: 13px; margin-bottom: 18px; }
   .hero h1 { font-size: clamp(24px, 7.7vw, 34px); line-height: 1.18; text-wrap: balance; letter-spacing: -0.012em; margin-bottom: 14px; }
   .hero-sub { font-size: 17px; line-height: 1.4; margin-bottom: 24px; }
+  .hero-sub span { display: block; }
   .section-head { margin-bottom: 28px; }
   .section-head h2 { font-size: 30px; line-height: 1.1; }
   .section-sub { font-size: 17px; }
