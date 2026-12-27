@@ -40,6 +40,9 @@ Meta pide que toda promesa de ganancias tenga al lado, visible y sin enlaces, la
 (https://www.facebook.com/business/help/2347037582714798), y puede rechazar el anuncio si no está. Por eso los casos de
 éxito llevan esa aclaración debajo del título.
 
+La página del plan sigue la misma regla: mismo título que la landing, casos sin cifras (`plan/casos/*-foto.webp`, recortes de las
+portadas que tenían las cifras escritas) y `plan/compartir.jpg`. Los montos quedan solo en la pregunta 2 del formulario y en los roadmaps.
+
 ## Cookies y permiso para medir
 
 `assets/aviso.js` muestra el aviso y decide si se mide, en los dos dominios. El píxel (`api/medicion.js`) y Google Tag Manager
