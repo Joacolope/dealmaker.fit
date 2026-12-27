@@ -63,10 +63,10 @@ mark {
 .section-sub { margin: 16px auto 0; font-size: 19px; line-height: 1.45; color: var(--text-2); }
 
 /* Hero */
-.hero { padding-top: 56px !important; text-align: center; }
+.hero { padding-top: 64px !important; text-align: center; }
 .eyebrow {
   display: inline-block;
-  margin: 0 0 22px;
+  margin: 0 0 28px;
   padding: 7px 14px;
   border-radius: 999px;
   background: var(--yellow-soft);
@@ -76,7 +76,7 @@ mark {
 }
 .hero h1 {
   max-width: 1000px;
-  margin: 0 auto 14px;
+  margin: 0 auto 30px;
   text-wrap: balance;
   font-size: clamp(34px, 5vw, 60px);
   font-weight: 700;
@@ -86,7 +86,9 @@ mark {
 
 .hero mark, .hero .junto { white-space: nowrap; }
 /* Subtítulo gris debajo del título */
-.hero-sub { max-width: 640px; margin: 0 auto 36px; font-size: 21px; line-height: 1.4; color: var(--text-2); text-wrap: balance; }
+.hero-sub { max-width: 860px; margin: 0 auto 48px; font-size: 22px; line-height: 1.5; color: var(--text-2); text-wrap: balance; }
+/* Cada frase queda entera: una línea en compu, una por renglón en celular */
+.hero-sub span { display: inline-block; }
 
 .video-frame {
   position: relative;
@@ -136,7 +138,7 @@ mark {
 
 /* Casos de éxito */
 .cases { background: var(--yellow); }
-.casos-nota { margin: 10px auto 0; max-width: 560px; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.casos-nota { margin: 14px auto 0; max-width: 720px; text-wrap: balance; font-size: 15px; line-height: 1.4; color: var(--ink); }
 .cases .kicker, .cases .section-sub { color: rgba(10, 10, 10, .7); }
 /* Sobre el fondo amarillo, el botón va en negro con texto blanco */
 .cases .btn { background: var(--ink); color: #fff; }
@@ -271,7 +273,8 @@ mark {
   .hero { padding-top: 28px !important; }
   .eyebrow { font-size: 13px; margin-bottom: 18px; }
   .hero h1 { font-size: clamp(24px, 7.7vw, 34px); line-height: 1.18; text-wrap: balance; letter-spacing: -0.012em; margin-bottom: 14px; }
-  .hero-sub { font-size: 17px; margin-bottom: 24px; }
+  .hero-sub { font-size: 17px; line-height: 1.4; margin-bottom: 24px; }
+  .hero-sub span { display: block; }
   .section-head { margin-bottom: 28px; }
   .section-head h2 { font-size: 30px; line-height: 1.1; }
   .section-sub { font-size: 17px; }
