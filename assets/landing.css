@@ -136,6 +136,7 @@ mark {
 
 /* Casos de éxito */
 .cases { background: var(--yellow); }
+.casos-nota { margin: 10px auto 0; max-width: 560px; font-size: 15px; line-height: 1.4; color: var(--ink); }
 .cases .kicker, .cases .section-sub { color: rgba(10, 10, 10, .7); }
 /* Sobre el fondo amarillo, el botón va en negro con texto blanco */
 .cases .btn { background: var(--ink); color: #fff; }
