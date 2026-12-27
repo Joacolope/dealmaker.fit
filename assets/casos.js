@@ -17,7 +17,7 @@ var CASOS = [
   { name: 'Carlos', win: 'Ganó claridad y mejoró sus resultados', video: { loom: '8a06a9996dad446b9158ffe9697d8271', thumb: 'https://cdn.loom.com/sessions/thumbnails/8a06a9996dad446b9158ffe9697d8271-4bc25ee1e174a2fd.jpg', ratio: 0.5625 } },
   { name: 'Alan', win: 'Escaló su negocio y se está mudando gracias a eso', video: { loom: '6bdd492806a44b7ea092f15cb7e1f345', thumb: 'https://cdn.loom.com/sessions/thumbnails/6bdd492806a44b7ea092f15cb7e1f345-5cf91843e8bfe4cb.jpg', ratio: 1.7782 } },
   { name: 'Cris', win: 'Creció en vistas y ventas, y lanzó su mentoría', video: { loom: '0866776f2dcc4bf59a95c366e026fd9f', thumb: 'https://cdn.loom.com/sessions/thumbnails/0866776f2dcc4bf59a95c366e026fd9f-ea10ec0864f0c3b2.jpg', ratio: 1.7778 } },
-  { name: 'Juan Cruz', win: 'De la facultad a ganar $4.000 por mes', video: { loom: '4063144bda0141b597df2a1e25b21220', thumb: 'https://cdn.loom.com/sessions/thumbnails/4063144bda0141b597df2a1e25b21220-49e2c98ac702b65d.jpg', ratio: 1.7778 } }
+  { name: 'Juan Cruz', win: 'De la facultad a trabajar online', video: { loom: '4063144bda0141b597df2a1e25b21220', thumb: 'https://cdn.loom.com/sessions/thumbnails/4063144bda0141b597df2a1e25b21220-49e2c98ac702b65d.jpg', ratio: 1.7778 } }
 ];
 
 (function () {
