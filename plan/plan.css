@@ -248,7 +248,13 @@ main > * { width: 100%; max-width: 560px; min-width: 0; }
   .problema { margin-top: 72px; }
   .prueba-social { margin-top: 72px; }
 }
-/* Celulares angostos: sin el punto amarillo, para que entren "Reels" e "Historias" */
+/* Celular: anillo más chico, para que "Crecimiento" no se salga del recuadro */
+@media (max-width: 699px) {
+  .hoja-panel { gap: 6px; padding: 8px 6px; }
+  .hoja-leyenda li { gap: 4px; }
+  .anillo { width: 49px; height: 49px; }
+}
+/* Celulares angostos: sin el punto amarillo, para que entren "Contenido" e "Historias" */
 @media (max-width: 380px) {
   .hoja-fila--texto i { display: none; }
   .hoja--izq { padding-left: 7px; }
