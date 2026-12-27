@@ -17,6 +17,7 @@ module.exports = async (req, res) => {
     `select * from roadmap_registros
      where califica and not prueba and email is not null
        and envio_capi is distinct from 'true' and envio_capi not like 'true%' and envio_capi not like 'reenviado%'
+       and envio_capi not like 'sin permiso%'
        and coalesce(fecha, creado) > now() - interval '6 days 20 hours'
      order by id limit 200`);
 

@@ -114,7 +114,9 @@
       utm_term: q.get('utm_term') || '', utm_id: q.get('utm_id') || '',
       fbclid: q.get('fbclid') || '', fbp: cookie('_fbp'), fbc: cookie('_fbc'),
       pagina: location.href, website: form.elements.website.value,
-      test_event_code: q.get('test_event_code') || ''
+      test_event_code: q.get('test_event_code') || '',
+      // Permiso de cookies (assets/aviso.js): con 'no' o 'pendiente' el servidor no manda el Lead a Meta
+      cookies: (window.dmCookies && window.dmCookies.estado) || cookie('dm_cookies') || (/^Europe\//.test(zona) ? 'pendiente' : '')
     };
 
     // Si falla una vez (red, servidor lento), se reintenta solo a los 1,5 s antes de avisar

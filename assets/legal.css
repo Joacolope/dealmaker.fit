@@ -1,0 +1,16 @@
+/* Páginas de texto: privacidad, términos y 404 */
+.legal { max-width: 720px; margin: 0 auto; padding: 48px 20px 40px; font-size: 17px; line-height: 1.6; }
+.legal h1 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.legal h2 { margin: 36px 0 8px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; scroll-margin-top: 84px; }
+.legal p { margin: 0 0 14px; }
+.legal ul { margin: 0 0 14px; padding-left: 20px; }
+.legal li { margin-bottom: 8px; }
+.legal a:not(.btn) { color: inherit; text-underline-offset: 3px; }
+.legal code { font-size: .92em; overflow-wrap: anywhere; }
+.legal-fecha { color: var(--text-2); font-size: 15px; }
+.legal-boton { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Dato legal que falta: a la vista para que no se publique así */
+.completar { background: #FFD9D9; color: #9B0000; padding: 0 4px; font-weight: 600; }
+.legal--404 { padding-top: 72px; padding-bottom: 72px; text-align: center; }
+.legal-num { margin: 0; font-size: 88px; font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+.legal--404 .btn { margin-top: 14px; }

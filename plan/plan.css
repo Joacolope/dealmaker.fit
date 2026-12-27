@@ -207,6 +207,9 @@ main > * { width: 100%; max-width: 560px; min-width: 0; }
 /* Marca gigante que se desvanece hacia abajo, con los sellos apoyados encima */
 .pie .pie-marca { margin: 6px 0 0; font-size: min(80px, 14vw); font-weight: 800; line-height: 1; letter-spacing: -.05em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, #cfcfd4 10%, rgba(207, 207, 212, .12) 92%); -webkit-background-clip: text; background-clip: text; user-select: none; }
 .pie-marca span { color: transparent; background: linear-gradient(180deg, var(--acento-vivo) 10%, rgba(255, 225, 0, .15) 92%); -webkit-background-clip: text; background-clip: text; }
+.pie .pie-legales { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin: 6px 0 0; }
+.pie-legales a, .pie-legales button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.legal--lm a { color: inherit; }
 .pie-sellos { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -14px 0 18px; padding: 0; list-style: none; }
 .pie-sellos li { padding: 7px 14px; border: 1px solid #d9d9de; border-radius: 999px; background: rgba(255, 255, 255, .7); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #55555a; }
 

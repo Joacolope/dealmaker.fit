@@ -2,6 +2,7 @@
 // Es el único lugar donde se carga el píxel: cada página lo incluye con <script async src="/api/medicion"></script>.
 // El ID sale de la variable de entorno META_PIXEL_ID (no hay ningún ID escrito en las páginas ni acá).
 // Cada evento sale dos veces con el mismo event_id: por el píxel y por /api/evento (API de conversiones). Meta se queda con uno.
+// Solo mide si assets/aviso.js lo permite (aviso de cookies): si ese archivo no carga o la persona rechaza, no se carga el píxel.
 //   - PageView: en todas las páginas.
 //   - El evento del atributo data-evento del <script> (hoy: Schedule en /gracias), una vez por pestaña.
 //   - El evento que dejó pendiente la página anterior (hoy: Lead, que el servidor ya mandó desde /api/recurso).
@@ -11,6 +12,8 @@ function navegador() {
   var ID = '__META_PIXEL_ID__';
   if (!ID || window.dmMeta) return;
   var yo = document.currentScript || document.querySelector('script[src^="/api/medicion"]');
+  (window.dmCookies = window.dmCookies || []).push(function () {
+  if (window.dmMeta) return;
   var q = new URLSearchParams(location.search);
   var sesion = {
     leer: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
@@ -75,6 +78,7 @@ function navegador() {
     evento(propio);
   }
   window.dmMeta = { evento: evento };
+  });
 }
 
 module.exports = (req, res) => {

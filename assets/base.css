@@ -17,7 +17,7 @@
   --soft: #F5F5F0;
   --text: #0A0A0A;
   --text-2: #5C5C5C;
-  --text-3: #8A8A8A;
+  --text-3: #6B6B6B;
   --line: #E6E6E1;
   --card-dark: #161616;
 }
@@ -68,6 +68,9 @@ iframe[src="about:blank"] { background: var(--soft); }
 .pie-marca span { color: transparent; background: linear-gradient(180deg, var(--yellow) 10%, rgba(255, 238, 7, .15) 92%); -webkit-background-clip: text; background-clip: text; }
 .pie-sellos { position: relative; display: flex; justify-content: center; gap: 8px; margin: -14px 0 20px; padding: 0; list-style: none; }
 .pie-sellos li { padding: 7px 14px; border: 1px solid #d9d9de; border-radius: 999px; background: rgba(255, 255, 255, .7); font-family: var(--font); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #55555a; }
+
+.site-footer .pie-legales { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin-top: 14px; }
+.pie-legales a, .pie-legales button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 
 /* Espaciado superior por página (igual que las secciones de GHL) */
 .page--pad10 { padding-top: 10px; }

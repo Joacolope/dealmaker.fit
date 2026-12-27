@@ -11,6 +11,7 @@ Estilo: paleta DealMaker sobre fondo blanco (texto `#0A0A0A`, acento amarillo `#
 | Gracias | `/gracias` | `gracias.html` |
 | Página de nutrición | `/nutrigr-704299` | `nutrigr-704299.html` |
 | No califica | `/nc` | `nc.html` |
+| Privacidad y términos | `/privacidad`, `/terminos` | `privacidad.html`, `terminos.html` |
 
 ## Flujo
 
@@ -26,20 +27,30 @@ El único video es el VSL de la Presentación (Wistia `oe3asyv4rr`). Los testimo
 
 ## Tracking
 
-Google Tag Manager `GTM-NQ8RKDRH` en las páginas del dominio principal (GA4). El píxel de Meta no va por GTM: ver "Pixel" más abajo.
+Google Tag Manager `GTM-NQ8RKDRH` en las páginas del dominio principal (GA4), cargado desde `assets/aviso.js`. El píxel de Meta no va por GTM: ver "Pixel" más abajo.
 
 ## Deploy
 
 Vercel, proyecto conectado a este repo. Cada push a `main` despliega.
 
-## Test A/B del título
+## Promesas y Meta
 
-En la Presentación cada visitante ve una de dos promesas (título y texto del botón), sorteada 50/50 y recordada en su navegador:
+El título, la barra fija y la imagen para compartir (`assets/compartir.jpg`) no llevan cifras de ingresos ni plazos.
+Meta pide que toda promesa de ganancias tenga al lado, visible y sin enlaces, la aclaración de que no está garantizada
+(https://www.facebook.com/business/help/2347037582714798), y puede rechazar el anuncio si no está. Por eso los casos de
+éxito llevan esa aclaración debajo del título.
 
-- **A:** "Convertí tu profesión en un negocio de $60.000 al año en 4 meses"
-- **B:** "Convertí tu profesión en un negocio online de $60k al año en 4 meses"
+## Cookies y permiso para medir
 
-Para ver una variante a mano: `/?v=a` o `/?v=b`. Los textos están en `index.html` (clases `headline-a` / `headline-b`).
+`assets/aviso.js` muestra el aviso y decide si se mide, en los dos dominios. El píxel (`api/medicion.js`) y Google Tag Manager
+(atributo `data-gtm`) esperan su respuesta.
+
+- **Europa** (por la zona horaria): no se carga nada hasta que la persona acepta.
+- **Resto:** se mide y se avisa; si rechaza, se corta y se borran las cookies de medición.
+- La respuesta queda en la cookie `dm_cookies` (180 días, compartida entre los dominios). Un botón con `data-cookies` reabre el aviso.
+- El formulario manda ese estado a `/api/recurso`: con `no` o `pendiente`, el Lead no va a Meta (`envio_capi` = `sin permiso de cookies`).
+
+Textos legales: `privacidad.html` y `terminos.html` (los dos dominios enlazan a los del principal). Página de error: `404.html`.
 
 ## Pixel
 

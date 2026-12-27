@@ -65,6 +65,9 @@ const ETAPA = {
 const SLUG = [null, 'tecnico', 'crecimiento', 'emprendedor', 'empresario'];
 const NOMBRE = [null, 'Coach Técnico', 'Coach en Crecimiento', 'Coach Emprendedor', 'Coach Empresario'];
 
+// api/reintentar-meta.js no reintenta los que tienen este estado
+const SIN_PERMISO = 'sin permiso de cookies';
+
 const texto = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 200);
 const permitido = (lista, v) => Object.prototype.hasOwnProperty.call(lista, v);
 
@@ -137,7 +140,11 @@ module.exports = async (req, res) => {
   // 2. Lead por CAPI: solo si califica, aunque GHL falle o tarde
   let pedidoCAPI = Promise.resolve('no corresponde (no califica)');
   const custom = { recurso: RECURSO, califica, etapa, ejerce: d.ejerce, profesion: d.profesion, facturacion: d.facturacion };
-  if (califica) {
+  // La persona rechazó las cookies de medición, o está en Europa y no las aceptó: su Lead no va a Meta
+  const sinPermiso = b.cookies === 'no' || b.cookies === 'pendiente';
+  if (califica && sinPermiso) {
+    pedidoCAPI = Promise.resolve(SIN_PERMISO);
+  } else if (califica) {
     const testEventCode = email.endsWith('@resend.dev') ? texto(b.test_event_code || process.env.META_TEST_EVENT_CODE, 40) : '';
     if (!prueba || testEventCode) {
       pedidoCAPI = enviarLead({
@@ -163,7 +170,7 @@ module.exports = async (req, res) => {
   return res.status(200).json({
     ok: true, califica, etapa, url,
     // El navegador manda este mismo Lead por el píxel, con el mismo event_id. Las pruebas no: contarían como lead real.
-    evento: califica && !prueba ? { nombre: 'Lead', id: extra.event_id, custom } : null,
+    evento: califica && !prueba && !sinPermiso ? { nombre: 'Lead', id: extra.event_id, custom } : null,
     guardado: { ghl: ghl.ok || ghl.motivo, base: base.ok || base.motivo, respaldo: base.respaldo, mail: 'no se manda', capi, califica, etapa },
   });
 };
