@@ -247,13 +247,13 @@ mark {
 .faq-answer p:last-child { margin-bottom: 0; }
 
 /* Así es como trabajo: tarjetas con una captura arriba */
-.trabajo-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.trabajo-grid { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .trabajo-card { padding: 12px 12px 26px; border-radius: 24px; background: var(--soft); }
 .trabajo-card h3 { margin: 6px 12px 0; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 .trabajo-card > p:last-child { margin: 8px 12px 0; font-size: 16px; line-height: 1.45; color: var(--text-2); }
 .trabajo-num { margin: 20px 12px 0; font-size: 13px; font-weight: 600; color: var(--text-2); }
 .vista { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; background: #17171A; }
-@media (max-width: 900px) {
+@media (max-width: 699px) {
   .trabajo-grid { grid-template-columns: 1fr; max-width: 460px; gap: 14px; }
 }
 
