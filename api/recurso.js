@@ -162,6 +162,8 @@ module.exports = async (req, res) => {
   // y publica contenido todas las semanas o todos los días. Sin esas respuestas (página vieja) queda en "media".
   const prioridad = !califica ? 'baja'
     : (d.asesorados && d.asesorados !== 'ninguno' && (d.contenido === 'semanal' || d.contenido === 'diario')) ? 'alta' : 'media';
+  // Semáforo: a dónde va la persona al terminar (plan/app.js). rojo = no califica · amarillo = califica · verde = califica del todo
+  const semaforo = !califica ? 'rojo' : prioridad === 'alta' ? 'verde' : 'amarillo';
   const etapa = ETAPA[d.facturacion];
   const url = SITIO_PLAN + '/roadmap/' + SLUG[etapa] + '?c=' + d.facturacion;
   const prueba = email.endsWith('@resend.dev') || d.utm_source === 'prueba-tecnica';
@@ -169,7 +171,7 @@ module.exports = async (req, res) => {
   const fbp = texto(b.fbp, 200);
   const fbc = texto(b.fbc, 300) || (d.fbclid ? 'fb.1.' + Date.now() + '.' + d.fbclid : '');
   const extra = {
-    recurso: RECURSO, califica, prioridad, etapa, etapa_nombre: NOMBRE[etapa], roadmap_url: url,
+    recurso: RECURSO, califica, prioridad, semaforo, etapa, etapa_nombre: NOMBRE[etapa], roadmap_url: url,
     fbp, fbc, ip, user_agent: texto(req.headers['user-agent'], 400), event_id: idDeRespaldo(email, RECURSO),
     prueba, consentimiento: true, fecha: new Date().toISOString(),
   };
@@ -182,7 +184,7 @@ module.exports = async (req, res) => {
 
   // 2. Lead por CAPI: solo si califica, aunque GHL falle o tarde
   let pedidoCAPI = Promise.resolve('no corresponde (no califica)');
-  const custom = { recurso: RECURSO, califica, prioridad, etapa, ejerce: d.ejerce, profesion: d.profesion, facturacion: d.facturacion };
+  const custom = { recurso: RECURSO, califica, prioridad, semaforo, etapa, ejerce: d.ejerce, profesion: d.profesion, facturacion: d.facturacion };
   // La persona rechazó las cookies de medición, o está en Europa y no las aceptó: su Lead no va a Meta
   const sinPermiso = b.cookies === 'no' || b.cookies === 'pendiente';
   if (califica && sinPermiso) {
@@ -211,7 +213,7 @@ module.exports = async (req, res) => {
   const base = await guardarRegistro({ ...d, ...extra, envio: { ghl: ghl.ok || ghl.motivo, capi } });
 
   return res.status(200).json({
-    ok: true, califica, prioridad, etapa, url,
+    ok: true, califica, prioridad, semaforo, etapa, url,
     // El navegador manda este mismo Lead por el píxel, con el mismo event_id. Las pruebas no: contarían como lead real.
     evento: califica && !prueba && !sinPermiso ? { nombre: 'Lead', id: extra.event_id, custom } : null,
     guardado: { ghl: ghl.ok || ghl.motivo, base: base.ok || base.motivo, respaldo: base.respaldo, mail: 'no se manda', capi, califica, etapa },

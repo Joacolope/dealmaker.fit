@@ -170,16 +170,35 @@
     pedir()
       .catch(function () { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(pedir); })
       .then(function (j) {
-        var c = encodeURIComponent(respuestas.facturacion);
-        // No califica (empleado, estudiante o menos de USD 1.000): va directo a su roadmap.
-        // Solo el que califica pasa a WhatsApp. La etapa (qué documento recibe) sale siempre de la facturación.
-        if (!j.califica) {
-          location.href = '/confirmacion-1?e=' + (j.etapa || 1) + '&c=' + c;
+        // Semáforo (lo decide el servidor):
+        //   rojo     no califica: pide el plan por WhatsApp y queda en el seguimiento por email.
+        //   amarillo califica: pide el plan por WhatsApp y el setter busca agendarle la llamada.
+        //   verde    califica del todo: va directo a la landing (video + calendario), con la opción de pedir el plan por WhatsApp.
+        // La etapa (qué documento recibe) sale siempre de la facturación. Nada de esto es un dato personal.
+        var semaforo = j.semaforo || (j.califica ? 'amarillo' : 'rojo');
+        var datosLink = 'e=' + (j.etapa || 1) + '&c=' + encodeURIComponent(respuestas.facturacion) +
+          '&v=' + encodeURIComponent(respuestas.profesion) + '&b=' + encodeURIComponent(respuestas.bottleneck);
+        try { sessionStorage.setItem('lm', JSON.stringify({ n: datos.nombre.split(/\s+/)[0], ig: datos.ig, pr: respuestas.profesion, cb: respuestas.bottleneck })); } catch (err) {}
+
+        if (semaforo === 'verde') {
+          // Lead: el servidor ya lo mandó a Meta; el píxel manda el mismo acá, antes de salir a la landing (mismo event_id)
+          if (j.evento && j.evento.id && window.dmMeta && window.dmMeta.pixel) window.dmMeta.pixel(j.evento.nombre, j.evento.id, j.evento.custom);
+          var destino = 'de=plan&' + datosLink;
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'].forEach(function (k) {
+            if (q.get(k)) destino += '&' + k + '=' + encodeURIComponent(q.get(k));
+          });
+          try { sessionStorage.setItem('dm_de_plan', datosLink); } catch (err) {}
+          // En plan.dealmakerconsulting.com la landing es el dominio principal. En la vista previa de Vercel se sale del
+          // "modo plan" (/?plan=0) y los datos del link viajan en sessionStorage.
+          var landing = /^plan\./.test(location.hostname)
+            ? location.protocol + '//' + location.host.replace(/^plan\./, '') + '/?' + destino
+            : '/?plan=0';
+          setTimeout(function () { location.href = landing; }, 350);
           return;
         }
+
         try {
-          sessionStorage.setItem('lm', JSON.stringify({ n: datos.nombre.split(/\s+/)[0], ig: datos.ig, pr: respuestas.profesion, cb: respuestas.bottleneck }));
-          // Lead: el servidor ya lo mandó a Meta; la página que sigue lo manda por el píxel con el mismo event_id (api/medicion.js).
+          // Lead (solo amarillo): la página que sigue lo manda por el píxel con el mismo event_id (api/medicion.js).
           // Los datos de la persona quedan en esta pestaña solo hasta que carga esa página, para la coincidencia del píxel.
           if (j.evento && j.evento.id) {
             var partes = datos.nombre.toLowerCase().split(/\s+/);
@@ -188,8 +207,7 @@
             sessionStorage.setItem('dm_meta_pendiente', JSON.stringify({ n: j.evento.nombre, id: j.evento.id, c: j.evento.custom, ud: ud }));
           }
         } catch (err) {}
-        // b = opción del principal desafío (no es un dato personal)
-        location.href = '/confirmacion-2?e=' + j.etapa + '&c=' + c + '&v=' + encodeURIComponent(respuestas.profesion) + '&b=' + encodeURIComponent(respuestas.bottleneck);
+        location.href = '/confirmacion-2?' + datosLink + '&s=' + semaforo;
       })
       .catch(function () {
         controles.forEach(function (x) { x.disabled = false; });

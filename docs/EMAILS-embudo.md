@@ -9,8 +9,8 @@ mandar desde GHL o desde el sitio.
 
 Cada secuencia arranca con un dato que el sitio ya le manda a GHL:
 
-* **Secuencia 1, plan calificado:** entra por el webhook de siempre (leads calificados del plan).
-* **Secuencia 2, no califica:** `tipo` = `plan-no-califica` o `aplicacion-no-califica`.
+* **Secuencia 1, plan calificado (amarillo y verde del semáforo):** entra por el webhook de siempre (leads calificados del plan).
+* **Secuencia 2, no califica (rojo del semáforo):** `tipo` = `plan-no-califica` o `aplicacion-no-califica`.
 * **Secuencia 3, dejó el contacto y no terminó el quiz:** `tipo` = `plan-parcial`. Se corta si después llega como calificado o no calificado.
 * **Secuencia 4, empezó a aplicar y no agendó:** `tipo` = `aplicacion-parcial` o `aplicacion-califica`. Se corta cuando agenda.
 * **Secuencia 5, agendó la llamada:** arranca cuando agenda, son 18 emails en 72 horas. Se corta a la hora de la llamada.
