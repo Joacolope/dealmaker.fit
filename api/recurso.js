@@ -3,12 +3,14 @@
 // La respuesta trae el event_id de ese Lead para que el píxel del navegador mande el mismo (deduplicación).
 // Todos los registros (califiquen o no) quedan en la base propia (Neon + respaldo en Vercel Blob, ver _leads.js).
 // Registro parcial (parcial: true): el formulario pide primero el contacto y lo manda apenas la persona pasa ese paso.
-// Queda en Vercel Blob (carpeta roadmap-parciales) y, si existe GHL_WEBHOOK_PARCIALES_URL, va a ese webhook de GHL.
-// No va a Meta ni a la tabla de Neon: no es un lead hasta que termina el formulario.
+// Queda en Vercel Blob (carpeta roadmap-parciales). No va a Meta ni a la tabla de Neon: no es un lead hasta que termina.
+// Webhook de contactos (GHL_WEBHOOK_CONTACTOS_URL, opcional, ver _ghl.js): recibe los parciales y los que no califican,
+// para poder mandarles emails. Los calificados siguen yendo solo a GHL_WEBHOOK_URL.
 // Variables de entorno: GHL_WEBHOOK_URL, META_PIXEL_ID, META_CAPI_ACCESS_TOKEN, DATABASE_URL, BLOB_READ_WRITE_TOKEN,
-// META_TEST_EVENT_CODE (opc.), GHL_WEBHOOK_PARCIALES_URL (opc.)
+// META_TEST_EVENT_CODE (opc.), GHL_WEBHOOK_CONTACTOS_URL (opc.)
 const { enviarLead, idDeRespaldo } = require('./_meta-capi');
-const { guardarRegistro, guardarParcial } = require('./_leads');
+const { guardarRegistro, guardarEnCarpeta } = require('./_leads');
+const { enviarGHL, enviarContacto } = require('./_ghl');
 
 const RECURSO = 'roadmap-dealmaker-fit';
 const SITIO_PLAN = 'https://plan.dealmakerconsulting.com';
@@ -129,17 +131,13 @@ module.exports = async (req, res) => {
   if (b.parcial === true) {
     if (contactoMal) return res.status(400).json({ ok: false, error: 'Datos incompletos o inválidos' });
     const parcial = {
-      parcial: true, recurso: RECURSO, fecha: new Date().toISOString(),
+      parcial: true, tipo: 'plan-parcial', recurso: RECURSO, fecha: new Date().toISOString(),
       nombre: d.nombre, email, instagram: d.instagram, telefono: d.telefono, pais: d.pais, codigo_pais: d.codigo_pais,
       zona_horaria: d.zona_horaria, utm_source: d.utm_source, utm_medium: d.utm_medium, utm_campaign: d.utm_campaign,
       utm_content: d.utm_content, utm_term: d.utm_term, utm_id: d.utm_id, fbclid: d.fbclid, pagina: d.pagina,
       prueba: email.endsWith('@resend.dev') || d.utm_source === 'prueba-tecnica',
     };
-    const destino = process.env.GHL_WEBHOOK_PARCIALES_URL;
-    const [respaldo, ghl] = await Promise.all([
-      guardarParcial(parcial),
-      destino && !parcial.prueba ? enviarGHL(parcial, destino) : Promise.resolve({ ok: false, motivo: 'no se manda' }),
-    ]);
+    const [respaldo, ghl] = await Promise.all([guardarEnCarpeta(parcial, 'roadmap-parciales'), enviarContacto(parcial, 'recurso')]);
     return res.status(200).json({ ok: true, parcial: true, guardado: { respaldo: respaldo.ok || respaldo.motivo, ghl: ghl.ok || ghl.motivo } });
   }
 
@@ -176,11 +174,11 @@ module.exports = async (req, res) => {
     prueba, consentimiento: true, fecha: new Date().toISOString(),
   };
 
-  // 1. GoHighLevel (Inbound Webhook): solo los que califican. El que no califica recibe su roadmap y no se guarda.
-  // GHL guarda el contacto; el Lead a Meta ya no sale de su workflow, sale de acá (paso 2).
+  // 1. GoHighLevel (Inbound Webhook): el que califica va al webhook de siempre. GHL guarda el contacto; el Lead a Meta
+  // no sale de su workflow, sale de acá (paso 2). El que no califica va al webhook de contactos, si está cargado.
   const pedidoGHL = califica
     ? enviarGHL({ ...d, ...extra })
-    : Promise.resolve({ ok: false, motivo: 'no se manda (no califica)' });
+    : enviarContacto({ ...d, ...extra, tipo: 'plan-no-califica' }, 'recurso');
 
   // 2. Lead por CAPI: solo si califica, aunque GHL falle o tarde
   let pedidoCAPI = Promise.resolve('no corresponde (no califica)');
@@ -219,33 +217,3 @@ module.exports = async (req, res) => {
     guardado: { ghl: ghl.ok || ghl.motivo, base: base.ok || base.motivo, respaldo: base.respaldo, mail: 'no se manda', capi, califica, etapa },
   });
 };
-
-// GHL a veces tarda: cada intento tiene su tope (5 s y 3 s) para que el lead nunca se quede esperando.
-// Si GHL no responde, igual se le contesta al formulario y el calificado sigue a WhatsApp.
-async function enviarGHL(datos, destino = process.env.GHL_WEBHOOK_URL) {
-  if (!destino) return { ok: false, motivo: 'falta GHL_WEBHOOK_URL' };
-  const TOPES = [5000, 3000];
-  let motivo = 'sin respuesta';
-  for (let intento = 0; intento < TOPES.length; intento++) {
-    const control = new AbortController();
-    const timer = setTimeout(() => control.abort(), TOPES[intento]);
-    const inicio = Date.now();
-    try {
-      const r = await fetch(destino, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(datos),
-        signal: control.signal,
-      });
-      console.log('recurso: GHL respondió', r.status, 'en', Date.now() - inicio, 'ms');
-      if (r.ok) return { ok: true };
-      motivo = 'HTTP ' + r.status;
-    } catch (e) {
-      motivo = e.name === 'AbortError' ? 'GHL tardó más de ' + TOPES[intento] / 1000 + ' s' : e.message;
-      console.error('recurso: GHL intento', intento + 1, motivo);
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-  return { ok: false, motivo };
-}

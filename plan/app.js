@@ -3,6 +3,7 @@
 // a qué te dedicás → cómo trabajás → horas de presencial → cuánto generás (USD) → asesorados online → qué te frena
 // → si publicás contenido. El último toque envía todo.
 // Al pasar el paso 1 el contacto se guarda como registro parcial (api/recurso.js), por si la persona abandona.
+// También queda en la cookie dm_lead (30 días), para que la aplicación a la llamada (/aplicar) no vuelva a pedir lo mismo.
 // Nada personal viaja en la URL: nombre, Instagram y profesión van por sessionStorage.
 (function () {
   var form = document.getElementById('lm-form');
@@ -95,8 +96,18 @@
     if (document.activeElement) document.activeElement.blur();
     contacto = { nombre: nombre, email: email, ig: ig, telefono: pre[1] + ' ' + digitos, pais: pre[0], codigo_pais: pre[1] };
     guardarParcial();
+    recordarLead();
     ir(2);
   });
+
+  // Cookie dm_lead: contacto, profesión e ingresos, compartida con dealmakerconsulting.com/aplicar (assets/aplicar.js)
+  function recordarLead() {
+    var l = { n: contacto.nombre, e: contacto.email, t: contacto.telefono, p: contacto.pais, cp: contacto.codigo_pais, ig: contacto.ig };
+    if (respuestas.profesion) l.pr = respuestas.profesion;
+    if (respuestas.facturacion) l.f = respuestas.facturacion;
+    var dominio = /(^|\.)dealmakerconsulting\.com$/.test(location.hostname) ? '; Domain=dealmakerconsulting.com' : '';
+    try { document.cookie = 'dm_lead=' + encodeURIComponent(JSON.stringify(l)) + '; Path=/; Max-Age=2592000; SameSite=Lax; Secure' + dominio; } catch (e) {}
+  }
 
   // Lo que viaja en los dos envíos (parcial y completo): contacto y de dónde vino la visita
   function base() {
@@ -136,6 +147,7 @@
     atras.disabled = true;
     paso.querySelector('.error').hidden = true;
     aviso.hidden = false;
+    recordarLead();
 
     var q = new URLSearchParams(location.search);
     var cuerpo = base();

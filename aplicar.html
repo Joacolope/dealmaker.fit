@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicá a tu llamada · DealMaker</title>
+<meta name="description" content="Contanos de tu negocio y elegí día y horario para tu llamada con DealMaker.">
+<!-- Paso previo al calendario: no se indexa -->
+<meta name="robots" content="noindex, nofollow">
+<!-- Aviso de cookies y permiso para medir; también carga Google Tag Manager -->
+<script async src="/assets/aviso.js" data-gtm="GTM-NQ8RKDRH"></script>
+<!-- Meta: píxel + API de conversiones (un solo lugar: api/medicion.js; el ID sale de META_PIXEL_ID) -->
+<script async src="/api/medicion"></script>
+<link rel="icon" href="/assets/logo-dm.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/landing.css">
+<link rel="stylesheet" href="/assets/aplicar.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><img src="/assets/logo-dm.svg" alt="" width="34" height="34">DealMaker</a>
+  </div>
+</header>
+
+<main class="landing aplicar">
+
+  <!-- ===== Aplicación: contacto + preguntas. Lo que ya se sabe de la persona (cookie dm_lead) no se vuelve a pedir ===== -->
+  <section class="ap-inicio" id="aplicacion">
+    <div class="section-head">
+      <p class="kicker">Antes de agendar</p>
+      <h1>Contanos de tu negocio</h1>
+      <p class="section-sub">Son 2 minutos. Con tus respuestas llegamos a la llamada sabiendo dónde estás.</p>
+    </div>
+
+    <form class="ap-form" id="ap-form" novalidate>
+      <input class="trampa-bot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="progreso"><button type="button" class="atras" aria-label="Volver al paso anterior" hidden></button><div class="barra" role="progressbar" aria-label="Avance del formulario" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><span></span></div></div>
+      <p class="conocido" hidden>Seguís como <b></b> · <button type="button">Cambiar mis datos</button></p>
+
+      <div class="paso" data-id="contacto" data-tipo="contacto">
+        <h2>¿A quién le agendamos la llamada?</h2>
+        <label class="campo"><span>Nombre</span><input type="text" name="nombre" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next" required></label>
+        <div class="tel">
+          <label class="campo campo--pais"><span>País</span>
+            <select name="prefijo" required>
+              <option value="" disabled selected>Elegí</option>
+              <option value="AR|+54">🇦🇷 +54</option>
+              <option value="UY|+598">🇺🇾 +598</option>
+              <option value="CL|+56">🇨🇱 +56</option>
+              <option value="PY|+595">🇵🇾 +595</option>
+              <option value="BO|+591">🇧🇴 +591</option>
+              <option value="PE|+51">🇵🇪 +51</option>
+              <option value="CO|+57">🇨🇴 +57</option>
+              <option value="EC|+593">🇪🇨 +593</option>
+              <option value="VE|+58">🇻🇪 +58</option>
+              <option value="MX|+52">🇲🇽 +52</option>
+              <option value="CR|+506">🇨🇷 +506</option>
+              <option value="PA|+507">🇵🇦 +507</option>
+              <option value="GT|+502">🇬🇹 +502</option>
+              <option value="SV|+503">🇸🇻 +503</option>
+              <option value="HN|+504">🇭🇳 +504</option>
+              <option value="NI|+505">🇳🇮 +505</option>
+              <option value="DO|+1">🇩🇴 +1</option>
+              <option value="PR|+1">🇵🇷 +1</option>
+              <option value="ES|+34">🇪🇸 +34</option>
+              <option value="US|+1">🇺🇸 +1</option>
+              <option value="BR|+55">🇧🇷 +55</option>
+            </select>
+          </label>
+          <label class="campo"><span>WhatsApp</span><input type="tel" name="whatsapp" placeholder="Tu número" autocomplete="tel-national" inputmode="tel" enterkeyhint="next" required></label>
+        </div>
+        <label class="campo"><span>Email</span><input type="email" name="email" placeholder="tu@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required></label>
+        <label class="campo"><span>Instagram</span><input type="text" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@ramiro.previley" enterkeyhint="next" required></label>
+        <p class="error" hidden></p>
+        <button type="submit" class="boton">Siguiente →</button>
+        <p class="seguro">Al seguir aceptás que te escribamos por WhatsApp y email · No vendemos tus datos</p>
+      </div>
+
+      <div class="paso" data-id="profesion" data-tipo="opciones" data-campo="profesion" hidden>
+        <h2>¿Hoy a qué te dedicás?</h2>
+        <div class="opciones">
+          <button type="button" class="opcion" data-valor="online">Entrenador online</button>
+          <button type="button" class="opcion" data-valor="entrenador">Entrenador personal o profe de gimnasio</button>
+          <button type="button" class="opcion" data-valor="nutricionista">Nutricionista</button>
+          <button type="button" class="opcion" data-valor="kinesiologo">Kinesiólogo</button>
+          <button type="button" class="opcion" data-valor="dueno">Dueño de gimnasio o estudio</button>
+          <button type="button" class="opcion" data-valor="estudiante">Todavía estoy estudiando</button>
+          <button type="button" class="opcion" data-valor="otro">Trabajo en otra cosa</button>
+        </div>
+      </div>
+
+      <div class="paso" data-id="facturacion" data-tipo="opciones" data-campo="facturacion" hidden>
+        <h2>¿Cuánto generás por mes con tu profesión? (USD)</h2>
+        <p class="nota-paso">Un estimado alcanza.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-valor="nada">Todavía nada</button>
+          <button type="button" class="opcion" data-valor="menos-1000">Menos de 1.000</button>
+          <button type="button" class="opcion" data-valor="1000-2000">Entre 1.000 y 2.000</button>
+          <button type="button" class="opcion" data-valor="2000-3000">Entre 2.000 y 3.000</button>
+          <button type="button" class="opcion" data-valor="3000-4000">Entre 3.000 y 4.000</button>
+          <button type="button" class="opcion" data-valor="4000-5000">Entre 4.000 y 5.000</button>
+          <button type="button" class="opcion" data-valor="mas-5000">Más de 5.000</button>
+        </div>
+      </div>
+
+      <div class="paso" data-id="objetivo" data-tipo="texto" hidden>
+        <h2>¿Qué te gustaría lograr en los próximos 3 meses?</h2>
+        <p class="nota-paso">En una o dos frases, con tus palabras.</p>
+        <label class="campo campo--texto"><span>Tu objetivo</span><textarea name="objetivo" rows="3" maxlength="300" placeholder="Por ejemplo: sumar 10 asesorados online y dejar el turno de la mañana" required></textarea></label>
+        <p class="error" hidden></p>
+        <button type="submit" class="boton">Siguiente →</button>
+      </div>
+
+      <div class="paso" data-id="probado" data-tipo="multi" data-campo="probado" hidden>
+        <h2>¿Qué probaste hasta ahora para conseguir asesorados online?</h2>
+        <p class="nota-paso">Podés marcar más de una.</p>
+        <div class="opciones opciones--multi">
+          <button type="button" class="opcion" data-valor="contenido" aria-pressed="false">Publicar contenido en Instagram</button>
+          <button type="button" class="opcion" data-valor="anuncios" aria-pressed="false">Anuncios pagos</button>
+          <button type="button" class="opcion" data-valor="recomendaciones" aria-pressed="false">Recomendaciones y boca a boca</button>
+          <button type="button" class="opcion" data-valor="curso" aria-pressed="false">Un curso o una mentoría</button>
+          <button type="button" class="opcion" data-valor="nada" data-solo aria-pressed="false">Todavía nada</button>
+        </div>
+        <p class="error" hidden></p>
+        <button type="submit" class="boton">Siguiente →</button>
+      </div>
+
+      <div class="paso" data-id="precio" data-tipo="opciones" data-campo="precio" hidden>
+        <h2>¿Cuánto cobrás por mes a cada asesorado? (USD)</h2>
+        <div class="opciones">
+          <button type="button" class="opcion" data-valor="no-cobro">Todavía no cobro online</button>
+          <button type="button" class="opcion" data-valor="menos-50">Menos de 50</button>
+          <button type="button" class="opcion" data-valor="50-100">Entre 50 y 100</button>
+          <button type="button" class="opcion" data-valor="100-200">Entre 100 y 200</button>
+          <button type="button" class="opcion" data-valor="mas-200">Más de 200</button>
+        </div>
+      </div>
+
+      <div class="paso" data-id="urgencia" data-tipo="opciones" data-campo="urgencia" hidden>
+        <h2>¿Cuándo querés empezar?</h2>
+        <div class="opciones">
+          <button type="button" class="opcion" data-valor="este-mes">Este mes</button>
+          <button type="button" class="opcion" data-valor="1-3-meses">En 1 a 3 meses</button>
+          <button type="button" class="opcion" data-valor="mas-adelante">Más adelante</button>
+          <button type="button" class="opcion" data-valor="mirando">Solo estoy mirando</button>
+        </div>
+      </div>
+
+      <div class="paso" data-id="inversion" data-tipo="opciones" data-campo="inversion" hidden>
+        <h2>Si vemos que podemos ayudarte, ¿podés invertir en tu negocio?</h2>
+        <div class="opciones">
+          <button type="button" class="opcion" data-valor="si">Sí</button>
+          <button type="button" class="opcion" data-valor="financiar">Sí, pero tendría que financiarlo</button>
+          <button type="button" class="opcion" data-valor="no">Hoy no puedo</button>
+        </div>
+      </div>
+
+      <div class="paso" data-id="decision" data-tipo="opciones" data-campo="decision" hidden>
+        <h2>¿La decisión la tomás solo?</h2>
+        <div class="opciones">
+          <button type="button" class="opcion" data-valor="solo">Sí, decido yo</button>
+          <button type="button" class="opcion" data-valor="acompanado">La hablo con mi pareja o socio</button>
+        </div>
+        <p class="error" hidden></p>
+        <p class="seguro enviando" hidden>Un segundo…</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Califica: el calendario, con nombre, email y WhatsApp ya cargados ===== -->
+  <section class="agenda" id="agenda" hidden>
+    <div class="section-head">
+      <p class="kicker">Último paso</p>
+      <h2><span id="ap-nombre">Listo</span>, elegí día y horario</h2>
+      <p class="section-sub">Reservá tu llamada. Te llega la confirmación por WhatsApp y email.</p>
+    </div>
+    <div class="calendar-card">
+      <iframe data-src="https://api.leadconnectorhq.com/widget/booking/pRFjQaIoSsOr8Kms5skX" src="about:blank" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="pRFjQaIoSsOr8Kms5skX_aplicar" title="Calendario"></iframe>
+    </div>
+    <p class="calendar-fallback">¿No ves el calendario? <a id="ap-calendario" href="https://api.leadconnectorhq.com/widget/booking/pRFjQaIoSsOr8Kms5skX" target="_blank" rel="noopener">Abrilo acá</a></p>
+  </section>
+
+  <!-- ===== No califica para la llamada: salida amable al plan gratis; queda en seguimiento por email ===== -->
+  <section class="ap-despues" id="despues" hidden>
+    <div class="section-head">
+      <p class="kicker">Gracias por contarnos</p>
+      <h2>Hoy te conviene empezar por el plan</h2>
+      <p class="section-sub">Por lo que nos contaste, una llamada todavía no es el mejor paso. Te dejamos gratis el plan paso a paso para conseguir asesorados online con tu contenido, y te vamos a ir mandando más recursos.</p>
+    </div>
+    <div class="cta-row"><a class="btn btn-lg" href="https://plan.dealmakerconsulting.com/">Ver el plan gratis</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="pie-marca" aria-hidden="true">DealMaker <span>FIT</span></p>
+  <ul class="pie-sellos"><li>+200 clientes</li></ul>
+  <p>Copyright 2024, Ramiro Previley All rights reserved.This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc</p>
+  <p class="pie-legales"><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><button type="button" data-cookies>Cookies</button></p>
+</footer>
+
+<script src="/assets/aplicar.js"></script>
+</body>
+</html>

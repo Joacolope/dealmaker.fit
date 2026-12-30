@@ -40,10 +40,10 @@ async function guardarNeon(registro) {
   }
 }
 
-// Registro parcial (solo el contacto, antes de las preguntas): va únicamente a Blob, en su propia carpeta
-async function guardarParcial(registro) {
-  const r = await guardarBlob(registro, 'roadmap-parciales');
-  if (!r.ok) console.error('recurso: Blob no guardó el parcial', r.motivo, registro.email);
+// Registros que no van a la tabla de Neon (parciales del plan, aplicaciones a la llamada): solo a Blob, cada uno en su carpeta
+async function guardarEnCarpeta(registro, carpeta) {
+  const r = await guardarBlob(registro, carpeta);
+  if (!r.ok) console.error(carpeta + ': Blob no guardó el registro', r.motivo, registro.email);
   return r;
 }
 
@@ -61,4 +61,4 @@ async function guardarBlob(registro, carpeta = 'roadmap') {
   }
 }
 
-module.exports = { guardarRegistro, guardarParcial };
+module.exports = { guardarRegistro, guardarEnCarpeta };

@@ -40,11 +40,14 @@ Solo una barra de progreso amarilla (sin "Paso X de 8" ni porcentaje) y flecha p
 Cada respuesta viaja con su `_texto` (la frase de la opción). `modalidad`, `horas`, `asesorados` y `contenido` son opcionales
 para el servidor (la página vieja no las manda) y quedan en la columna `datos` de Neon, sin columnas propias.
 
-**Registro parcial:** al pasar el paso 1, el contacto se manda a `/api/recurso` con `parcial: true`. Queda en Vercel Blob
-(carpeta `roadmap-parciales/`) y, si está cargada `GHL_WEBHOOK_PARCIALES_URL`, va a ese webhook de GHL (para escribirle al que
-abandonó). No va a Meta ni a la tabla de Neon, y no pasa por `GHL_WEBHOOK_URL`: el workflow de calificados no se entera.
+**Registro parcial:** al pasar el paso 1, el contacto se manda a `/api/recurso` con `parcial: true` y queda en Vercel Blob
+(carpeta `roadmap-parciales/`). No va a Meta ni a la tabla de Neon.
 
-A `GHL_WEBHOOK_URL` llegan **solo los leads que califican**, recién al terminar el paso 8.
+**Dos webhooks de GHL** (`api/_ghl.js`):
+- `GHL_WEBHOOK_URL`: solo los leads del plan que califican, recién al terminar el paso 8 (el de siempre, no cambia).
+- `GHL_WEBHOOK_CONTACTOS_URL` (opcional): todos los demás contactos, para las secuencias de email y WhatsApp. Cada envío lleva
+  `tipo`: `plan-parcial` (dejó el contacto y no terminó), `plan-no-califica`, `aplicacion-parcial`, `aplicacion-califica` o
+  `aplicacion-no-califica`. Si la variable no está cargada no se manda nada y todo sigue funcionando.
 
 `califica = facturacion` de 1.000 USD o más `&& profesion` no es `empleado`, `estudiante` ni `otro`. Las demás preguntas no
 califican ni descalifican.
@@ -52,6 +55,30 @@ califican ni descalifican.
 publica todas las semanas o todos los días · `media` = el resto de los que califican · `baja` = no califica.
 No califica → confirmación 1 con el botón a su roadmap. Solo el que califica → confirmación 2 (WhatsApp)
 y Lead por CAPI. La etapa (qué documento recibe) sale siempre de la facturación.
+
+## Aplicación a la llamada (`/aplicar`, borrador sin publicar)
+
+Módulo aparte del plan: `aplicar.html`, `assets/aplicar.js`, `assets/aplicar.css` y `api/aplicacion.js`. Cada módulo funciona
+aunque el otro se apague. Todavía ningún botón del sitio lleva a `/aplicar`; cuando se publique, los "Agendar llamada" de la
+landing pasan a apuntar ahí (hoy van directo al calendario de `#agenda`).
+
+Pasos (visita fría: 9; viniendo del plan en el mismo navegador: 6, porque no repite contacto, profesión ni ingresos):
+contacto → `profesion` → `facturacion` → `objetivo` (texto, hasta 300 caracteres) → `probado` (varias: `contenido` / `anuncios` /
+`recomendaciones` / `curso` / `nada`) → `precio` (`no-cobro` / `menos-50` / `50-100` / `100-200` / `mas-200`) → `urgencia`
+(`este-mes` / `1-3-meses` / `mas-adelante` / `mirando`) → `inversion` (`si` / `financiar` / `no`) → `decision` (`solo` / `acompanado`).
+
+Lo que ya se sabe viaja en la cookie `dm_lead` (30 días, dominio `dealmakerconsulting.com`): contacto, profesión e ingresos.
+La escriben el quiz del plan y esta página. "Cambiar mis datos" la borra y vuelve a pedir todo.
+
+`califica` = profesión que no sea `estudiante` ni `otro` `&&` ingresos de 1.000 USD o más `&&` `inversion` distinta de `no`
+`&&` `urgencia` distinta de `mirando`. `prioridad`: `alta` = quiere empezar este mes y puede invertir sin financiar · `media` = el
+resto de los que califican · `baja` = no califica.
+- Califica → se muestra el calendario de GHL con nombre, email y WhatsApp precargados (`first_name`, `last_name`, `email`, `phone`)
+  y sale `SubmitApplication` a Meta por CAPI y por el píxel con el mismo `event_id`. `Schedule` sigue saliendo en `/gracias`.
+- No califica → pantalla con el botón al plan gratis. No ve el calendario ni va a Meta; queda para el seguimiento por email.
+
+Todo queda en Vercel Blob (`aplicaciones/` y `aplicaciones-parciales/`) y va al webhook de contactos de GHL si está cargado.
+No usa la tabla de Neon (el reintento diario de Meta es solo para el Lead del plan).
 
 ## Diferencias con el original
 

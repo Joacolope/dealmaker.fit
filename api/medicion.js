@@ -6,6 +6,7 @@
 //   - PageView: en todas las páginas.
 //   - El evento del atributo data-evento del <script> (hoy: Schedule en /gracias), una vez por pestaña.
 //   - El evento que dejó pendiente la página anterior (hoy: Lead, que el servidor ya mandó desde /api/recurso).
+//   - El que le pide la página con dmMeta.pixel (hoy: SubmitApplication en /aplicar, que el servidor ya mandó desde /api/aplicacion).
 // Para probar: abrir cualquier página con ?test_event_code=TEST12345 (queda recordado en esa pestaña).
 
 function navegador() {
@@ -77,7 +78,8 @@ function navegador() {
     sesion.poner('dm_meta_hecho_' + propio, '1');
     evento(propio);
   }
-  window.dmMeta = { evento: evento };
+  // pixel: para un evento que el servidor ya mandó por su cuenta (mismo event_id), sin cambiar de página (hoy: SubmitApplication en /aplicar)
+  window.dmMeta = { evento: evento, pixel: alPixel };
   });
 }
 

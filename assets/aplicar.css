@@ -1,0 +1,77 @@
+/* Aplicación a la llamada (/aplicar): tarjeta con el contacto y las preguntas, una por pantalla.
+   Mismo formulario que el quiz del plan (plan/plan.css), con los colores de las landings (base.css).
+   Las reglas están copiadas a propósito: cada módulo funciona aunque el otro cambie o se apague. */
+.aplicar { --banda: #f5f5f7; --sec: #707070; --acento-vivo: #FFE100; }
+.aplicar .ap-inicio { padding-top: 48px; background: var(--soft); min-height: calc(100vh - 56px); box-sizing: border-box; }
+.aplicar .section-head { margin-bottom: 28px; }
+.aplicar .section-head h1 { margin: 0; font-size: clamp(30px, 4.4vw, 48px); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+.aplicar section[hidden] { display: none; }
+.ap-despues { min-height: calc(100vh - 56px); box-sizing: border-box; }
+
+.ap-form { position: relative; box-sizing: border-box; max-width: 520px; margin: 0 auto; padding: 18px 18px 14px; border: 1px solid #e8e8ed; border-radius: 28px; background: #fff; box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .28), 0 1px 2px rgba(0, 0, 0, .04); }
+.ap-form * { box-sizing: border-box; }
+.ap-form button, .ap-form input, .ap-form select, .ap-form textarea { font-family: inherit; color: var(--ink); }
+
+/* Solo la barra, que se va llenando en amarillo; desde el segundo paso aparece la flecha para volver */
+.progreso { display: flex; align-items: center; gap: 10px; min-height: 28px; margin: 0 0 10px; }
+.barra { flex: 1; height: 7px; border-radius: 7px; background: #ececf0; overflow: hidden; }
+.barra span { display: block; width: calc(var(--avance, .1) * 100%); height: 100%; border-radius: inherit; background: var(--acento-vivo); transition: width .35s ease; }
+.atras { flex: none; position: relative; width: 28px; height: 28px; margin: -4px 0; padding: 0; border: 1px solid #e3e3e8; border-radius: 50%; background: #fff; cursor: pointer; }
+.atras[hidden] { display: none; }
+.atras::before { content: ""; position: absolute; left: 11px; top: 9px; width: 7px; height: 7px; border-left: 2px solid var(--sec); border-bottom: 2px solid var(--sec); transform: rotate(45deg); }
+.atras:hover { border-color: var(--ink); }
+
+/* "Seguís como Juan · Cambiar mis datos": cuando el contacto ya se conoce y no se vuelve a pedir */
+.conocido { margin: 0 0 12px; font-size: 13.5px; color: var(--sec); }
+.conocido[hidden] { display: none; }
+.conocido b { color: var(--ink); font-weight: 600; }
+.conocido button { padding: 0; border: 0; background: none; font-size: inherit; color: var(--sec); text-decoration: underline; cursor: pointer; }
+
+.paso { animation: ap-entra .28s ease both; }
+.paso[hidden] { display: none; }
+@keyframes ap-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .paso { animation: none; } .barra span { transition: none; } }
+.paso h2 { margin: 0 0 12px; font-size: min(21px, 4.7vw); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.nota-paso { margin: -6px 0 12px; font-size: 14px; line-height: 1.4; color: var(--sec); }
+
+/* Opciones: fila gris con un círculo a la izquierda; la elegida se pone negra con el círculo marcado */
+.opciones { display: grid; gap: 8px; }
+.opcion { position: relative; width: 100%; min-height: 50px; padding: 12px 16px 12px 48px; border: 1px solid transparent; border-radius: 14px; background: var(--banda); font-size: 16px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; transition: background .15s, border-color .15s, color .15s, transform .1s; }
+.opcion::before { content: ""; position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border: 2px solid #c7c7cc; border-radius: 50%; background: #fff; transition: border-color .15s, box-shadow .15s; }
+@media (hover: hover) { .opcion:hover { border-color: #c7c7cc; background: #fff; } }
+.opcion:active { transform: scale(.985); }
+.ap-form .opcion.elegida { border-color: var(--ink); background: var(--ink); color: #fff; }
+.opcion.elegida::before { border-color: #fff; background: var(--acento-vivo); box-shadow: inset 0 0 0 3px var(--ink); }
+.opcion:disabled { cursor: wait; }
+/* Varias respuestas: casilla cuadrada en vez de círculo */
+.opciones--multi { margin-bottom: 12px; }
+.opciones--multi .opcion::before { border-radius: 6px; }
+
+/* Campos con la etiqueta adentro (siempre visible) */
+.campo { position: relative; display: block; margin-bottom: 6px; }
+.campo > span { position: absolute; left: 15px; top: 6px; z-index: 1; font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--sec); pointer-events: none; transition: color .15s; }
+.campo input, .campo select, .campo textarea { display: block; width: 100%; height: 50px; padding: 21px 14px 5px; border: 1px solid #d2d2d7; border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.4; transition: border-color .15s, box-shadow .15s; }
+.campo textarea { height: auto; min-height: 104px; padding-top: 24px; resize: vertical; }
+.campo--texto { margin-bottom: 12px; }
+.campo input::placeholder, .campo textarea::placeholder { color: #aeaeb2; }
+.campo select { -webkit-appearance: none; appearance: none; padding-right: 30px; cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1.5l5 5 5-5%27 fill=%27none%27 stroke=%27%2386868b%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat right 12px center; }
+.ap-form .campo select:invalid { color: #aeaeb2; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(29, 29, 31, .1); }
+.campo:focus-within > span { color: var(--ink); }
+.campo .invalido { border-color: #D92D20; box-shadow: 0 0 0 3px rgba(217, 45, 32, .12); }
+.tel { display: grid; grid-template-columns: 108px 1fr; gap: 8px; }
+.trampa-bot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ap-form .error { margin: 2px 0 10px; font-size: 14px; font-weight: 600; color: #B42318; }
+.ap-form .error[hidden], .seguro[hidden] { display: none; }
+.seguro { margin: 8px 0 0; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--sec); }
+
+.boton { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; padding: 12px 24px; border: 0; border-radius: 999px; background: var(--ink); font-size: 17px; font-weight: 700; cursor: pointer; }
+.ap-form .boton { color: #fff; }
+.boton:disabled { opacity: .55; cursor: wait; }
+
+@media (max-width: 640px) {
+  .aplicar .ap-inicio { padding-top: 28px; padding-inline: 14px; }
+  .aplicar .section-head { margin-bottom: 20px; }
+  .aplicar .section-head h1 { font-size: 28px; line-height: 1.1; }
+  .aplicar .section-sub { margin-top: 10px; font-size: 16px; }
+}
