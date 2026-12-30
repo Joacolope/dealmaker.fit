@@ -9,6 +9,7 @@
 const { enviarEvento, idDeRespaldo } = require('./_meta-capi');
 const { guardarEnCarpeta } = require('./_leads');
 const { enviarContacto } = require('./_ghl');
+const emails = require('./_emails');
 
 const RECURSO = 'aplicacion-llamada';
 
@@ -55,6 +56,12 @@ const OPCIONES = { profesion: PROFESION, facturacion: FACTURACION, precio: PRECI
 const PROFESION_NO = ['estudiante', 'otro'];
 const FACTURACION_NO = ['nada', 'menos-1000'];
 
+// El que no califica recibe por email el plan de su etapa (mismas etapas que api/recurso.js)
+const PLAN_DE = {
+  nada: 'tecnico', 'menos-1000': 'tecnico', '1000-2000': 'crecimiento', '2000-3000': 'crecimiento',
+  '3000-4000': 'emprendedor', '4000-5000': 'emprendedor', 'mas-5000': 'empresario',
+};
+
 const SIN_PERMISO = 'sin permiso de cookies';
 const texto = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 200);
 const permitido = (lista, v) => Object.prototype.hasOwnProperty.call(lista, v);
@@ -95,6 +102,7 @@ module.exports = async (req, res) => {
   // Registro parcial: la persona dejó el contacto y empezó las preguntas. Se guarda y se responde; no califica ni va a Meta.
   if (b.parcial === true) {
     const parcial = { ...contacto, parcial: true, tipo: 'aplicacion-parcial', recurso: RECURSO, fecha, prueba };
+    emails.enSegundoPlano(emails.iniciar('aplicacion', { email, nombre: contacto.nombre, zona: contacto.zona_horaria }));
     const [respaldo, ghl] = await Promise.all([guardarEnCarpeta(parcial, 'aplicaciones-parciales'), enviarContacto(parcial, 'aplicacion')]);
     return res.status(200).json({ ok: true, parcial: true, guardado: { respaldo: respaldo.ok || respaldo.motivo, ghl: ghl.ok || ghl.motivo } });
   }
@@ -124,6 +132,11 @@ module.exports = async (req, res) => {
     ...d, tipo: califica ? 'aplicacion-califica' : 'aplicacion-no-califica', recurso: RECURSO, califica, prioridad,
     fbp, fbc, ip, user_agent: texto(req.headers['user-agent'], 400), event_id: eventId, prueba, consentimiento: true, fecha,
   };
+
+  // Emails (apagados hasta que se carguen sus variables, ver _emails.js): si califica, los que lo invitan a elegir horario
+  // hasta que agende; si no, se corta eso y entra al seguimiento con el plan de su etapa.
+  const persona = { email, nombre: d.nombre, zona: d.zona_horaria, plan: 'https://plan.dealmakerconsulting.com/roadmap/' + PLAN_DE[d.facturacion] + '?c=' + d.facturacion };
+  emails.enSegundoPlano(califica ? emails.iniciar('aplicacion', persona) : emails.iniciar('no-califica', persona, { cierra: 'aplicacion' }));
 
   // SubmitApplication por CAPI: solo si califica. No sale si la persona rechazó las cookies de medición
   // (o está en Europa y no las aceptó), ni en las pruebas sin código de "Probar eventos".

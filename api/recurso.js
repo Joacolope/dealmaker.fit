@@ -6,11 +6,13 @@
 // Queda en Vercel Blob (carpeta roadmap-parciales). No va a Meta ni a la tabla de Neon: no es un lead hasta que termina.
 // Webhook de contactos (GHL_WEBHOOK_CONTACTOS_URL, opcional, ver _ghl.js): recibe los parciales y los que no califican,
 // para poder mandarles emails. Los calificados siguen yendo solo a GHL_WEBHOOK_URL.
+// Emails (apagados hasta que se carguen sus variables, ver _emails.js): el parcial, el que califica y el que no, cada uno con su secuencia.
 // Variables de entorno: GHL_WEBHOOK_URL, META_PIXEL_ID, META_CAPI_ACCESS_TOKEN, DATABASE_URL, BLOB_READ_WRITE_TOKEN,
 // META_TEST_EVENT_CODE (opc.), GHL_WEBHOOK_CONTACTOS_URL (opc.)
 const { enviarLead, idDeRespaldo } = require('./_meta-capi');
 const { guardarRegistro, guardarEnCarpeta } = require('./_leads');
 const { enviarGHL, enviarContacto } = require('./_ghl');
+const emails = require('./_emails');
 
 const RECURSO = 'roadmap-dealmaker-fit';
 const SITIO_PLAN = 'https://plan.dealmakerconsulting.com';
@@ -137,6 +139,7 @@ module.exports = async (req, res) => {
       utm_content: d.utm_content, utm_term: d.utm_term, utm_id: d.utm_id, fbclid: d.fbclid, pagina: d.pagina,
       prueba: email.endsWith('@resend.dev') || d.utm_source === 'prueba-tecnica',
     };
+    emails.enSegundoPlano(emails.iniciar('plan-parcial', { email, nombre: d.nombre, zona: d.zona_horaria }));
     const [respaldo, ghl] = await Promise.all([guardarEnCarpeta(parcial, 'roadmap-parciales'), enviarContacto(parcial, 'recurso')]);
     return res.status(200).json({ ok: true, parcial: true, guardado: { respaldo: respaldo.ok || respaldo.motivo, ghl: ghl.ok || ghl.motivo } });
   }
@@ -175,6 +178,8 @@ module.exports = async (req, res) => {
     fbp, fbc, ip, user_agent: texto(req.headers['user-agent'], 400), event_id: idDeRespaldo(email, RECURSO),
     prueba, consentimiento: true, fecha: new Date().toISOString(),
   };
+
+  emails.enSegundoPlano(emails.iniciar(califica ? 'plan-califica' : 'no-califica', { email, nombre: d.nombre, zona: d.zona_horaria, plan: url }));
 
   // 1. GoHighLevel (Inbound Webhook): el que califica va al webhook de siempre. GHL guarda el contacto; el Lead a Meta
   // no sale de su workflow, sale de acá (paso 2). El que no califica va al webhook de contactos, si está cargado.

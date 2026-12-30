@@ -87,6 +87,40 @@ resto de los que califican · `baja` = no califica.
 Todo queda en Vercel Blob (`aplicaciones/` y `aplicaciones-parciales/`) y va al webhook de contactos de GHL si está cargado.
 No usa la tabla de Neon (el reintento diario de Meta es solo para el Lead del plan).
 
+## Emails por Resend (borrador, apagado)
+
+`api/_emails.js` programa en Resend la secuencia entera cuando pasa algo y cancela lo pendiente cuando la persona avanza, agenda o
+se da de baja. Los textos se editan en `docs/EMAILS-embudo.md` y se pasan al sitio con `node herramientas/armar-emails.js`.
+
+| Pasa esto | Secuencia | Corta |
+|---|---|---|
+| Deja el contacto en el quiz | 3 | |
+| Termina el quiz en amarillo o verde | 1 | la 3 |
+| Termina el quiz en rojo, o no califica en la aplicación | 2 | la 3 o la 4 |
+| Empieza la aplicación | 4 | la 1, la 2 y la 3 |
+| Agenda la llamada (aviso de GHL a `/api/cita`) | 5 | todas las otras |
+| Cancela la llamada | | la 5 |
+| Se da de baja (`/api/baja`) | | todo, para siempre |
+
+El email con el plan (1.1 o 2.1) sale una sola vez y no se corta aunque agende. Cada persona está en una sola secuencia a la vez.
+Los horarios son los de la persona y ninguno sale entre las 22 y las 8 (salvo el 5.1, que sale al agendar).
+Queda registro en Neon: `emails_contactos` y `emails_programados` (`docs/neon-emails.sql`).
+
+**Para encenderlo, en orden:**
+1. Crear la cuenta de Resend y verificar un subdominio de envío (por ejemplo `mail.dealmakerconsulting.com`) con los registros DNS que da Resend.
+2. Crear las tablas: `node herramientas/crear-tabla.js` (con `DATABASE_URL`; no toca las que ya están).
+3. Cargar en Vercel, Production: `RESEND_API_KEY`, `EMAILS_REMITENTE`, `EMAILS_SECRETO`, `EMAILS_CITA_CLAVE` y, si hace falta, `EMAILS_RESPONDER_A`.
+4. Publicar, con `EMAILS_SOLO_A` = tu email y `EMAILS_ACTIVOS` = `si`. Hacer el quiz y agendar una prueba.
+5. Conectar GoHighLevel (abajo) y borrar `EMAILS_SOLO_A` para que reciban todos. Cada cambio de variable necesita un deploy nuevo.
+
+**Conectar GoHighLevel:** tres workflows sobre el calendario de la llamada (cita agendada, reprogramada y cancelada), cada uno con la
+acción Webhook, POST a `https://dealmakerconsulting.com/api/cita`, y en Custom Data `clave` = el valor de `EMAILS_CITA_CLAVE` y
+`evento` = `agendada`, `reprogramada` o `cancelada`. GHL agrega solo el email y la hora de la cita (`calendar.startTime` y
+`calendar.selectedTimezone`). Eso hay que confirmarlo con una cita de prueba: si la hora no llega así, `/api/cita` responde 422 y
+no manda la secuencia 5. En ese caso se agregan `inicio` y `zona` en Custom Data.
+
+Si las secuencias salen por acá, no hay que armarlas también en GHL: llegarían dobles.
+
 ## Diferencias con el original
 
 - **Datos:** en vez de Supabase, todo registro queda en Neon y cada lead **calificado** además va al **Inbound Webhook de GoHighLevel** (`GHL_WEBHOOK_URL`), que manda la notificación.
@@ -94,7 +128,7 @@ No usa la tabla de Neon (el reintento diario de Meta es solo para el Lead del pl
   Lleva: contacto, respuestas (`ejerce`, `profesion`, `modalidad`, `horas`, `facturacion`, `asesorados`, `bottleneck`, `contenido`,
   cada una con su `_texto`), `prioridad`, etapa,
   `utm_source/medium/campaign/content/term/id`, `fbclid`, `fbc`, `fbp`, `ip`, `user_agent`, `event_id`, `pagina` y `prueba`.
-- **Mail:** no se manda. El no calificado tiene el botón directo a su roadmap en la confirmación 1.
+- **Mail:** apagado hasta encender Resend (ver "Emails por Resend").
 - **Práctica constante (roleplay):** el roadmap de DealMaker no la define, así que las etapas no tienen esa hoja.
   Cada etapa cierra con su trampa, su señal de avance y lo que hace falta para pasar a la siguiente.
 - **Acento:** amarillo `#FFEE07`. Sobre blanco no se lee como texto, así que se usa como marcador/subrayado; en las

@@ -40,8 +40,10 @@
     }
   ],
   "functions": {
-    "api/recurso.js": { "maxDuration": 20 },
-    "api/aplicacion.js": { "maxDuration": 20 },
+    "api/recurso.js": { "maxDuration": 60 },
+    "api/aplicacion.js": { "maxDuration": 60 },
+    "api/cita.js": { "maxDuration": 60 },
+    "api/baja.js": { "maxDuration": 60 },
     "api/evento.js": { "maxDuration": 10 },
     "api/reintentar-meta.js": { "maxDuration": 60 }
   },
