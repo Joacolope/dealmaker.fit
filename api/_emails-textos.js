@@ -59,8 +59,7 @@ module.exports = {
       "{{nombre}}, hace una semana me pediste el plan, en estos días vimos tres cosas,",
       "que el contenido que enseña no es el que vende, que si no se entiende a quién ayudás te comparan por precio, y que el problema no es el país, es la oferta",
       "Ahora la parte incómoda, si seguís con 10 o 12 horas por día en presencial, el tiempo para armar esto no va a aparecer solo, y el otro coach, ese que ves construir el negocio que vos decís que querés, sigue avanzando",
-      "Las llamadas son 1 a 1, por eso hay pocos horarios por semana y se van ocupando",
-      "Elegí el tuyo ahora que lo tenés fresco",
+      "Elegí tu horario ahora que lo tenés fresco",
       "[LINK_LLAMADA]",
       "Rama",
       "PD, no hace falta que tengas todo ordenado para venir, para eso es la llamada"
