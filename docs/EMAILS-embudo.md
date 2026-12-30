@@ -1,6 +1,9 @@
 # Emails del embudo (borrador)
 
-Solo emails, el WhatsApp va aparte. Están escritos para pegar en GHL, con comas en vez de puntos y sin guiones largos.
+Solo emails, el WhatsApp va aparte. Están escritos con comas en vez de puntos y sin guiones largos.
+Los recordatorios de la llamada (confirmación, 24 horas antes, 1 hora antes, 10 minutos antes y ausente) están aparte, en
+`docs/EMAILS-recordatorios-ghl.md`, porque van en GHL. Los de este archivo no usan ningún dato de la cita, así que se pueden
+mandar desde GHL o desde el sitio.
 
 ## Cómo usarlos
 
@@ -10,13 +13,13 @@ Cada secuencia arranca con un dato que el sitio ya le manda a GHL:
 * **Secuencia 2, no califica:** `tipo` = `plan-no-califica` o `aplicacion-no-califica`.
 * **Secuencia 3, dejó el contacto y no terminó el quiz:** `tipo` = `plan-parcial`. Se corta si después llega como calificado o no calificado.
 * **Secuencia 4, empezó a aplicar y no agendó:** `tipo` = `aplicacion-parcial` o `aplicacion-califica`. Se corta cuando agenda.
-* **Secuencia 5, agendó la llamada:** arranca con la cita del calendario, son 18 emails en 72 horas. Se corta a la hora de la llamada.
+* **Secuencia 5, agendó la llamada:** arranca cuando agenda, son 18 emails en 72 horas. Se corta a la hora de la llamada.
 
 Cuando alguien agenda, sale de las secuencias 1 y 4 y entra a la 5.
 
 Para reemplazar antes de activar:
 
-* `{{contact.first_name}}`, `{{appointment.only_start_date}}`, `{{appointment.only_start_time}}`, `{{appointment.meeting_location}}` y `{{appointment.reschedule_link}}` son campos de GHL, revisá que se llamen así en tu cuenta.
+* `{{contact.first_name}}` es el nombre de la persona.
 * `[LINK_PLAN]` es el plan de la persona, el sitio lo manda a GHL en el campo `roadmap_url`.
 * `[LINK_LLAMADA]` hoy es `https://dealmakerconsulting.com/agenda`, cuando se publique la aplicación pasa a ser `https://dealmakerconsulting.com/aplicar`.
 * `[LINK_QUIZ]` es `https://plan.dealmakerconsulting.com`.
@@ -255,13 +258,11 @@ Horarios sugeridos, día 1: al instante y cada 2 horas después. Días 2 y 3: 8:
 
 #### 5.1 · Al instante
 
-**Asunto:** tu llamada quedó agendada
+**Asunto:** qué va a pasar en tu llamada
 
-{{contact.first_name}}, listo, tu llamada quedó agendada para el {{appointment.only_start_date}} a las {{appointment.only_start_time}},
+{{contact.first_name}}, ya tenés tu llamada agendada, la confirmación con el día, la hora y el link te llega en otro mail,
 
-el link para conectarte es este, {{appointment.meeting_location}}
-
-Agendala ahora en tu calendario así no se te pasa, te vamos a escribir por WhatsApp para confirmar
+acá te cuento qué va a pasar, miramos dónde estás hoy, qué te está frenando para conseguir asesorados online y qué haría yo en tu lugar
 
 En estos días te voy a mandar varios mails cortos, cada uno con una idea, leelos, vas a llegar a la llamada con mucho más claro qué pedir
 
@@ -481,15 +482,13 @@ Rama
 
 #### 5.18 · 20:30
 
-**Asunto:** nos vemos en la llamada
+**Asunto:** para que la llamada salga bien
 
-{{contact.first_name}}, te recuerdo tu llamada, {{appointment.only_start_date}} a las {{appointment.only_start_time}},
+{{contact.first_name}}, falta poco para tu llamada, tres cosas para que salga bien,
 
-link para conectarte, {{appointment.meeting_location}}
+conectate desde un lugar tranquilo, entrá dos minutos antes, y tené a mano los tres números que te pedí
 
-Tres cosas para que salga bien, conectate desde un lugar tranquilo, entrá dos minutos antes, y tené a mano los tres números que te pedí
-
-Si no vas a poder, reprogramá acá así le dejás el lugar a otro, {{appointment.reschedule_link}}
+El día, la hora y el link los tenés en el mail de confirmación, y si no vas a poder, reprogramá desde ahí así le dejás el lugar a otro
 
 Nos vemos
 
