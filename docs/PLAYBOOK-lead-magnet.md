@@ -58,7 +58,7 @@ publica todas las semanas o todos los días · `media` = el resto de los que cal
 - `amarillo` = califica con prioridad media → confirmación 2: pide el plan por WhatsApp y el setter busca agendarle la llamada. Lead por CAPI.
 - `verde` = califica con prioridad alta → va directo a la landing (`dealmakerconsulting.com/?de=plan&e=…&c=…&v=…&b=…`): ve el video
   y el calendario, que abre con sus datos cargados. Arriba del hero y debajo del calendario tiene el link para pedir solo el plan
-  por WhatsApp. Lead por CAPI y por el píxel antes de salir del quiz.
+  por WhatsApp (sin ningún texto que diga que calificó). Lead por CAPI y por el píxel antes de salir del quiz.
 El mensaje de WhatsApp sale de `assets/mensaje-wa.js` (lo comparten la confirmación 2 y la landing).
 La confirmación 1 (botón directo al roadmap) ya no la usa el formulario; queda para los links viejos.
 La etapa (qué documento recibe) sale siempre de la facturación.

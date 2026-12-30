@@ -63,10 +63,9 @@ mark {
 .section-sub { margin: 16px auto 0; font-size: 19px; line-height: 1.45; color: var(--text-2); }
 
 /* Aviso para el que llega del quiz del plan en verde: tarjeta amarilla suave arriba del hero */
-.de-plan { max-width: 640px; margin: 0 auto 28px; padding: 14px 20px; border-radius: 16px; background: var(--yellow-soft); text-align: center; }
+.de-plan { max-width: 640px; margin: 0 auto 28px; padding: 12px 20px; border-radius: 16px; background: var(--yellow-soft); text-align: center; }
 .de-plan[hidden], .de-plan-pie[hidden] { display: none; }
 .de-plan p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
-.de-plan .de-plan-titulo { margin-bottom: 4px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 .de-plan a, .de-plan-pie a { color: var(--ink); font-weight: 600; }
 .de-plan-pie { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--text-2); }
 
