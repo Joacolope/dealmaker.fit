@@ -7,7 +7,7 @@ el mismo sistema de diseño; cambia el contenido (Roadmap DealMaker FIT, 4 etapa
 
 | Pieza | URL (subdominio) | Archivo |
 |---|---|---|
-| Landing con formulario (4 pasos) | `/` | `plan/index.html`, `plan/app.js`, `plan/plan.css` |
+| Landing con formulario (8 pasos) | `/` | `plan/index.html`, `plan/app.js`, `plan/plan.css` |
 | Endpoint que califica | `POST /api/recurso` | `api/recurso.js`, `api/_meta-capi.js` |
 | Confirmación 1 (no califica) | `/confirmacion-1?e=1&c=…` | `plan/confirmacion-1/index.html` |
 | Confirmación 2 (califica) | `/confirmacion-2?e=N&c=…&v=…` | `plan/confirmacion-2/index.html` |
@@ -18,25 +18,38 @@ Slugs: `tecnico` (Etapa 01), `crecimiento` (02), `emprendedor` (03), `empresario
 
 ## Formulario y calificación
 
-Desde el 2026-11-11, inspirado en ivansanchezcoach.com: arranca con un toque (sin escribir) y todo el contacto va al final.
-Solo una barra de progreso amarilla (sin "Paso X de 4" ni porcentaje) y flecha para volver; opciones con círculo de selección.
-Desde el 2026-11-16 son 4 preguntas (se sacó "¿Ya trabajás con clientes?"), con las opciones de la referencia que pasó el usuario, en argentino.
+Desde el 2026-12-30 (borrador, sin publicar) es un quiz de 8 pasos: **primero el contacto** y después 7 preguntas de un toque.
+Referencias: nicomaggi.vercel.app/guia y acquisition.com (datos primero, una pregunta por pantalla).
+Solo una barra de progreso amarilla (sin "Paso X de 8" ni porcentaje) y flecha para volver; opciones con círculo de selección.
 
-1. ¿Hoy a qué te dedicás? `online` (Entrenador online) / `entrenador` (Entrenador personal o profe de gimnasio) /
-   `empleado` (Empleado en relación de dependencia) / `nutricionista` / `kinesiologo` / `estudiante` (Todavía estoy estudiando).
-   Empleado y estudiante no califican. `otro` y `osteopata` son opciones viejas que el servidor sigue aceptando (otro no califica).
-2. ¿Cuánto estás generando al mes? (USD) `nada` (Todavía nada) / `menos-1000` / `1000-2000` / `2000-3000` / `3000-4000` / `4000-5000` / `mas-5000`.
+1. ¿A dónde te mandamos tu plan? Nombre · país + WhatsApp · Email · Instagram, todos obligatorios (el país se completa solo por IP
+   o zona horaria). "Siguiente" valida y manda el **registro parcial** (ver abajo).
+2. ¿Hoy a qué te dedicás? `online` / `entrenador` / `nutricionista` / `kinesiologo` / `dueno` (Dueño de gimnasio o estudio) /
+   `estudiante` / `otro` (Trabajo en otra cosa). Estudiante y otro no califican. `empleado` y `osteopata` son opciones viejas
+   que el servidor sigue aceptando (empleado no califica).
+3. ¿Cómo trabajás hoy? → `modalidad`: `presencial` / `mixto` / `online` / `sin-clientes`.
+4. ¿Cuántas horas por día trabajás en presencial? → `horas`: `no-presencial` / `menos-4` / `4-8` / `8-10` / `mas-10`.
+5. ¿Cuánto generás por mes con tu profesión? (USD) `nada` / `menos-1000` / `1000-2000` / `2000-3000` / `3000-4000` / `4000-5000` / `mas-5000`.
    Etapa: nada o menos de 1.000 → 1 · 1.000 a 3.000 → 2 · 3.000 a 5.000 → 3 · más de 5.000 → 4.
-   `ejerce` ya no se pregunta: el formulario lo manda como `no` si eligió "Todavía nada" y `si` en el resto.
-3. ¿En qué sentís que necesitás más ayuda? `captar` / `estables` / `presencial` / `organico` / `publicidad` / `equipo`.
-   Llega a GHL y a la base como `bottleneck` (el valor) y `bottleneck_texto` (la frase de la opción), y arma el mensaje de WhatsApp
-   de la confirmación 2 ("donde más ayuda necesito es en …"). Las opciones viejas siguen aceptadas en el servidor.
-4. Nombre · Email · país + WhatsApp · Instagram, todos obligatorios (el país se completa solo por IP o zona horaria). "Recibir mi roadmap" envía.
+   `ejerce` no se pregunta: el formulario lo manda como `no` si eligió "Todavía nada" y `si` en el resto.
+6. ¿Cuántos asesorados online tenés hoy? → `asesorados`: `ninguno` / `1-5` / `6-15` / `16-30` / `mas-30`.
+7. ¿Qué te frena hoy? → `bottleneck`: `consultas` / `no-compran` / `horas` / `pasar-online` / `precio` / `solo`.
+   Arma el mensaje de WhatsApp de la confirmación 2 ("donde más ayuda necesito es en …"). Las opciones viejas siguen aceptadas.
+8. ¿Publicás contenido en Instagram? → `contenido`: `casi-nunca` / `a-veces` / `semanal` / `diario`. Al tocar la opción se envía todo.
 
-A GHL llegan **solo los leads que califican**, recién al terminar el paso 4. El que abandona en las preguntas no se guarda.
+Cada respuesta viaja con su `_texto` (la frase de la opción). `modalidad`, `horas`, `asesorados` y `contenido` son opcionales
+para el servidor (la página vieja no las manda) y quedan en la columna `datos` de Neon, sin columnas propias.
 
-`califica = facturacion` de 1.000 USD o más `&& profesion` no es `empleado`, `estudiante` ni `otro` (desde el 2026-11-16).
-El paso 3 (ayuda) se guarda y viaja a GHL, pero no califica ni descalifica. No se manda a Meta.
+**Registro parcial:** al pasar el paso 1, el contacto se manda a `/api/recurso` con `parcial: true`. Queda en Vercel Blob
+(carpeta `roadmap-parciales/`) y, si está cargada `GHL_WEBHOOK_PARCIALES_URL`, va a ese webhook de GHL (para escribirle al que
+abandonó). No va a Meta ni a la tabla de Neon, y no pasa por `GHL_WEBHOOK_URL`: el workflow de calificados no se entera.
+
+A `GHL_WEBHOOK_URL` llegan **solo los leads que califican**, recién al terminar el paso 8.
+
+`califica = facturacion` de 1.000 USD o más `&& profesion` no es `empleado`, `estudiante` ni `otro`. Las demás preguntas no
+califican ni descalifican.
+`prioridad` (para el setter; va a GHL, a la base y al Lead de Meta como dato): `alta` = califica, ya tiene asesorados online y
+publica todas las semanas o todos los días · `media` = el resto de los que califican · `baja` = no califica.
 No califica → confirmación 1 con el botón a su roadmap. Solo el que califica → confirmación 2 (WhatsApp)
 y Lead por CAPI. La etapa (qué documento recibe) sale siempre de la facturación.
 
@@ -44,7 +57,8 @@ y Lead por CAPI. La etapa (qué documento recibe) sale siempre de la facturació
 
 - **Datos:** en vez de Supabase, todo registro queda en Neon y cada lead **calificado** además va al **Inbound Webhook de GoHighLevel** (`GHL_WEBHOOK_URL`), que manda la notificación.
   Como no hay base propia, el "repetido" lo resuelve GHL (contacto por email) y Meta (mismo `event_id` por email).
-  Lleva: contacto, respuestas (`ejerce`, `profesion`, `facturacion`, `bottleneck`, cada una con su `_texto`), etapa,
+  Lleva: contacto, respuestas (`ejerce`, `profesion`, `modalidad`, `horas`, `facturacion`, `asesorados`, `bottleneck`, `contenido`,
+  cada una con su `_texto`), `prioridad`, etapa,
   `utm_source/medium/campaign/content/term/id`, `fbclid`, `fbc`, `fbp`, `ip`, `user_agent`, `event_id`, `pagina` y `prueba`.
 - **Mail:** no se manda. El no calificado tiene el botón directo a su roadmap en la confirmación 1.
 - **Práctica constante (roleplay):** el roadmap de DealMaker no la define, así que las etapas no tienen esa hoja.

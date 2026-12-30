@@ -2,9 +2,13 @@
 // Califica en el servidor; solo si califica manda el lead a GHL y, en paralelo, el Lead a Meta por CAPI desde acá.
 // La respuesta trae el event_id de ese Lead para que el píxel del navegador mande el mismo (deduplicación).
 // Todos los registros (califiquen o no) quedan en la base propia (Neon + respaldo en Vercel Blob, ver _leads.js).
-// Variables de entorno: GHL_WEBHOOK_URL, META_PIXEL_ID, META_CAPI_ACCESS_TOKEN, DATABASE_URL, BLOB_READ_WRITE_TOKEN, META_TEST_EVENT_CODE (opc.)
+// Registro parcial (parcial: true): el formulario pide primero el contacto y lo manda apenas la persona pasa ese paso.
+// Queda en Vercel Blob (carpeta roadmap-parciales) y, si existe GHL_WEBHOOK_PARCIALES_URL, va a ese webhook de GHL.
+// No va a Meta ni a la tabla de Neon: no es un lead hasta que termina el formulario.
+// Variables de entorno: GHL_WEBHOOK_URL, META_PIXEL_ID, META_CAPI_ACCESS_TOKEN, DATABASE_URL, BLOB_READ_WRITE_TOKEN,
+// META_TEST_EVENT_CODE (opc.), GHL_WEBHOOK_PARCIALES_URL (opc.)
 const { enviarLead, idDeRespaldo } = require('./_meta-capi');
-const { guardarRegistro } = require('./_leads');
+const { guardarRegistro, guardarParcial } = require('./_leads');
 
 const RECURSO = 'roadmap-dealmaker-fit';
 const SITIO_PLAN = 'https://plan.dealmakerconsulting.com';
@@ -17,9 +21,10 @@ const PROFESION = {
   empleado: 'Empleado en relación de dependencia',
   nutricionista: 'Nutricionista',
   kinesiologo: 'Kinesiólogo',
+  dueno: 'Dueño de gimnasio o estudio',
   estudiante: 'Todavía estoy estudiando',
+  otro: 'Trabajo en otra cosa',
   // Opciones anteriores: las acepta por si alguien tenía la página vieja abierta
-  otro: 'Otro',
   osteopata: 'Osteópata',
 };
 // Profesiones que no califican aunque facturen (desde el 2026-11-16)
@@ -36,15 +41,21 @@ const FACTURACION = {
   '1000-3000': 'Entre $1k y $3k',
   '3000-5000': 'Entre $3k y $5k',
 };
-// ¿En qué sentís que necesitás más ayuda? (paso 3). Se sigue llamando "bottleneck" en GHL y en la base.
+// ¿Qué te frena hoy? (paso 7). Se sigue llamando "bottleneck" en GHL y en la base.
 const BOTTLENECK = {
+  consultas: 'No me llegan consultas',
+  'no-compran': 'Me escriben pero no me compran',
+  horas: 'Cambio horas por plata y no puedo crecer',
+  'pasar-online': 'No sé cómo pasar del presencial al online',
+  precio: 'No sé cuánto cobrar ni cómo venderlo',
+  solo: 'Tengo clientes pero hago todo solo',
+  // Opciones anteriores (¿En qué sentís que necesitás más ayuda?): las acepta por si alguien tenía la página vieja abierta
   captar: 'Saber conseguir clientes por redes sociales',
   estables: 'Tener ingresos más estables',
   presencial: 'No depender de lo presencial y generar nuevas fuentes de ingresos',
   organico: 'Mejorar mi contenido orgánico',
   publicidad: 'Optimizar mis campañas de publicidad',
   equipo: 'Armar equipo y saber delegar',
-  // Opciones anteriores: las acepta por si alguien tenía la página vieja abierta
   clientes: 'Necesito más clientes',
   contenido: 'No sé qué contenido subir para atraer clientes',
   convertir: 'Tengo seguidores, pero no se convierten en clientes',
@@ -56,6 +67,13 @@ const BOTTLENECK = {
   conversion: 'Convertir mejor a los leads que ya genero',
   escalar: 'Escalar sin depender de mí',
 };
+
+// Preguntas nuevas del formulario de 8 pasos. Son opcionales para el servidor: la página vieja no las manda.
+const MODALIDAD = { presencial: 'Solo presencial', mixto: 'Presencial y algo online', online: 'Solo online', 'sin-clientes': 'Todavía no tengo clientes' };
+const HORAS = { 'no-presencial': 'No hago presencial', 'menos-4': 'Menos de 4', '4-8': 'De 4 a 8', '8-10': 'De 8 a 10', 'mas-10': 'Más de 10' };
+const ASESORADOS = { ninguno: 'Ninguno', '1-5': 'De 1 a 5', '6-15': 'De 6 a 15', '16-30': 'De 16 a 30', 'mas-30': 'Más de 30' };
+const CONTENIDO = { 'casi-nunca': 'Casi nunca', 'a-veces': 'A veces, sin plan', semanal: 'Todas las semanas', diario: 'Todos los días' };
+const NUEVAS = { modalidad: MODALIDAD, horas: HORAS, asesorados: ASESORADOS, contenido: CONTENIDO };
 
 // La etapa sale solo del rango de facturación
 const ETAPA = {
@@ -98,15 +116,37 @@ module.exports = async (req, res) => {
     facturacion: texto(b.facturacion, 20),
     // Cuello de botella: se guarda en GHL, no va a Meta
     bottleneck: texto(b.bottleneck, 20),
+    modalidad: texto(b.modalidad, 20), horas: texto(b.horas, 20), asesorados: texto(b.asesorados, 20), contenido: texto(b.contenido, 20),
     utm_source: texto(b.utm_source), utm_medium: texto(b.utm_medium), utm_campaign: texto(b.utm_campaign),
     utm_content: texto(b.utm_content), utm_term: texto(b.utm_term), utm_id: texto(b.utm_id),
     fbclid: texto(b.fbclid, 300), pagina: texto(b.pagina, 500),
   };
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !d.nombre || !d.telefono ||
+  const contactoMal = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !d.nombre || !d.telefono ||
+    (d.instagram && !/^[a-z0-9._]{1,30}$/.test(d.instagram));
+
+  // Registro parcial: solo el contacto. Se guarda y se responde; no califica, no va a Meta.
+  if (b.parcial === true) {
+    if (contactoMal) return res.status(400).json({ ok: false, error: 'Datos incompletos o inválidos' });
+    const parcial = {
+      parcial: true, recurso: RECURSO, fecha: new Date().toISOString(),
+      nombre: d.nombre, email, instagram: d.instagram, telefono: d.telefono, pais: d.pais, codigo_pais: d.codigo_pais,
+      zona_horaria: d.zona_horaria, utm_source: d.utm_source, utm_medium: d.utm_medium, utm_campaign: d.utm_campaign,
+      utm_content: d.utm_content, utm_term: d.utm_term, utm_id: d.utm_id, fbclid: d.fbclid, pagina: d.pagina,
+      prueba: email.endsWith('@resend.dev') || d.utm_source === 'prueba-tecnica',
+    };
+    const destino = process.env.GHL_WEBHOOK_PARCIALES_URL;
+    const [respaldo, ghl] = await Promise.all([
+      guardarParcial(parcial),
+      destino && !parcial.prueba ? enviarGHL(parcial, destino) : Promise.resolve({ ok: false, motivo: 'no se manda' }),
+    ]);
+    return res.status(200).json({ ok: true, parcial: true, guardado: { respaldo: respaldo.ok || respaldo.motivo, ghl: ghl.ok || ghl.motivo } });
+  }
+
+  if (contactoMal ||
       !permitido(EJERCE, d.ejerce) || !permitido(PROFESION, d.profesion) || !permitido(FACTURACION, d.facturacion) ||
       !permitido(BOTTLENECK, d.bottleneck) ||
-      (d.instagram && !/^[a-z0-9._]{1,30}$/.test(d.instagram))) {
+      Object.keys(NUEVAS).some(k => d[k] && !permitido(NUEVAS[k], d[k]))) {
     return res.status(400).json({ ok: false, error: 'Datos incompletos o inválidos' });
   }
 
@@ -118,7 +158,12 @@ module.exports = async (req, res) => {
   d.profesion_texto = PROFESION[d.profesion];
   d.facturacion_texto = FACTURACION[d.facturacion];
   d.bottleneck_texto = BOTTLENECK[d.bottleneck];
+  Object.keys(NUEVAS).forEach(k => { if (d[k]) d[k + '_texto'] = NUEVAS[k][d[k]]; });
   const califica = d.facturacion !== 'menos-1000' && d.facturacion !== 'nada' && !NO_CALIFICA.includes(d.profesion);
+  // Prioridad para el setter (va a GHL y a la base, no cambia quién califica): "alta" es el que ya tiene asesorados online
+  // y publica contenido todas las semanas o todos los días. Sin esas respuestas (página vieja) queda en "media".
+  const prioridad = !califica ? 'baja'
+    : (d.asesorados && d.asesorados !== 'ninguno' && (d.contenido === 'semanal' || d.contenido === 'diario')) ? 'alta' : 'media';
   const etapa = ETAPA[d.facturacion];
   const url = SITIO_PLAN + '/roadmap/' + SLUG[etapa] + '?c=' + d.facturacion;
   const prueba = email.endsWith('@resend.dev') || d.utm_source === 'prueba-tecnica';
@@ -126,7 +171,7 @@ module.exports = async (req, res) => {
   const fbp = texto(b.fbp, 200);
   const fbc = texto(b.fbc, 300) || (d.fbclid ? 'fb.1.' + Date.now() + '.' + d.fbclid : '');
   const extra = {
-    recurso: RECURSO, califica, etapa, etapa_nombre: NOMBRE[etapa], roadmap_url: url,
+    recurso: RECURSO, califica, prioridad, etapa, etapa_nombre: NOMBRE[etapa], roadmap_url: url,
     fbp, fbc, ip, user_agent: texto(req.headers['user-agent'], 400), event_id: idDeRespaldo(email, RECURSO),
     prueba, consentimiento: true, fecha: new Date().toISOString(),
   };
@@ -139,7 +184,7 @@ module.exports = async (req, res) => {
 
   // 2. Lead por CAPI: solo si califica, aunque GHL falle o tarde
   let pedidoCAPI = Promise.resolve('no corresponde (no califica)');
-  const custom = { recurso: RECURSO, califica, etapa, ejerce: d.ejerce, profesion: d.profesion, facturacion: d.facturacion };
+  const custom = { recurso: RECURSO, califica, prioridad, etapa, ejerce: d.ejerce, profesion: d.profesion, facturacion: d.facturacion };
   // La persona rechazó las cookies de medición, o está en Europa y no las aceptó: su Lead no va a Meta
   const sinPermiso = b.cookies === 'no' || b.cookies === 'pendiente';
   if (califica && sinPermiso) {
@@ -168,7 +213,7 @@ module.exports = async (req, res) => {
   const base = await guardarRegistro({ ...d, ...extra, envio: { ghl: ghl.ok || ghl.motivo, capi } });
 
   return res.status(200).json({
-    ok: true, califica, etapa, url,
+    ok: true, califica, prioridad, etapa, url,
     // El navegador manda este mismo Lead por el píxel, con el mismo event_id. Las pruebas no: contarían como lead real.
     evento: califica && !prueba && !sinPermiso ? { nombre: 'Lead', id: extra.event_id, custom } : null,
     guardado: { ghl: ghl.ok || ghl.motivo, base: base.ok || base.motivo, respaldo: base.respaldo, mail: 'no se manda', capi, califica, etapa },
@@ -177,8 +222,7 @@ module.exports = async (req, res) => {
 
 // GHL a veces tarda: cada intento tiene su tope (5 s y 3 s) para que el lead nunca se quede esperando.
 // Si GHL no responde, igual se le contesta al formulario y el calificado sigue a WhatsApp.
-async function enviarGHL(datos) {
-  const destino = process.env.GHL_WEBHOOK_URL;
+async function enviarGHL(datos, destino = process.env.GHL_WEBHOOK_URL) {
   if (!destino) return { ok: false, motivo: 'falta GHL_WEBHOOK_URL' };
   const TOPES = [5000, 3000];
   let motivo = 'sin respuesta';
