@@ -33,7 +33,7 @@ Rama
 
 link para conectarte, {{appointment.meeting_location}}
 
-Traé tres números, cuántos asesorados online tenés hoy, cuánto le cobrás por mes a cada uno y cuántas horas por día trabajás en presencial, un estimado alcanza
+Traé tres números, cuánto ganás por mes, cuántas horas por día trabajás y cuántos asesorados online tenés, a ojo está bien
 
 Si no vas a poder, reprogramá acá así le dejás el lugar a otro, {{appointment.reschedule_link}}
 
