@@ -21,7 +21,7 @@ for (const [id, c] of Object.entries(correos)) {
   if (!c.asunto || c.cuerpo.length < 2) errores.push(id + ': vacío');
   if (/[–—]/.test(todo)) errores.push(id + ': tiene un guion largo');
   (todo.match(/\{\{[^}]*\}\}|\[[A-Z_]+\]/g) || []).forEach(x => {
-    if (!['{{nombre}}', '[LINK_PLAN]', '[LINK_LLAMADA]', '[LINK_QUIZ]', '[LINK_CASOS]'].includes(x)) errores.push(id + ': no existe el campo ' + x);
+    if (!['{{nombre}}', '{{frena}}', '[LINK_PLAN]', '[LINK_LLAMADA]', '[LINK_QUIZ]', '[LINK_CASOS]'].includes(x)) errores.push(id + ': no existe el campo ' + x);
   });
 }
 if (errores.length) { console.error(errores.join('\n')); process.exit(1); }

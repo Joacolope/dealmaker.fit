@@ -8,6 +8,7 @@ Cada email es el título con su número, la línea de asunto y el texto. Lo que 
 
 Campos: `{{nombre}}` es el primer nombre. `[LINK_PLAN]`, `[LINK_LLAMADA]`, `[LINK_QUIZ]` y `[LINK_CASOS]` se convierten en un link
 con su texto ("Abrir mi plan", "Elegir día y horario", "Terminar mi plan" y "Ver los casos").
+`{{frena}}` es lo que marcó en el quiz que hoy lo frena, solo existe en la secuencia 1 (si falta, ese párrafo no sale).
 Si la persona no dejó un nombre válido, el email sale sin nombre. El pie con el link de baja se agrega solo.
 
 Los casos son los que ya están en la landing, con la misma frase. No hay cifras de ingresos.
@@ -16,90 +17,102 @@ Los casos son los que ya están en la landing, con la misma frase. No hay cifras
 
 | Ángulo | Emails |
 |---|---|
-| 1. Te meten en la misma bolsa | 1.3, 5.3 |
-| 2. Años de estudio y te vendés igual que cualquiera | 1.3, 5.3 |
-| 3. El pibe de 20 que sabe menos y gana más | 1.3, 5.5 |
-| 4. Contenido de problemas, no educativo | 1.2, 2.2, 5.7 |
+| 1. Te meten en la misma bolsa | 1.3, 5.5 |
+| 2. Años de estudio y te vendés igual que cualquiera | 1.3, 5.5 |
+| 3. El pibe de 20 que sabe menos y gana más | 1.3, 5.15 |
+| 4. Contenido de problemas, no educativo | 1.2, 2.2, 5.10 |
 | 5. Mostrar el físico no trae asesorados | 1.2, 5.8 |
-| 6. Llega gente sin plata | 1.2, 5.9 |
-| 7. Programas de $47 o $97 | 5.10 |
-| 8. Planes escalera y combos | 5.11 |
-| 9. Escalar sin trabajar 10 o 12 horas | 1.5, 5.16 |
-| 10. Ver a otros construir lo que querés | 1.5, 2.4 |
-| 11. Vivir de tu pasión | 2.4, 5.4 |
-| 12. Entra un asesorado y se va otro | 5.13 |
-| 13. Seguís con el trabajo fijo | 2.3, 5.16 |
-| 14. Amás entrenar, odiás vender | 2.3, 5.17 |
-| 15. Un mes bueno y dos malos | 3.2, 5.13 |
-| 16. Muchos clientes, cobrás barato | 1.4, 5.15 |
-| 17. Se te van al segundo o tercer mes | 5.14 |
-| 18. Quemaste plata en anuncios | 4.2, 5.17 |
-| 19. Piedras a otros mentores | 4.2, 5.6 |
-| 20. En Latam nadie paga caro | 1.4, 5.15 |
+| 6. Llega gente sin plata | 1.2, 5.10 |
+| 7. Programas de $47 o $97 | 5.9 |
+| 8. Planes escalera y combos | 5.4 |
+| 9. Escalar sin trabajar 10 o 12 horas | 1.5, 5.7 |
+| 10. Ver a otros construir lo que querés | 1.5, 2.4, 5.12 |
+| 11. Vivir de tu pasión | 1.6, 2.4, 5.15 |
+| 12. Entra un asesorado y se va otro | 5.12 |
+| 13. Seguís con el trabajo fijo | 2.3, 5.7 |
+| 14. Amás entrenar, odiás vender | 2.3, 5.14 |
+| 15. Un mes bueno y dos malos | 1.6, 3.2, 5.12 |
+| 16. Muchos clientes, cobrás barato | 1.4, 5.11 |
+| 17. Se te van al segundo o tercer mes | 5.5 |
+| 18. Quemaste plata en anuncios | 4.2, 5.9 |
+| 19. Piedras a otros mentores | 4.2, 5.3 |
+| 20. En Latam nadie paga caro | 1.4, 5.11 |
 
 ---
 
-## Secuencia 1: plan calificado, amarillo y verde (5 emails en 5 días)
+## Secuencia 1: pre-booking, amarillo y verde (6 emails en 10 días)
 
-Se corta si agenda o si empieza la aplicación.
+Terminó el quiz y todavía no agendó. Se corta si agenda o si empieza la aplicación.
 
-### 1.1 · A los 30 minutos
+### 1.1 · A los 5 minutos
+
+*Entrega y bienvenida*
 
 **Asunto:** tu plan, {{nombre}}
 
-Hola {{nombre}}, acá tenés tu plan paso a paso para conseguir asesorados online con tu contenido,
+Hola {{nombre}}, acá tenés tu plan para conseguir asesorados online con tu contenido,
 
 [LINK_PLAN]
 
-Guardalo así no se te pierde
+En el quiz me marcaste que hoy te frena esto, {{frena}}, así que leelo con eso en la cabeza
 
-Un consejo, no lo leas entero de una, andá a la parte de tu etapa y hacé solo el primer paso esta semana, con eso ya estás adelante de la mayoría
+Si te llevás una sola idea que sea esta, no necesitás hacer todo, necesitás hacer lo que toca en tu etapa, el que está arrancando y se pone a hacer lo del que ya factura fuerte se funde de cansancio
 
-Cualquier duda respondeme este mail
+Andá directo a "Qué tenés que trabajar", en la parte de tu etapa, y elegí un solo punto para esta semana
+
+Respondeme este mail con cuál elegiste, así sé por dónde venís
 
 Rama
 
-### 1.2 · Día 1, 10:00
+PD, mañana te mando un ejercicio de 10 minutos para saber por qué te miran y no te escriben
 
-*Ángulos 4, 5 y 6*
+### 1.2 · A las 25 horas
+
+*Valor y profundización, ángulos 4, 5 y 6*
 
 **Asunto:** te miran, pero no te compran
 
-{{nombre}}, fijate qué subiste en las últimas dos semanas,
+{{nombre}}, en tu plan el contenido es el primer paso del recorrido, este es el ejercicio para aplicarlo hoy,
 
-si es técnica, ejercicios y datos, te guardan el video y siguen de largo, si es tu físico, te felicitan otros entrenadores
+abrí tus últimos 9 posteos y ponele a cada uno una letra, E si enseña algo, F si muestra tu físico, P si habla de un problema de tu cliente
 
-Y cuando alguien escribe, pregunta el precio y desaparece, no es mala suerte, el contenido que enseña gratis atrae a gente que quiere gratis
+Si te da casi todo E y F, ahí está la respuesta, el que enseña junta guardados, el que muestra el físico junta felicitaciones de otros entrenadores, y el que escribe pregunta el precio y desaparece
 
-El que paga no está buscando aprender a hacer una sentadilla, está buscando sacarse un problema de encima
+Un ejemplo, "cómo hacer bien una sentadilla" lo guarda el que ya entrena solo, "entrenás hace un año y tu cuerpo sigue igual" lo siente el que necesita a alguien como vos
 
-Probá esto hoy, agarrá el problema que más te repiten tus alumnos, con sus palabras, y hacé un video solo de eso
+Mismo conocimiento tuyo, otra persona del otro lado
 
-En tu plan está cómo seguir, [LINK_PLAN]
+Hacé la cuenta y respondeme con tu número, ¿cuántas P te dieron?
 
 Rama
 
-### 1.3 · Día 2, 10:00
+PD, el plan por si lo perdiste, [LINK_PLAN]
 
-*Ángulos 1, 2 y 3*
+### 1.3 · Día 3, 10:00
+
+*Caso, ángulos 1, 2 y 3*
 
 **Asunto:** el pibe de 20 que sabe menos que vos
 
-{{nombre}}, vos estudiaste años, pagaste certificaciones, tenés alumnos reales con resultados reales,
+{{nombre}}, vos estudiaste años, pagaste certificaciones, tenés alumnos con resultados,
 
-y para el que te mira en Instagram sos uno más, en la misma bolsa que el que promete bajar 5 kilos en un mes
+y en Instagram te ven en la misma bolsa que al que promete bajar 5 kilos en un mes, mientras un pibe de 20 que sabe la mitad tiene la agenda llena
 
-Mientras tanto hay un pibe de 20 que sabe la mitad que vos y tiene la agenda llena, no porque sea mejor, porque sabe mostrar lo que hace
+No te gana por saber, te gana porque se entiende a quién ayuda
 
-Duele, pero es buena noticia, lo difícil ya lo tenés, saber, lo que falta se aprende mucho más rápido
+Joaco es el ejemplo, encontró su nicho y duplicó sus clientes, lo cuenta él en un video corto
 
-Mirá a otros que estaban en la misma, [LINK_CASOS]
+Fijate si hoy, en una frase, podés decir a quién ayudás y con qué, si te cuesta, probablemente a tu cliente también le cueste entenderlo
+
+[LINK_CASOS]
 
 Rama
 
-### 1.4 · Día 3, 10:00
+PD, si querés que armemos esa frase juntos, respondeme "frase" y te cuento cómo es la llamada
 
-*Ángulos 16 y 20*
+### 1.4 · Día 5, 10:00
+
+*Objeción principal, ángulos 16 y 20*
 
 **Asunto:** "acá nadie paga eso"
 
@@ -109,31 +122,57 @@ en Argentina nadie paga caro, en Latam no hay plata, mi gente no puede
 
 Y con esa idea cobrás barato, te llenás de clientes para llegar a fin de mes, y terminás con la agenda explotada y la misma plata
 
-La gente paga caro todos los días por cosas que le importan, lo que no paga es algo que le suena igual a lo que ofrece todo el mundo
+Ahora comparalo, "rutina y dieta por WhatsApp" contra "12 semanas para volver a entrenar sin dolor de espalda, con seguimiento y un plan que se ajusta a vos"
 
-No es el país, es que tu oferta todavía no muestra por qué vale más
+Es el mismo entrenador y el mismo cliente, lo primero se compara por precio, lo segundo no tiene con qué compararse
 
-Si querés que miremos la tuya, elegí un horario, [LINK_LLAMADA]
+En la llamada miramos cómo está armada tu oferta y qué le falta para que se entienda lo que vale
+
+[LINK_LLAMADA]
+
+Rama
+
+PD, si pensás "pero mi caso es distinto", justamente para eso es 1 a 1
+
+### 1.5 · Día 7, 10:00
+
+*Urgencia suave, ángulos 9 y 10*
+
+**Asunto:** una semana después
+
+{{nombre}}, hace una semana me pediste el plan, en estos días vimos tres cosas,
+
+que el contenido que enseña no es el que vende, que si no se entiende a quién ayudás te comparan por precio, y que el problema no es el país, es la oferta
+
+Ahora la parte incómoda, si seguís con 10 o 12 horas por día en presencial, el tiempo para armar esto no va a aparecer solo, y el otro coach, ese que ves construir el negocio que vos decís que querés, sigue avanzando
+
+Las llamadas son 1 a 1, por eso hay pocos horarios por semana y se van ocupando
+
+Elegí el tuyo ahora que lo tenés fresco
+
+[LINK_LLAMADA]
 
 Rama
 
-### 1.5 · Día 5, 10:00
+PD, no hace falta que tengas todo ordenado para venir, para eso es la llamada
 
-*Ángulos 9 y 10*
+### 1.6 · Día 10, 10:00
 
-**Asunto:** ¿cuántas horas más te entran en el día?
+*Último empujón, ángulos 11 y 15*
 
-{{nombre}}, si hoy trabajás 10 o 12 horas, la cuenta es simple, para ganar más tenés que sumar horas, y ya no te quedan
+**Asunto:** ¿seguís interesado?
 
-Y mientras tanto ves a otros coaches construir el negocio que vos decís que querés, hace un año, hace dos
+{{nombre}}, te lo pregunto directo,
 
-No tienen más talento ni más horas, tienen un sistema, una oferta clara, contenido que trae a la persona correcta y una forma de vender
+¿seguís queriendo conseguir asesorados online, o lo dejamos para más adelante?
 
-Eso es lo que miramos en la llamada, dónde estás, qué te frena y qué haría yo en tu lugar
+Las dos respuestas están bien, elegiste esto porque te apasiona, y vivir de eso con un mes bueno y dos malos cansa a cualquiera
 
-Elegí tu horario, [LINK_LLAMADA]
+Respondeme "sí" y te digo cuál sería tu primer paso, o "más adelante" y no te escribo más por la llamada
 
 Rama
+
+PD, si ya lo tenés decidido, elegí horario directo, [LINK_LLAMADA]
 
 ---
 
@@ -289,289 +328,346 @@ Rama
 
 ---
 
-## Secuencia 5: agendó la llamada (18 emails en 72 horas)
+## Secuencia 5: Hammer Them, agendó la llamada (18 emails en 72 horas)
 
-El primero al instante, uno cada 2 horas ese día y 6 por día los siguientes (8:00, 10:30, 13:00, 15:30, 18:00 y 20:30, hora de la persona).
-Ninguno sale de noche ni en la última hora antes de la llamada. Si la llamada es antes y no entran todos, el último siempre es el 5.18.
+El 5.1 sale al agendar, después uno cada 2 horas ese día (hasta 6) y 6 por día los siguientes, a las 9, 11, 13, 15, 17 y 19, hora de la persona.
+Ninguno sale de noche ni en la última hora antes de la llamada. Si agenda tarde, los que no entraron ese día pasan al siguiente.
+Si la llamada es antes y no entran todos, el último siempre es el 5.18.
 
-### 5.1 · Al instante
+### 5.1 · Día 1, al instante
 
-**Asunto:** qué va a pasar en tu llamada
+*Confirmación y qué esperar*
 
-{{nombre}}, ya tenés tu llamada agendada, el día, la hora y el link te llegan en otro mail,
+**Asunto:** listo, tu llamada está agendada
 
-acá te cuento qué va a pasar, miramos dónde estás hoy, qué te está frenando para conseguir asesorados online y qué haría yo en tu lugar
+{{nombre}}, ya tenés tu llamada, el día, la hora y el link te llegan en otro mail,
 
-Hasta la llamada te voy a mandar varios mails cortos, cada uno con una idea, leelos, vas a llegar con mucho más claro qué pedir
+va a ser una charla sobre tu caso, no una clase, vemos dónde estás hoy, qué te está frenando y cuál sería el camino para vivir de tus asesorados online
+
+De acá a la llamada te voy a mandar varios mails cortos, cada uno responde una duda que tienen casi todos los que agendan
+
+Hacé una sola cosa ahora, buscá el mail con el link y aceptá la invitación en tu calendario
 
 Rama
 
-### 5.2
+PD, si no lo ves, fijate en spam o en promociones, y pasalo a tu bandeja principal
+
+### 5.2 · Día 1
+
+*Cómo prepararse*
 
 **Asunto:** traé estos 3 números
 
-{{nombre}}, para que la llamada rinda, traé tres números,
+{{nombre}}, la diferencia entre una llamada buena y una charla linda son tres números,
 
 cuántos asesorados online tenés hoy, cuánto le cobrás por mes a cada uno, y cuántas horas por día trabajás en presencial
 
-Un estimado alcanza, con eso vemos en minutos dónde está el problema
+Con eso vemos en minutos dónde está el problema, porque no es lo mismo tener 3 asesorados y necesitar que te conozcan, que tener 20 y cobrar poco
+
+En la llamada vamos en este orden, tu situación, qué querés lograr, qué te frena, y si te podemos ayudar, cómo sería
+
+Anotalos ahora en el celular, un estimado alcanza
 
 Rama
 
-### 5.3
+### 5.3 · Día 1
 
-*Ángulos 1 y 2*
+*Objeción 1, "ya le pagué a alguien y no me sirvió", ángulo 19*
 
-**Asunto:** te metieron en la misma bolsa
+**Asunto:** ya le pagué a un mentor y no pasó nada
 
-{{nombre}}, estudiaste años, gastaste en certificaciones, seguís formándote,
+{{nombre}}, si te pasó, tiene sentido que vengas con desconfianza,
 
-y el que entra a tu perfil ve lo mismo que en otros cien, "entrenador, asesorías online, escribime"
+hay mentores que te venden 80 horas de clases, un grupo con 300 personas y un "metele que se puede", y a los dos meses estás igual, con más apuntes
 
-Para esa persona sos igual al que hizo un curso de fin de semana, y si todos parecen iguales, elige al más barato
+Casi nunca falla la información, falla que nadie mira tu caso, tu perfil, tu oferta, el chat en el que el cliente te dejó en visto
 
-No te falta otro curso, te falta que se note la diferencia, a quién ayudás, con qué problema y por qué vos
+Por eso acá se trabaja 1 a 1, y por eso la llamada es para ver si tiene sentido, no para convencerte
 
-Es lo primero que vamos a mirar
-
-Rama
-
-### 5.4
-
-*Ángulo 11*
-
-**Asunto:** de la facultad a trabajar online
-
-{{nombre}}, elegiste esto porque te gusta, no para vivir cansado,
-
-mirá el caso de Juan Cruz, pasó de la facultad a trabajar online, lo cuenta él en un video corto
-
-[LINK_CASOS]
-
-Anotate qué parte se parece a tu situación, así arrancamos desde ahí
+Pensá qué fue lo que faltó la vez anterior y contámelo en la llamada, es lo primero que quiero escuchar
 
 Rama
 
-### 5.5
+PD, si nunca le pagaste a nadie, mejor, preguntá igual quién va a mirar tu caso, eso vale para cualquiera que te quiera vender
 
-*Ángulo 3*
+### 5.4 · Día 1
 
-**Asunto:** sabe menos y gana más
-
-{{nombre}}, seguro tenés uno en la cabeza,
-
-20 años, dos de experiencia, dice cosas que vos corregirías en el primer minuto, y le va mejor que a vos
-
-Podés enojarte o podés mirar qué hace, habla de un solo problema, lo dice simple, lo repite todas las semanas y pide que le escriban
-
-Eso no es talento, se aprende, lo que vos sabés de verdad lleva años, imaginate las dos cosas juntas
-
-Rama
-
-### 5.6
-
-*Ángulo 19*
-
-**Asunto:** lo que no vas a encontrar acá
-
-{{nombre}}, hay mentores que te venden 80 horas de clases, un grupo con 300 personas y un "metele que se puede",
-
-y a los dos meses estás igual, con más apuntes
-
-Nosotros trabajamos distinto,
-
-chats 1 a 1, para resolver tus dudas conmigo y con mi equipo,
-
-llamadas 1 a 1, donde revisamos tu oferta, tu contenido y tus ventas,
-
-y clases cortas con procesos claros, para que salgas y los apliques
-
-Rama
-
-### 5.7
-
-*Ángulo 4*
-
-**Asunto:** tu contenido enseña demasiado
-
-{{nombre}}, el contenido educativo te hace quedar bien, el que habla de problemas te trae clientes,
-
-"cómo hacer bien un peso muerto" le sirve al que ya entrena solo
-
-"entrenás hace un año y seguís igual" le habla al que necesita a alguien como vos
-
-Antes de la llamada mirá tus últimos 9 posteos y contá cuántos hablan de un problema de tu cliente, ese número dice mucho
-
-Rama
-
-### 5.8
-
-*Ángulo 5*
-
-**Asunto:** la foto en cuero no trae asesorados
-
-{{nombre}}, mostrar el físico junta likes, casi todos de gente que entrena igual que vos,
-
-tu cliente la ve y piensa "yo nunca voy a llegar a eso", y sigue de largo
-
-Lo que lo hace escribir es verse a sí mismo, no verte a vos
-
-Joaco encontró su nicho y duplicó sus clientes, empezó por ahí, por tener claro a quién le hablaba, [LINK_CASOS]
-
-Rama
-
-### 5.9
-
-*Ángulo 6*
-
-**Asunto:** "me encanta, pero no tengo plata"
-
-{{nombre}}, si te lo dicen seguido, el problema no es el precio, es a quién estás atrayendo,
-
-el que llega por un tip gratis viene a buscar otro tip gratis
-
-El que llega porque describiste justo lo que le pasa viene a buscar una solución, y pregunta cómo se trabaja antes de preguntar cuánto sale
-
-Cambia el contenido, cambia el que te escribe
-
-Rama
-
-### 5.10
-
-*Ángulo 7*
-
-**Asunto:** vender a $47 no es más fácil
-
-{{nombre}}, parece más fácil, es barato, alguien lo va a comprar,
-
-pero para vivir de un programa de $47 o de $97 necesitás venderle a muchísima gente todos los meses, y eso pide una audiencia enorme o mucha plata en anuncios
-
-Con pocos asesorados bien atendidos y bien cobrados necesitás muchas menos conversaciones, y encima les das mejores resultados
-
-En la llamada hacemos esa cuenta con tus números
-
-Rama
-
-### 5.11
-
-*Ángulo 8*
+*Caso, ángulo 8*
 
 **Asunto:** básico, premium y full
 
-{{nombre}}, si tu oferta es una lista de planes, uno solo con rutina, otro con rutina y dieta, otro con todo, le estás pidiendo al cliente que se arme el tratamiento,
+{{nombre}}, si tu oferta es una lista de planes, uno con rutina, otro con rutina y dieta, otro con todo, le estás pidiendo al cliente que se arme el tratamiento,
 
-y cuando no entiende la diferencia, elige el más barato
+y cuando no entiende la diferencia elige el más barato
 
 Un médico no te ofrece tres combos, te dice qué necesitás
 
-Un programa es eso, un problema, un camino y un precio
+Nahue lo cambió, estructuró su servicio y pudo cobrar más
 
-Nahue estructuró su servicio y pudo cobrar más, miralo acá, [LINK_CASOS]
+Mirá su video y fijate si tu oferta hoy es un programa o un menú
 
-Rama
-
-### 5.12
-
-**Asunto:** una pregunta antes de la llamada
-
-{{nombre}}, respondeme este mail con una sola cosa,
-
-¿cuál es la duda más grande que tenés hoy sobre conseguir asesorados online?
-
-Así arrancamos la llamada por ahí
+[LINK_CASOS]
 
 Rama
 
-### 5.13
+### 5.5 · Día 1
 
-*Ángulos 12 y 15*
+*El método, ángulos 1, 2 y 17*
 
-**Asunto:** entra uno, se va otro
+**Asunto:** cómo trabajamos
 
-{{nombre}}, hace años que facturás más o menos lo mismo,
+{{nombre}}, estudiaste años y te vendés igual que cualquier coach de Instagram, eso no se arregla con otro curso,
 
-entra un asesorado y se va otro, un mes bueno y dos malos, y nunca sabés con cuánto contás
+se arregla con cuatro cosas en orden, una oferta que se entienda, contenido que atraiga a la persona correcta, una forma de vender que no te incomode, y un servicio que haga que se queden, porque si se van al segundo mes estás siempre empezando de cero
+
+Se hace así, chats 1 a 1 para tus dudas, llamadas 1 a 1 donde revisamos lo tuyo, y clases cortas con procesos claros, para salir y aplicar
+
+Antes de la llamada pensá cuál de las cuatro es la más floja hoy, vamos a empezar por ahí
+
+Rama
+
+### 5.6 · Día 1
+
+*Expectativas realistas*
+
+**Asunto:** lo que no va a pasar en la llamada
+
+{{nombre}}, para que vengas tranquilo, esto no va a pasar,
+
+no te voy a prometer un número, no te voy a decir que es fácil, y no te voy a presionar para que decidas algo que no te cierra
+
+Lo que sí, vas a salir sabiendo cuál es el problema principal de tu negocio hoy y qué paso toca primero, trabajemos juntos o no
+
+Si no te podemos ayudar te lo digo ahí mismo
+
+A cambio te pido una sola cosa, hablame de cómo están las cosas de verdad, con los números que tengas, aunque no te gusten
+
+Rama
+
+### 5.7 · Día 2
+
+*Objeción 2, "no tengo tiempo", ángulos 9 y 13*
+
+**Asunto:** no tengo tiempo para esto
+
+{{nombre}}, 10 o 12 horas por día en la sala, o un trabajo fijo que no podés largar porque el coaching todavía no te da,
+
+claro que no tenés tiempo, y ese es el problema a resolver, no la excusa
+
+Hacé la cuenta, cada hora nueva en presencial te paga una vez, un sistema para conseguir asesorados online te lleva horas ahora y te sirve todos los meses
+
+No se trata de dejar todo mañana, se trata de sacar las primeras 3 o 4 horas por semana y usarlas en lo que mueve la aguja
+
+Mirá tu semana y marcá esas horas, en la llamada vemos en qué usarlas
+
+Rama
+
+PD, si te enfermás una semana, ¿cuánto dejás de cobrar?, esa respuesta también traela
+
+### 5.8 · Día 2
+
+*Testimonio, ángulo 5*
+
+**Asunto:** Joaco duplicó sus clientes así
+
+{{nombre}}, Joaco encontró su nicho y duplicó sus clientes,
+
+fijate el orden, primero el nicho, después los clientes
+
+La mayoría hace lo contrario, sube una foto en cuero para que se note que sabe, junta likes de gente que entrena igual, y el cliente la ve y piensa "yo nunca voy a llegar a eso"
+
+El que te va a pagar no se quiere ver a vos, se quiere ver a sí mismo
+
+Mirá el video de Joaco y pensá quién sería tu persona
+
+[LINK_CASOS]
+
+Rama
+
+### 5.9 · Día 2
+
+*Errores antes de la llamada, ángulos 7 y 18*
+
+**Asunto:** no hagas esto antes de la llamada
+
+{{nombre}}, tres errores que se repiten cuando alguien se entusiasma y quiere arrancar ya,
+
+lanzar un programa de $47 o $97 porque parece más fácil, para vivir de eso necesitás venderle a muchísima gente todos los meses
+
+poner plata en anuncios sin una oferta clara, se te llena el WhatsApp de curiosos
+
+y pagar otra certificación, saber más no arregla que no se entienda lo que vendés
+
+Si estabas por hacer alguna de las tres, frená hasta que hablemos, y traela anotada
+
+Rama
+
+### 5.10 · Día 2
+
+*Valor denso, ángulos 4 y 6*
+
+**Asunto:** guardate esta estructura
+
+{{nombre}}, esta la podés usar hoy, sirve para un reel, una historia o un carrusel,
+
+primero lo que le pasa, con sus palabras, "entrenás hace un año y seguís igual"
+
+después por qué le pasa, algo que no sea culpa suya, "nadie te ajustó el plan desde el primer mes"
+
+después el cambio, qué haría distinto alguien que sabe, sin dar la rutina completa
+
+y al final una sola invitación, "si te pasa esto escribime PLAN"
+
+El que llega por un tip gratis busca otro tip gratis, el que llega porque describiste lo que le pasa pregunta cómo se trabaja, y recién después cuánto sale
+
+Escribí uno con tu cliente en la cabeza y traelo a la llamada, lo miramos juntos
+
+Rama
+
+### 5.11 · Día 2
+
+*Objeción 3, "si cobro más se me van", ángulos 16 y 20*
+
+**Asunto:** ¿y si subo el precio y se van todos?
+
+{{nombre}}, tenés muchos clientes, no te rinde, e igual te da miedo cobrar más, porque en Latam nadie paga caro,
+
+hacé esta cuenta con tus números, si cobrás el doble y se te va la mitad, ganás lo mismo con la mitad del trabajo
+
+No digo que mañana dupliques el precio, digo que el miedo casi nunca se compara con la cuenta
+
+Lo que hace que alguien pague más no es el país, es entender qué le vas a resolver, en cuánto tiempo y cómo
+
+Traé tu precio de hoy a la llamada y vemos qué tendría que cambiar para que suba
+
+Rama
+
+### 5.12 · Día 2
+
+*Por qué ahora, ángulos 10, 12 y 15*
+
+**Asunto:** ¿hace cuánto que estás igual?
+
+{{nombre}}, pensalo un segundo, ¿hace cuánto que facturás más o menos lo mismo?
+
+entra un asesorado y se va otro, un mes bueno y dos malos, y mientras tanto ves a otros coaches construir el negocio que vos decís que querés
 
 No es que trabajes poco, es que cada cliente nuevo depende de la suerte, de una recomendación, de un reel que justo pegó
 
-Cuando hay un sistema sabés qué hacer cada semana para que entren, y eso te saca un peso de encima antes de mover el número
+Agendaste por algo, si esta llamada no cambia nada, dentro de un año la pregunta es la misma
+
+Escribí en una línea qué querés que sea distinto en 6 meses, va a ser lo primero que te pregunte
 
 Rama
 
-### 5.14
+### 5.13 · Día 3
 
-*Ángulo 17*
+*Resumen*
 
-**Asunto:** se te van al segundo mes
+**Asunto:** si leíste uno solo, que sea este
 
-{{nombre}}, si conseguís clientes pero no renuevan, no te falta marketing,
+{{nombre}}, te resumo lo importante de estos días,
 
-se van cuando dejan de ver avance, o cuando sienten que pagan por un PDF que ya tienen
+tu contenido tiene que hablar del problema de tu cliente, no de lo que vos sabés
 
-El que sabe en qué etapa está, qué logró y qué viene después no se va, porque irse es dejarlo por la mitad
+tu oferta tiene que ser un programa con un resultado, no una lista de planes
 
-Traé este dato a la llamada, cuántos meses se queda en promedio un asesorado tuyo
+tu precio depende de que se entienda lo que resolvés, no del país
 
-Rama
+y nada de eso se sostiene si seguís metiendo horas en presencial para llegar a fin de mes
 
-### 5.15
-
-*Ángulos 16 y 20*
-
-**Asunto:** ¿en Latam nadie paga caro?
-
-{{nombre}}, el mismo que te dice que está caro cambió el celular el mes pasado,
-
-plata hay para lo que importa, y sentirse bien importa, lo que no convence es una oferta que suena a "rutina y dieta por WhatsApp"
-
-Si tenés muchos clientes y no te rinde, no necesitás más clientes, necesitás cobrar lo que vale lo que hacés, y poder explicarlo sin ponerte nervioso
-
-Eso también lo vemos
+¿Cuál de las cuatro te hizo más ruido?, anotala, arrancamos por esa
 
 Rama
 
-### 5.16
+### 5.14 · Día 3
 
-*Ángulos 9 y 13*
+*Última objeción, "no sirvo para vender", ángulo 14*
 
-**Asunto:** ¿y si te enfermás una semana?
+**Asunto:** amo entrenar gente, odio vender
 
-{{nombre}}, 10 o 12 horas por día en la sala, y la semana que no vas, no cobrás,
+{{nombre}}, si te pasa, tenés más a favor de lo que creés,
 
-capaz seguís con un trabajo fijo porque el coaching no te da para largarlo, y le ponés al online las horas que te sobran, que son las peores
+lo que odiás no es vender, es sentirte un pesado, y se siente así cuando mandás el precio y rezás
 
-No se trata de dejar todo mañana, se trata de que una parte de tus ingresos deje de depender de que estés parado ahí
+Pensá en la primera clase con un alumno nuevo, le preguntás qué le duele, qué quiere lograr, qué probó antes, y le decís qué necesita
 
-Pensá cuántas de esas horas te gustaría recuperar, y para qué
+Eso ya es vender bien, solo que en el gimnasio lo hacés gratis y sin darte cuenta
+
+En la llamada fijate cómo te pregunto yo, vas a ver que no hay magia, y después lo podés usar con los tuyos
+
+Rama
+
+### 5.15 · Día 3
+
+*Prueba social, ángulos 3 y 11*
+
+**Asunto:** también arrancaron con dudas
+
+{{nombre}}, no me creas a mí, miralos a ellos,
+
+Juan Cruz pasó de la facultad a trabajar online
+
+Cris creció en vistas y ventas, y lanzó su mentoría
+
+Martín ordenó sus objetivos y empezó a vender más
+
+Son casos distintos, cada uno con su punto de partida, y no hace falta ser el pibe de 20 que la rompe en Instagram para vivir de lo que te apasiona
+
+Elegí el que más se parezca a vos y mirá ese, con uno alcanza
+
+[LINK_CASOS]
 
 Rama
 
-### 5.17
+### 5.16 · Día 3
 
-*Ángulos 14 y 18*
+*Dudas de último momento*
 
-**Asunto:** no te gusta vender, mejor
+**Asunto:** ¿te quedó alguna duda?
 
-{{nombre}}, si amás entrenar gente y odiás vender, seguramente probaste el atajo,
+{{nombre}}, es normal que a esta altura aparezca el "¿y si no es para mí?", "¿y si todavía no estoy listo?",
 
-pusiste plata en anuncios para que los clientes lleguen solos, y se te llenó el WhatsApp de curiosos
+no hace falta estar listo, la llamada existe para averiguar si tiene sentido, y si no lo tiene te lo digo
 
-El anuncio trae gente, no conversa por vos, si la oferta no está clara y no sabés llevar la charla, solo pagás para que te digan que no más rápido
+Lo único que no sirve es quedarte con la duda y no venir
 
-Lo bueno es que vender bien se parece mucho a lo que ya hacés con un alumno nuevo, preguntar, escuchar y decirle qué necesita
+Respondeme este mail con lo que te esté dando vueltas, una línea alcanza, y llego a la llamada con la respuesta
 
 Rama
+
+### 5.17 · Día 3
+
+*Preparación mental*
+
+**Asunto:** pensá en esto antes de entrar
+
+{{nombre}}, antes de la llamada tomate cinco minutos sin el celular,
+
+imaginá un martes cualquiera dentro de un año, a qué hora te levantás, cuántas horas entrenás gente, cuántos asesorados online tenés, qué hacés con la tarde
+
+Ahora mirá tu martes de hoy
+
+La distancia entre los dos es de lo que vamos a hablar, no de reels ni de algoritmos
+
+Escribí las dos versiones en un papel y tenelo a mano
+
+Rama
+
+PD, si decidís con tu pareja o con un socio, contale hoy, así pueden pensarlo juntos
 
 ### 5.18 · Siempre el último
 
-**Asunto:** para que la llamada salga bien
+*Final, corto y directo*
 
-{{nombre}}, se viene tu llamada, tres cosas para que salga bien,
+**Asunto:** nos vemos en la llamada
 
-conectate desde un lugar tranquilo, entrá dos minutos antes, y tené a mano los tres números que te pedí
+{{nombre}}, se viene tu llamada,
 
-El día, la hora y el link los tenés en el mail de confirmación, y si no vas a poder, reprogramá desde ahí así le dejás el lugar a otro
+lugar tranquilo, buena conexión, los tres números a mano, y entrá dos minutos antes
 
-Nos vemos
+El link está en el mail de confirmación, y si no vas a poder, reprogramá desde ahí así le dejás el lugar a otro
+
+Te espero
 
 Rama

@@ -23,16 +23,25 @@ const MIN = 60e3, HORA = 60 * MIN, DIA = 24 * HORA;
 
 // Cuándo sale cada correo: min = minutos después · dia = días después, a las 10:00 de la persona.
 // entrega = lleva el plan que pidió: no se corta aunque agende o pase a otra secuencia (solo con la baja).
-// Sale a los 30 minutos y no al instante para que primero lo pida por WhatsApp.
+// El 1.1 sale a los 5 minutos, para que primero se abra WhatsApp, y a cualquier hora (nocturno): lo está esperando.
 const SECUENCIAS = {
   'plan-parcial': { prioridad: 1, correos: [{ id: '3.1', min: 60 }, { id: '3.2', dia: 1 }] },
-  'plan-califica': { prioridad: 2, correos: [{ id: '1.1', min: 30, entrega: true }, { id: '1.2', dia: 1 }, { id: '1.3', dia: 2 }, { id: '1.4', dia: 3 }, { id: '1.5', dia: 5 }] },
+  'plan-califica': { prioridad: 2, correos: [{ id: '1.1', min: 5, entrega: true, nocturno: true }, { id: '1.2', min: 25 * 60 }, { id: '1.3', dia: 3 }, { id: '1.4', dia: 5 }, { id: '1.5', dia: 7 }, { id: '1.6', dia: 10 }] },
   'no-califica': { prioridad: 2, correos: [{ id: '2.1', min: 30, entrega: true }, { id: '2.2', dia: 4 }, { id: '2.3', dia: 10 }, { id: '2.4', dia: 20 }] },
   aplicacion: { prioridad: 3, correos: [{ id: '4.1', min: 30 }, { id: '4.2', dia: 1 }, { id: '4.3', dia: 3 }] },
   // 18 correos en 72 horas: ver turnosCita()
   cita: { prioridad: 4, correos: Array.from({ length: 18 }, (_, i) => ({ id: '5.' + (i + 1) })) },
 };
-const TURNOS_DEL_DIA = [[8, 0], [10, 30], [13, 0], [15, 30], [18, 0], [20, 30]];
+const TURNOS_DEL_DIA = [[9, 0], [11, 0], [13, 0], [15, 0], [17, 0], [19, 0]];
+// Lo que marcó en el quiz (bottleneck) → {{frena}}. Las opciones viejas no están: ese párrafo no sale.
+const FRENA = {
+  consultas: 'que no te llegan consultas',
+  'no-compran': 'que te escriben pero no te compran',
+  horas: 'que cambiás horas por plata y no podés crecer',
+  'pasar-online': 'que no sabés cómo pasar del presencial al online',
+  precio: 'que no sabés cuánto cobrar ni cómo venderlo',
+  solo: 'que tenés clientes pero hacés todo solo',
+};
 
 // ---------- Encendido ----------
 function activo(email) {
@@ -74,7 +83,7 @@ function deDia(fecha, zona) {
   return deLocal(p.year, p.month, p.day + (p.hour >= 22 ? 1 : 0), 8, 30, zona);
 }
 function cuando(correo, ahora, zona) {
-  if (correo.min) return deDia(new Date(ahora.getTime() + correo.min * MIN), zona);
+  if (correo.min) { const t = new Date(ahora.getTime() + correo.min * MIN); return correo.nocturno ? t : deDia(t, zona); }
   const p = local(ahora, zona);
   return deLocal(p.year, p.month, p.day + correo.dia, 10, 0, zona);
 }
@@ -84,11 +93,12 @@ function turnosCita(ahora, inicio, zona) {
   const fin = Math.min(ahora.getTime() + 3 * DIA, inicio.getTime() - HORA);
   const p = local(ahora, zona);
   const turnos = [ahora];
-  for (let i = 1; i < 6; i++) {
+  if (p.hour < 8) TURNOS_DEL_DIA.slice(1).forEach(([h, m]) => turnos.push(deLocal(p.year, p.month, p.day, h, m, zona)));   // agendó de madrugada
+  else for (let i = 1; i < 6; i++) {
     const t = new Date(ahora.getTime() + i * 2 * HORA), q = local(t, zona);
-    if (q.day === p.day && q.hour >= 8 && q.hour < 22) turnos.push(t);
+    if (q.day === p.day && q.hour < 22) turnos.push(t);
   }
-  for (let d = p.hour < 6 && turnos.length === 1 ? 0 : 1; d <= 3; d++) {
+  for (let d = 1; d <= 3; d++) {
     TURNOS_DEL_DIA.forEach(([h, m]) => turnos.push(deLocal(p.year, p.month, p.day + d, h, m, zona)));
   }
   return turnos.filter((t, i) => i === 0 || t.getTime() <= fin);
@@ -116,7 +126,8 @@ function armar(id, persona) {
     LINK_CASOS: [SITIO + '/#casos', 'Ver los casos'],
   };
   const baja = linkBaja(persona.email);
-  const parrafos = t.cuerpo.map(conNombre);
+  const frena = Object.prototype.hasOwnProperty.call(FRENA, persona.frena || '') ? FRENA[persona.frena] : '';
+  const parrafos = t.cuerpo.filter(s => frena || !s.includes('{{frena}}')).map(s => conNombre(s).replace(/\{\{frena\}\}/g, frena));
   const pie = 'Recibís este mail porque dejaste tus datos en DealMaker';
   const text = parrafos.map(s => s.replace(/\[(LINK_[A-Z]+)\]/g, (_, k) => LINKS[k][0])).join('\n\n') +
     '\n\n' + pie + ', si no querés más mails, ' + baja;
@@ -229,7 +240,7 @@ async function contacto(email, zona) {
   return filas[0];
 }
 
-// persona: { email, nombre, zona, plan (link a su plan), llamada (link para agendar) } · cierra: secuencia que se corta antes de empezar
+// persona: { email, nombre, zona, frena (respuesta del quiz), plan (link a su plan), llamada (link para agendar) } · cierra: secuencia que se corta antes de empezar
 async function iniciar(secuencia, persona, { cierra } = {}) {
   if (!activo(persona.email)) return { ok: false, motivo: 'emails apagados' };
   const def = SECUENCIAS[secuencia], ahora = new Date();

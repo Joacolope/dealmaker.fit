@@ -3,35 +3,40 @@ module.exports = {
   "1.1": {
     "asunto": "tu plan, {{nombre}}",
     "cuerpo": [
-      "Hola {{nombre}}, acá tenés tu plan paso a paso para conseguir asesorados online con tu contenido,",
+      "Hola {{nombre}}, acá tenés tu plan para conseguir asesorados online con tu contenido,",
       "[LINK_PLAN]",
-      "Guardalo así no se te pierde",
-      "Un consejo, no lo leas entero de una, andá a la parte de tu etapa y hacé solo el primer paso esta semana, con eso ya estás adelante de la mayoría",
-      "Cualquier duda respondeme este mail",
-      "Rama"
+      "En el quiz me marcaste que hoy te frena esto, {{frena}}, así que leelo con eso en la cabeza",
+      "Si te llevás una sola idea que sea esta, no necesitás hacer todo, necesitás hacer lo que toca en tu etapa, el que está arrancando y se pone a hacer lo del que ya factura fuerte se funde de cansancio",
+      "Andá directo a \"Qué tenés que trabajar\", en la parte de tu etapa, y elegí un solo punto para esta semana",
+      "Respondeme este mail con cuál elegiste, así sé por dónde venís",
+      "Rama",
+      "PD, mañana te mando un ejercicio de 10 minutos para saber por qué te miran y no te escriben"
     ]
   },
   "1.2": {
     "asunto": "te miran, pero no te compran",
     "cuerpo": [
-      "{{nombre}}, fijate qué subiste en las últimas dos semanas,",
-      "si es técnica, ejercicios y datos, te guardan el video y siguen de largo, si es tu físico, te felicitan otros entrenadores",
-      "Y cuando alguien escribe, pregunta el precio y desaparece, no es mala suerte, el contenido que enseña gratis atrae a gente que quiere gratis",
-      "El que paga no está buscando aprender a hacer una sentadilla, está buscando sacarse un problema de encima",
-      "Probá esto hoy, agarrá el problema que más te repiten tus alumnos, con sus palabras, y hacé un video solo de eso",
-      "En tu plan está cómo seguir, [LINK_PLAN]",
-      "Rama"
+      "{{nombre}}, en tu plan el contenido es el primer paso del recorrido, este es el ejercicio para aplicarlo hoy,",
+      "abrí tus últimos 9 posteos y ponele a cada uno una letra, E si enseña algo, F si muestra tu físico, P si habla de un problema de tu cliente",
+      "Si te da casi todo E y F, ahí está la respuesta, el que enseña junta guardados, el que muestra el físico junta felicitaciones de otros entrenadores, y el que escribe pregunta el precio y desaparece",
+      "Un ejemplo, \"cómo hacer bien una sentadilla\" lo guarda el que ya entrena solo, \"entrenás hace un año y tu cuerpo sigue igual\" lo siente el que necesita a alguien como vos",
+      "Mismo conocimiento tuyo, otra persona del otro lado",
+      "Hacé la cuenta y respondeme con tu número, ¿cuántas P te dieron?",
+      "Rama",
+      "PD, el plan por si lo perdiste, [LINK_PLAN]"
     ]
   },
   "1.3": {
     "asunto": "el pibe de 20 que sabe menos que vos",
     "cuerpo": [
-      "{{nombre}}, vos estudiaste años, pagaste certificaciones, tenés alumnos reales con resultados reales,",
-      "y para el que te mira en Instagram sos uno más, en la misma bolsa que el que promete bajar 5 kilos en un mes",
-      "Mientras tanto hay un pibe de 20 que sabe la mitad que vos y tiene la agenda llena, no porque sea mejor, porque sabe mostrar lo que hace",
-      "Duele, pero es buena noticia, lo difícil ya lo tenés, saber, lo que falta se aprende mucho más rápido",
-      "Mirá a otros que estaban en la misma, [LINK_CASOS]",
-      "Rama"
+      "{{nombre}}, vos estudiaste años, pagaste certificaciones, tenés alumnos con resultados,",
+      "y en Instagram te ven en la misma bolsa que al que promete bajar 5 kilos en un mes, mientras un pibe de 20 que sabe la mitad tiene la agenda llena",
+      "No te gana por saber, te gana porque se entiende a quién ayuda",
+      "Joaco es el ejemplo, encontró su nicho y duplicó sus clientes, lo cuenta él en un video corto",
+      "Fijate si hoy, en una frase, podés decir a quién ayudás y con qué, si te cuesta, probablemente a tu cliente también le cueste entenderlo",
+      "[LINK_CASOS]",
+      "Rama",
+      "PD, si querés que armemos esa frase juntos, respondeme \"frase\" y te cuento cómo es la llamada"
     ]
   },
   "1.4": {
@@ -40,21 +45,36 @@ module.exports = {
       "{{nombre}}, es la frase que más caro le sale a un entrenador,",
       "en Argentina nadie paga caro, en Latam no hay plata, mi gente no puede",
       "Y con esa idea cobrás barato, te llenás de clientes para llegar a fin de mes, y terminás con la agenda explotada y la misma plata",
-      "La gente paga caro todos los días por cosas que le importan, lo que no paga es algo que le suena igual a lo que ofrece todo el mundo",
-      "No es el país, es que tu oferta todavía no muestra por qué vale más",
-      "Si querés que miremos la tuya, elegí un horario, [LINK_LLAMADA]",
-      "Rama"
+      "Ahora comparalo, \"rutina y dieta por WhatsApp\" contra \"12 semanas para volver a entrenar sin dolor de espalda, con seguimiento y un plan que se ajusta a vos\"",
+      "Es el mismo entrenador y el mismo cliente, lo primero se compara por precio, lo segundo no tiene con qué compararse",
+      "En la llamada miramos cómo está armada tu oferta y qué le falta para que se entienda lo que vale",
+      "[LINK_LLAMADA]",
+      "Rama",
+      "PD, si pensás \"pero mi caso es distinto\", justamente para eso es 1 a 1"
     ]
   },
   "1.5": {
-    "asunto": "¿cuántas horas más te entran en el día?",
+    "asunto": "una semana después",
     "cuerpo": [
-      "{{nombre}}, si hoy trabajás 10 o 12 horas, la cuenta es simple, para ganar más tenés que sumar horas, y ya no te quedan",
-      "Y mientras tanto ves a otros coaches construir el negocio que vos decís que querés, hace un año, hace dos",
-      "No tienen más talento ni más horas, tienen un sistema, una oferta clara, contenido que trae a la persona correcta y una forma de vender",
-      "Eso es lo que miramos en la llamada, dónde estás, qué te frena y qué haría yo en tu lugar",
-      "Elegí tu horario, [LINK_LLAMADA]",
-      "Rama"
+      "{{nombre}}, hace una semana me pediste el plan, en estos días vimos tres cosas,",
+      "que el contenido que enseña no es el que vende, que si no se entiende a quién ayudás te comparan por precio, y que el problema no es el país, es la oferta",
+      "Ahora la parte incómoda, si seguís con 10 o 12 horas por día en presencial, el tiempo para armar esto no va a aparecer solo, y el otro coach, ese que ves construir el negocio que vos decís que querés, sigue avanzando",
+      "Las llamadas son 1 a 1, por eso hay pocos horarios por semana y se van ocupando",
+      "Elegí el tuyo ahora que lo tenés fresco",
+      "[LINK_LLAMADA]",
+      "Rama",
+      "PD, no hace falta que tengas todo ordenado para venir, para eso es la llamada"
+    ]
+  },
+  "1.6": {
+    "asunto": "¿seguís interesado?",
+    "cuerpo": [
+      "{{nombre}}, te lo pregunto directo,",
+      "¿seguís queriendo conseguir asesorados online, o lo dejamos para más adelante?",
+      "Las dos respuestas están bien, elegiste esto porque te apasiona, y vivir de eso con un mes bueno y dos malos cansa a cualquiera",
+      "Respondeme \"sí\" y te digo cuál sería tu primer paso, o \"más adelante\" y no te escribo más por la llamada",
+      "Rama",
+      "PD, si ya lo tenés decidido, elegí horario directo, [LINK_LLAMADA]"
     ]
   },
   "2.1": {
@@ -147,183 +167,207 @@ module.exports = {
     ]
   },
   "5.1": {
-    "asunto": "qué va a pasar en tu llamada",
+    "asunto": "listo, tu llamada está agendada",
     "cuerpo": [
-      "{{nombre}}, ya tenés tu llamada agendada, el día, la hora y el link te llegan en otro mail,",
-      "acá te cuento qué va a pasar, miramos dónde estás hoy, qué te está frenando para conseguir asesorados online y qué haría yo en tu lugar",
-      "Hasta la llamada te voy a mandar varios mails cortos, cada uno con una idea, leelos, vas a llegar con mucho más claro qué pedir",
-      "Rama"
+      "{{nombre}}, ya tenés tu llamada, el día, la hora y el link te llegan en otro mail,",
+      "va a ser una charla sobre tu caso, no una clase, vemos dónde estás hoy, qué te está frenando y cuál sería el camino para vivir de tus asesorados online",
+      "De acá a la llamada te voy a mandar varios mails cortos, cada uno responde una duda que tienen casi todos los que agendan",
+      "Hacé una sola cosa ahora, buscá el mail con el link y aceptá la invitación en tu calendario",
+      "Rama",
+      "PD, si no lo ves, fijate en spam o en promociones, y pasalo a tu bandeja principal"
     ]
   },
   "5.2": {
     "asunto": "traé estos 3 números",
     "cuerpo": [
-      "{{nombre}}, para que la llamada rinda, traé tres números,",
+      "{{nombre}}, la diferencia entre una llamada buena y una charla linda son tres números,",
       "cuántos asesorados online tenés hoy, cuánto le cobrás por mes a cada uno, y cuántas horas por día trabajás en presencial",
-      "Un estimado alcanza, con eso vemos en minutos dónde está el problema",
+      "Con eso vemos en minutos dónde está el problema, porque no es lo mismo tener 3 asesorados y necesitar que te conozcan, que tener 20 y cobrar poco",
+      "En la llamada vamos en este orden, tu situación, qué querés lograr, qué te frena, y si te podemos ayudar, cómo sería",
+      "Anotalos ahora en el celular, un estimado alcanza",
       "Rama"
     ]
   },
   "5.3": {
-    "asunto": "te metieron en la misma bolsa",
+    "asunto": "ya le pagué a un mentor y no pasó nada",
     "cuerpo": [
-      "{{nombre}}, estudiaste años, gastaste en certificaciones, seguís formándote,",
-      "y el que entra a tu perfil ve lo mismo que en otros cien, \"entrenador, asesorías online, escribime\"",
-      "Para esa persona sos igual al que hizo un curso de fin de semana, y si todos parecen iguales, elige al más barato",
-      "No te falta otro curso, te falta que se note la diferencia, a quién ayudás, con qué problema y por qué vos",
-      "Es lo primero que vamos a mirar",
-      "Rama"
+      "{{nombre}}, si te pasó, tiene sentido que vengas con desconfianza,",
+      "hay mentores que te venden 80 horas de clases, un grupo con 300 personas y un \"metele que se puede\", y a los dos meses estás igual, con más apuntes",
+      "Casi nunca falla la información, falla que nadie mira tu caso, tu perfil, tu oferta, el chat en el que el cliente te dejó en visto",
+      "Por eso acá se trabaja 1 a 1, y por eso la llamada es para ver si tiene sentido, no para convencerte",
+      "Pensá qué fue lo que faltó la vez anterior y contámelo en la llamada, es lo primero que quiero escuchar",
+      "Rama",
+      "PD, si nunca le pagaste a nadie, mejor, preguntá igual quién va a mirar tu caso, eso vale para cualquiera que te quiera vender"
     ]
   },
   "5.4": {
-    "asunto": "de la facultad a trabajar online",
+    "asunto": "básico, premium y full",
     "cuerpo": [
-      "{{nombre}}, elegiste esto porque te gusta, no para vivir cansado,",
-      "mirá el caso de Juan Cruz, pasó de la facultad a trabajar online, lo cuenta él en un video corto",
+      "{{nombre}}, si tu oferta es una lista de planes, uno con rutina, otro con rutina y dieta, otro con todo, le estás pidiendo al cliente que se arme el tratamiento,",
+      "y cuando no entiende la diferencia elige el más barato",
+      "Un médico no te ofrece tres combos, te dice qué necesitás",
+      "Nahue lo cambió, estructuró su servicio y pudo cobrar más",
+      "Mirá su video y fijate si tu oferta hoy es un programa o un menú",
       "[LINK_CASOS]",
-      "Anotate qué parte se parece a tu situación, así arrancamos desde ahí",
       "Rama"
     ]
   },
   "5.5": {
-    "asunto": "sabe menos y gana más",
+    "asunto": "cómo trabajamos",
     "cuerpo": [
-      "{{nombre}}, seguro tenés uno en la cabeza,",
-      "20 años, dos de experiencia, dice cosas que vos corregirías en el primer minuto, y le va mejor que a vos",
-      "Podés enojarte o podés mirar qué hace, habla de un solo problema, lo dice simple, lo repite todas las semanas y pide que le escriban",
-      "Eso no es talento, se aprende, lo que vos sabés de verdad lleva años, imaginate las dos cosas juntas",
+      "{{nombre}}, estudiaste años y te vendés igual que cualquier coach de Instagram, eso no se arregla con otro curso,",
+      "se arregla con cuatro cosas en orden, una oferta que se entienda, contenido que atraiga a la persona correcta, una forma de vender que no te incomode, y un servicio que haga que se queden, porque si se van al segundo mes estás siempre empezando de cero",
+      "Se hace así, chats 1 a 1 para tus dudas, llamadas 1 a 1 donde revisamos lo tuyo, y clases cortas con procesos claros, para salir y aplicar",
+      "Antes de la llamada pensá cuál de las cuatro es la más floja hoy, vamos a empezar por ahí",
       "Rama"
     ]
   },
   "5.6": {
-    "asunto": "lo que no vas a encontrar acá",
+    "asunto": "lo que no va a pasar en la llamada",
     "cuerpo": [
-      "{{nombre}}, hay mentores que te venden 80 horas de clases, un grupo con 300 personas y un \"metele que se puede\",",
-      "y a los dos meses estás igual, con más apuntes",
-      "Nosotros trabajamos distinto,",
-      "chats 1 a 1, para resolver tus dudas conmigo y con mi equipo,",
-      "llamadas 1 a 1, donde revisamos tu oferta, tu contenido y tus ventas,",
-      "y clases cortas con procesos claros, para que salgas y los apliques",
+      "{{nombre}}, para que vengas tranquilo, esto no va a pasar,",
+      "no te voy a prometer un número, no te voy a decir que es fácil, y no te voy a presionar para que decidas algo que no te cierra",
+      "Lo que sí, vas a salir sabiendo cuál es el problema principal de tu negocio hoy y qué paso toca primero, trabajemos juntos o no",
+      "Si no te podemos ayudar te lo digo ahí mismo",
+      "A cambio te pido una sola cosa, hablame de cómo están las cosas de verdad, con los números que tengas, aunque no te gusten",
       "Rama"
     ]
   },
   "5.7": {
-    "asunto": "tu contenido enseña demasiado",
+    "asunto": "no tengo tiempo para esto",
     "cuerpo": [
-      "{{nombre}}, el contenido educativo te hace quedar bien, el que habla de problemas te trae clientes,",
-      "\"cómo hacer bien un peso muerto\" le sirve al que ya entrena solo",
-      "\"entrenás hace un año y seguís igual\" le habla al que necesita a alguien como vos",
-      "Antes de la llamada mirá tus últimos 9 posteos y contá cuántos hablan de un problema de tu cliente, ese número dice mucho",
-      "Rama"
+      "{{nombre}}, 10 o 12 horas por día en la sala, o un trabajo fijo que no podés largar porque el coaching todavía no te da,",
+      "claro que no tenés tiempo, y ese es el problema a resolver, no la excusa",
+      "Hacé la cuenta, cada hora nueva en presencial te paga una vez, un sistema para conseguir asesorados online te lleva horas ahora y te sirve todos los meses",
+      "No se trata de dejar todo mañana, se trata de sacar las primeras 3 o 4 horas por semana y usarlas en lo que mueve la aguja",
+      "Mirá tu semana y marcá esas horas, en la llamada vemos en qué usarlas",
+      "Rama",
+      "PD, si te enfermás una semana, ¿cuánto dejás de cobrar?, esa respuesta también traela"
     ]
   },
   "5.8": {
-    "asunto": "la foto en cuero no trae asesorados",
+    "asunto": "Joaco duplicó sus clientes así",
     "cuerpo": [
-      "{{nombre}}, mostrar el físico junta likes, casi todos de gente que entrena igual que vos,",
-      "tu cliente la ve y piensa \"yo nunca voy a llegar a eso\", y sigue de largo",
-      "Lo que lo hace escribir es verse a sí mismo, no verte a vos",
-      "Joaco encontró su nicho y duplicó sus clientes, empezó por ahí, por tener claro a quién le hablaba, [LINK_CASOS]",
+      "{{nombre}}, Joaco encontró su nicho y duplicó sus clientes,",
+      "fijate el orden, primero el nicho, después los clientes",
+      "La mayoría hace lo contrario, sube una foto en cuero para que se note que sabe, junta likes de gente que entrena igual, y el cliente la ve y piensa \"yo nunca voy a llegar a eso\"",
+      "El que te va a pagar no se quiere ver a vos, se quiere ver a sí mismo",
+      "Mirá el video de Joaco y pensá quién sería tu persona",
+      "[LINK_CASOS]",
       "Rama"
     ]
   },
   "5.9": {
-    "asunto": "\"me encanta, pero no tengo plata\"",
+    "asunto": "no hagas esto antes de la llamada",
     "cuerpo": [
-      "{{nombre}}, si te lo dicen seguido, el problema no es el precio, es a quién estás atrayendo,",
-      "el que llega por un tip gratis viene a buscar otro tip gratis",
-      "El que llega porque describiste justo lo que le pasa viene a buscar una solución, y pregunta cómo se trabaja antes de preguntar cuánto sale",
-      "Cambia el contenido, cambia el que te escribe",
+      "{{nombre}}, tres errores que se repiten cuando alguien se entusiasma y quiere arrancar ya,",
+      "lanzar un programa de $47 o $97 porque parece más fácil, para vivir de eso necesitás venderle a muchísima gente todos los meses",
+      "poner plata en anuncios sin una oferta clara, se te llena el WhatsApp de curiosos",
+      "y pagar otra certificación, saber más no arregla que no se entienda lo que vendés",
+      "Si estabas por hacer alguna de las tres, frená hasta que hablemos, y traela anotada",
       "Rama"
     ]
   },
   "5.10": {
-    "asunto": "vender a $47 no es más fácil",
+    "asunto": "guardate esta estructura",
     "cuerpo": [
-      "{{nombre}}, parece más fácil, es barato, alguien lo va a comprar,",
-      "pero para vivir de un programa de $47 o de $97 necesitás venderle a muchísima gente todos los meses, y eso pide una audiencia enorme o mucha plata en anuncios",
-      "Con pocos asesorados bien atendidos y bien cobrados necesitás muchas menos conversaciones, y encima les das mejores resultados",
-      "En la llamada hacemos esa cuenta con tus números",
+      "{{nombre}}, esta la podés usar hoy, sirve para un reel, una historia o un carrusel,",
+      "primero lo que le pasa, con sus palabras, \"entrenás hace un año y seguís igual\"",
+      "después por qué le pasa, algo que no sea culpa suya, \"nadie te ajustó el plan desde el primer mes\"",
+      "después el cambio, qué haría distinto alguien que sabe, sin dar la rutina completa",
+      "y al final una sola invitación, \"si te pasa esto escribime PLAN\"",
+      "El que llega por un tip gratis busca otro tip gratis, el que llega porque describiste lo que le pasa pregunta cómo se trabaja, y recién después cuánto sale",
+      "Escribí uno con tu cliente en la cabeza y traelo a la llamada, lo miramos juntos",
       "Rama"
     ]
   },
   "5.11": {
-    "asunto": "básico, premium y full",
+    "asunto": "¿y si subo el precio y se van todos?",
     "cuerpo": [
-      "{{nombre}}, si tu oferta es una lista de planes, uno solo con rutina, otro con rutina y dieta, otro con todo, le estás pidiendo al cliente que se arme el tratamiento,",
-      "y cuando no entiende la diferencia, elige el más barato",
-      "Un médico no te ofrece tres combos, te dice qué necesitás",
-      "Un programa es eso, un problema, un camino y un precio",
-      "Nahue estructuró su servicio y pudo cobrar más, miralo acá, [LINK_CASOS]",
+      "{{nombre}}, tenés muchos clientes, no te rinde, e igual te da miedo cobrar más, porque en Latam nadie paga caro,",
+      "hacé esta cuenta con tus números, si cobrás el doble y se te va la mitad, ganás lo mismo con la mitad del trabajo",
+      "No digo que mañana dupliques el precio, digo que el miedo casi nunca se compara con la cuenta",
+      "Lo que hace que alguien pague más no es el país, es entender qué le vas a resolver, en cuánto tiempo y cómo",
+      "Traé tu precio de hoy a la llamada y vemos qué tendría que cambiar para que suba",
       "Rama"
     ]
   },
   "5.12": {
-    "asunto": "una pregunta antes de la llamada",
+    "asunto": "¿hace cuánto que estás igual?",
     "cuerpo": [
-      "{{nombre}}, respondeme este mail con una sola cosa,",
-      "¿cuál es la duda más grande que tenés hoy sobre conseguir asesorados online?",
-      "Así arrancamos la llamada por ahí",
+      "{{nombre}}, pensalo un segundo, ¿hace cuánto que facturás más o menos lo mismo?",
+      "entra un asesorado y se va otro, un mes bueno y dos malos, y mientras tanto ves a otros coaches construir el negocio que vos decís que querés",
+      "No es que trabajes poco, es que cada cliente nuevo depende de la suerte, de una recomendación, de un reel que justo pegó",
+      "Agendaste por algo, si esta llamada no cambia nada, dentro de un año la pregunta es la misma",
+      "Escribí en una línea qué querés que sea distinto en 6 meses, va a ser lo primero que te pregunte",
       "Rama"
     ]
   },
   "5.13": {
-    "asunto": "entra uno, se va otro",
+    "asunto": "si leíste uno solo, que sea este",
     "cuerpo": [
-      "{{nombre}}, hace años que facturás más o menos lo mismo,",
-      "entra un asesorado y se va otro, un mes bueno y dos malos, y nunca sabés con cuánto contás",
-      "No es que trabajes poco, es que cada cliente nuevo depende de la suerte, de una recomendación, de un reel que justo pegó",
-      "Cuando hay un sistema sabés qué hacer cada semana para que entren, y eso te saca un peso de encima antes de mover el número",
+      "{{nombre}}, te resumo lo importante de estos días,",
+      "tu contenido tiene que hablar del problema de tu cliente, no de lo que vos sabés",
+      "tu oferta tiene que ser un programa con un resultado, no una lista de planes",
+      "tu precio depende de que se entienda lo que resolvés, no del país",
+      "y nada de eso se sostiene si seguís metiendo horas en presencial para llegar a fin de mes",
+      "¿Cuál de las cuatro te hizo más ruido?, anotala, arrancamos por esa",
       "Rama"
     ]
   },
   "5.14": {
-    "asunto": "se te van al segundo mes",
+    "asunto": "amo entrenar gente, odio vender",
     "cuerpo": [
-      "{{nombre}}, si conseguís clientes pero no renuevan, no te falta marketing,",
-      "se van cuando dejan de ver avance, o cuando sienten que pagan por un PDF que ya tienen",
-      "El que sabe en qué etapa está, qué logró y qué viene después no se va, porque irse es dejarlo por la mitad",
-      "Traé este dato a la llamada, cuántos meses se queda en promedio un asesorado tuyo",
+      "{{nombre}}, si te pasa, tenés más a favor de lo que creés,",
+      "lo que odiás no es vender, es sentirte un pesado, y se siente así cuando mandás el precio y rezás",
+      "Pensá en la primera clase con un alumno nuevo, le preguntás qué le duele, qué quiere lograr, qué probó antes, y le decís qué necesita",
+      "Eso ya es vender bien, solo que en el gimnasio lo hacés gratis y sin darte cuenta",
+      "En la llamada fijate cómo te pregunto yo, vas a ver que no hay magia, y después lo podés usar con los tuyos",
       "Rama"
     ]
   },
   "5.15": {
-    "asunto": "¿en Latam nadie paga caro?",
+    "asunto": "también arrancaron con dudas",
     "cuerpo": [
-      "{{nombre}}, el mismo que te dice que está caro cambió el celular el mes pasado,",
-      "plata hay para lo que importa, y sentirse bien importa, lo que no convence es una oferta que suena a \"rutina y dieta por WhatsApp\"",
-      "Si tenés muchos clientes y no te rinde, no necesitás más clientes, necesitás cobrar lo que vale lo que hacés, y poder explicarlo sin ponerte nervioso",
-      "Eso también lo vemos",
+      "{{nombre}}, no me creas a mí, miralos a ellos,",
+      "Juan Cruz pasó de la facultad a trabajar online",
+      "Cris creció en vistas y ventas, y lanzó su mentoría",
+      "Martín ordenó sus objetivos y empezó a vender más",
+      "Son casos distintos, cada uno con su punto de partida, y no hace falta ser el pibe de 20 que la rompe en Instagram para vivir de lo que te apasiona",
+      "Elegí el que más se parezca a vos y mirá ese, con uno alcanza",
+      "[LINK_CASOS]",
       "Rama"
     ]
   },
   "5.16": {
-    "asunto": "¿y si te enfermás una semana?",
+    "asunto": "¿te quedó alguna duda?",
     "cuerpo": [
-      "{{nombre}}, 10 o 12 horas por día en la sala, y la semana que no vas, no cobrás,",
-      "capaz seguís con un trabajo fijo porque el coaching no te da para largarlo, y le ponés al online las horas que te sobran, que son las peores",
-      "No se trata de dejar todo mañana, se trata de que una parte de tus ingresos deje de depender de que estés parado ahí",
-      "Pensá cuántas de esas horas te gustaría recuperar, y para qué",
+      "{{nombre}}, es normal que a esta altura aparezca el \"¿y si no es para mí?\", \"¿y si todavía no estoy listo?\",",
+      "no hace falta estar listo, la llamada existe para averiguar si tiene sentido, y si no lo tiene te lo digo",
+      "Lo único que no sirve es quedarte con la duda y no venir",
+      "Respondeme este mail con lo que te esté dando vueltas, una línea alcanza, y llego a la llamada con la respuesta",
       "Rama"
     ]
   },
   "5.17": {
-    "asunto": "no te gusta vender, mejor",
+    "asunto": "pensá en esto antes de entrar",
     "cuerpo": [
-      "{{nombre}}, si amás entrenar gente y odiás vender, seguramente probaste el atajo,",
-      "pusiste plata en anuncios para que los clientes lleguen solos, y se te llenó el WhatsApp de curiosos",
-      "El anuncio trae gente, no conversa por vos, si la oferta no está clara y no sabés llevar la charla, solo pagás para que te digan que no más rápido",
-      "Lo bueno es que vender bien se parece mucho a lo que ya hacés con un alumno nuevo, preguntar, escuchar y decirle qué necesita",
-      "Rama"
+      "{{nombre}}, antes de la llamada tomate cinco minutos sin el celular,",
+      "imaginá un martes cualquiera dentro de un año, a qué hora te levantás, cuántas horas entrenás gente, cuántos asesorados online tenés, qué hacés con la tarde",
+      "Ahora mirá tu martes de hoy",
+      "La distancia entre los dos es de lo que vamos a hablar, no de reels ni de algoritmos",
+      "Escribí las dos versiones en un papel y tenelo a mano",
+      "Rama",
+      "PD, si decidís con tu pareja o con un socio, contale hoy, así pueden pensarlo juntos"
     ]
   },
   "5.18": {
-    "asunto": "para que la llamada salga bien",
+    "asunto": "nos vemos en la llamada",
     "cuerpo": [
-      "{{nombre}}, se viene tu llamada, tres cosas para que salga bien,",
-      "conectate desde un lugar tranquilo, entrá dos minutos antes, y tené a mano los tres números que te pedí",
-      "El día, la hora y el link los tenés en el mail de confirmación, y si no vas a poder, reprogramá desde ahí así le dejás el lugar a otro",
-      "Nos vemos",
+      "{{nombre}}, se viene tu llamada,",
+      "lugar tranquilo, buena conexión, los tres números a mano, y entrá dos minutos antes",
+      "El link está en el mail de confirmación, y si no vas a poder, reprogramá desde ahí así le dejás el lugar a otro",
+      "Te espero",
       "Rama"
     ]
   }

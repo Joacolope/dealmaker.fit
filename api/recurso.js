@@ -179,7 +179,7 @@ module.exports = async (req, res) => {
     prueba, consentimiento: true, fecha: new Date().toISOString(),
   };
 
-  emails.enSegundoPlano(emails.iniciar(califica ? 'plan-califica' : 'no-califica', { email, nombre: d.nombre, zona: d.zona_horaria, plan: url }));
+  emails.enSegundoPlano(emails.iniciar(califica ? 'plan-califica' : 'no-califica', { email, nombre: d.nombre, zona: d.zona_horaria, frena: d.bottleneck, plan: url }));
 
   // 1. GoHighLevel (Inbound Webhook): el que califica va al webhook de siempre. GHL guarda el contacto; el Lead a Meta
   // no sale de su workflow, sale de acá (paso 2). El que no califica va al webhook de contactos, si está cargado.
