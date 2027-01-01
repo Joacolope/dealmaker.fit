@@ -106,6 +106,11 @@
 
   // ===== Tu contenido: el camino de Instagram y el embudo TOFU / MOFU / BOFU =====
   capitulo('cap-contenido', 'Tu contenido', 'Qué publicar para que te conozcan, confíen y te escriban.');
+  lam('canales', 'Los canales', 'Qué canal usar y para qué', window.CANALES.map(function (x, i) {
+    var k = x.cuando[n - 1];
+    return '<div class="canal canal--' + k + '"><span class="canal-n">' + (i + 1) + '</span><div><b>' + esc(x.canal) + '</b><em>' + esc(window.CANALES_ROTULO[k]) + '</em>' +
+      '<span>' + esc(x.para) + '</span><small>' + esc(x.prioridad) + ' ' + esc(x.nota) + '</small></div></div>';
+  }));
   var F = window.FUNNEL;
   lam('funnel', 'Mini Brand Funnel', 'El camino completo', [bloque({ p: F.p }), bloque({ dimensiones: F.pasos, compacta: true }), bloque({ medida: hoy.funnelNota, rotulo: 'En tu etapa' })]);
   lam('embudo-que', 'TOFU · MOFU · BOFU', 'El embudo de contenido', [bloque({ p: EMB.intro }), '<p class="bloque nota">' + esc(EMB.siglas) + '</p>']);
@@ -135,7 +140,7 @@
   if (n >= 2) {
     var ya = n > 2 || c === '2000-3000';
     var Y = EMB.youtube;
-    lam('youtube', 'YouTube · desde los $2k por mes', ya ? 'Ya te toca sumar videos largos' : 'Cuando pases los $2k, sumá videos largos',
+    lam('youtube', 'YouTube · desde los $2k por mes', n > 2 ? 'Ya te toca sumar videos largos' : ya ? 'Ya podés sumar videos largos, como complemento' : 'Cuando pases los $2k, sumá videos largos',
       [bloque({ p: Y.p }), '<h3 class="sub">Qué grabar</h3>', bloque({ lista: Y.que }), '<p class="bloque nota">' + esc(Y.nota) + '</p>', bloque({ medida: Y.medida })]);
   }
 

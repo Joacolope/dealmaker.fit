@@ -385,6 +385,16 @@ window.MERCADO_CIERRE = { titulo: 'La gente ya entrena y ya paga',
   p: ['Cada año hay más personas entrenando, y más personas acostumbradas a pagar por hacerlo desde el celular.',
     'Para que te elijan a vos primero te tienen que conocer, y eso pasa por tu contenido. De eso se trata este plan.'] };
 
+// Qué canal usar y para qué. "cuando": qué le toca a cada etapa, de la 1 a la 4 (hoy = prioridad, si = usarlo, comp = complemento, no = todavía no).
+window.CANALES = [
+  { canal: 'Reels de Instagram', para: 'Que te descubran y te escriban por DM.', prioridad: 'En todas las etapas, sobre todo en la 1 y la 2.', nota: 'Hoy es lo que más gente nueva trae.', cuando: ['hoy', 'hoy', 'si', 'si'] },
+  { canal: 'Historias y DMs', para: 'Convertir: pasar de la confianza a la llamada.', prioridad: 'En todas las etapas.', nota: 'Acá es donde se cierran los clientes.', cuando: ['hoy', 'hoy', 'hoy', 'hoy'] },
+  { canal: 'Carruseles', para: 'Confianza, guardados y explicar algo a fondo.', prioridad: 'En todas las etapas.', nota: 'Es lo que más responden los que ya te siguen.', cuando: ['si', 'si', 'si', 'si'] },
+  { canal: 'Anuncios en Meta e Instagram', para: 'Escalar lo que ya te funciona sin pagar.', prioridad: 'Desde la etapa 3.', nota: 'Solo cuando tu contenido ya te trae clientes.', cuando: ['no', 'no', 'hoy', 'hoy'] },
+  { canal: 'YouTube, videos largos y Shorts', para: 'Autoridad, que te encuentren cuando buscan, y confianza profunda.', prioridad: 'Fuerte en las etapas 3 y 4, antes como complemento.', nota: 'Es más lento, pero lo que subís sigue sumando con el tiempo.', cuando: ['no', 'comp', 'hoy', 'hoy'] },
+];
+window.CANALES_ROTULO = { hoy: 'Tu prioridad hoy', si: 'Usalo', comp: 'Complemento', no: 'Todavía no' };
+
 // El embudo de contenido (TOFU, MOFU, BOFU): va en el capítulo "Tu contenido", en todas las etapas.
 // ejemplos: { f: formato, t: texto del ejemplo, img: '/roadmap/ejemplos/archivo.webp' }. Con img se muestra la captura en vez del texto.
 // Hoy son ejemplos de muestra: se reemplazan por publicaciones reales de clientes.
@@ -434,7 +444,7 @@ window.EMBUDO = {
   youtube: {
     p: 'En YouTube la gente te busca. Un video largo te sigue trayendo personas meses después de subirlo, y el que te miró 15 minutos llega a la charla confiando en vos. Por eso sirve arriba y en el medio del embudo.',
     que: ['Tu rutina, explicada ejercicio por ejercicio.', 'Un entrenamiento completo, de principio a fin.', 'Cómo armás el plan de un asesorado.', 'Las dudas que más te repiten por DM.'],
-    nota: 'De cada video largo salen varios reels: cortás las mejores partes y las subís a Instagram.',
+    nota: 'De cada video largo salen varios reels y Shorts: cortás las mejores partes y las subís.',
     medida: 'Un video largo cada una o dos semanas, y cuántos de los que te escriben te conocieron por YouTube.',
   },
 };
