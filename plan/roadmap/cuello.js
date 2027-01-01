@@ -54,8 +54,8 @@
         p: [muchas
           ? 'Trabajás ' + (r.horas === 'mas-10' ? 'más de 10' : 'de 8 a 10') + ' horas por día en presencial. Para ganar más tendrías que sumar otra, y no hay de dónde sacarla.'
           : 'Cada cliente que sumás te pide más horas, y la semana que te tomás libre es una semana que no cobrás.',
-          'Un ejemplo: das 8 clases por día a 8.000 pesos. Son 64.000 pesos por día, y para ganar más tendrías que meter otra clase.',
-          'En cambio, un asesorado online que te paga 100.000 pesos por mes no te ocupa un turno fijo. Con 10 sumás 1.000.000 por mes sin agregar una sola clase.'],
+          'Un ejemplo: un asesorado online te paga 100.000 pesos por mes. Si se queda en promedio 6 meses, vale 600.000 pesos, y no te ocupa un turno fijo en la agenda.',
+          'Para ganar eso con clases tendrías que sumar horas que no tenés. Con un programa online de 600.000 pesos, cada cliente nuevo suma plata sin sumar turnos.'],
         siSigue: 'Si lo dejás así, dentro de un año vas a estar ganando parecido y más cansado.',
         como: { titulo: 'Cómo pasar de vender horas a vender un proceso',
           pasos: ['Elegí un resultado que ya lográs con tus clientes de hoy.', 'Armá un proceso online para llegar a ese resultado, con su plan y su seguimiento.',
@@ -91,7 +91,7 @@
       return {
         titulo: 'Todo pasa por vos, y por eso no crece.',
         p: ['Publicás, contestás, vendés, armás los planes y hacés el seguimiento. El día tiene las horas que tiene.',
-          'Un ejemplo: tenés 30 asesorados y cada uno te lleva una hora por semana entre plan, seguimiento y mensajes. Son 30 horas, y todavía falta publicar, contestar consultas y vender. Para sumar 10 más necesitarías 10 horas que no tenés.',
+          'Un ejemplo: cobrás 100.000 pesos por mes y un asesorado se queda en promedio 6 meses, o sea que vale 600.000 pesos. Vendido como programa, esa plata te entra junta por cada cliente nuevo, y te da margen para pagar ayuda.',
           n >= 3 ? 'Con lo que facturás ya podés empezar a soltar cosas. Lo que suele frenar es que está todo en tu cabeza, entonces explicarlo lleva más tiempo que hacerlo vos.'
             : 'Dan ganas de contratar a alguien ya mismo. Pero si hoy cada cosa la hacés distinta según el día, esa persona te va a preguntar todo igual, y encima le vas a pagar.'],
         siSigue: 'Si lo dejás así, el negocio va a crecer hasta donde te alcance el día.',
