@@ -180,7 +180,9 @@ module.exports = async (req, res) => {
   // Semáforo: a dónde va la persona al terminar (plan/app.js). rojo = no califica · amarillo = califica · verde = califica del todo
   const semaforo = !califica ? 'rojo' : prioridad === 'alta' ? 'verde' : 'amarillo';
   const etapa = ETAPA[d.facturacion];
-  const url = SITIO_PLAN + '/roadmap/' + SLUG[etapa] + '?c=' + d.facturacion + '&d=' + codigoPlan(d);
+  // n: el primer nombre, para la portada del plan. La página lo guarda y lo saca de la dirección apenas abre.
+  const primerNombre = String(d.nombre || '').trim().split(/\s+/)[0].replace(/[^\p{L}'-]/gu, '').slice(0, 30);
+  const url = SITIO_PLAN + '/roadmap/' + SLUG[etapa] + '?c=' + d.facturacion + '&d=' + codigoPlan(d) + (primerNombre ? '&n=' + encodeURIComponent(primerNombre) : '');
   const prueba = email.endsWith('@resend.dev') || d.utm_source === 'prueba-tecnica';
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   const fbp = texto(b.fbp, 200);

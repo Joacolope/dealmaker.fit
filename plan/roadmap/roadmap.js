@@ -10,6 +10,13 @@
   // Cuello de botella según sus respuestas (cuello.js). null si el link no las trae: el plan sale sin esas láminas
   var K = window.CUELLO ? window.CUELLO(q.get('d'), n) : null;
   var PDF = q.get('pdf') === '1';
+  // Primer nombre: viene en el link (?n=, lo guarda el index.html) o de lo que guardó el cuestionario en este navegador. Solo letras.
+  var NOMBRE = '';
+  try {
+    var crudo = q.get('n') || sessionStorage.getItem('plan_n') || (JSON.parse(sessionStorage.getItem('lm') || '{}').n) || '';
+    NOMBRE = String(crudo).trim().split(/\s+/)[0].replace(/[^A-Za-zÀ-ÿ'-]/g, '').slice(0, 30);
+    if (NOMBRE) NOMBRE = NOMBRE.charAt(0).toUpperCase() + NOMBRE.slice(1);
+  } catch (err) {}
   var pie = 'Roadmap · Etapa 0' + hoy.n + ' · ' + hoy.nombre;
   var LOGO = '/logo.svg';
   if (PDF) document.body.classList.add('pdf');
@@ -54,7 +61,7 @@
   var rangoHoy = c && RANGO[c] ? 'Hoy facturás ' + RANGO[c] + ' por mes.' : hoy.rango;
   fija('portada',
     '<p class="kicker">' + esc(window.RECURSO_NOMBRE) + ' · Etapa 0' + hoy.n + '</p>' +
-    '<h1>Tu etapa hoy: <span>' + esc(hoy.nombre) + '</span></h1>' +
+    '<h1>' + (NOMBRE ? esc(NOMBRE) + ', tu etapa hoy: ' : 'Tu etapa hoy: ') + '<span>' + esc(hoy.nombre) + '</span></h1>' +
     '<p class="portada-rango">' + esc(rangoHoy) + '</p>' +
     '<p class="portada-corto">' + esc(hoy.corto) + '</p>' +
     '<p class="portada-en">' + (K ? 'Lo armamos con lo que nos contaste. Primero tu cuello de botella, después el plan para resolverlo.' : sigue
@@ -65,7 +72,7 @@
   // Con respuestas, el plan abre así: tu cuello de botella es X, por qué te pasa, y el plan numerado para resolverlo
   if (K) {
     lam('cuello', 'Tu diagnóstico', '', [
-      '<div class="cuello-x"><p>Tu cuello de botella es:</p><h2>' + esc(K.titulo) + '</h2></div>',
+      '<div class="cuello-x"><p>' + (NOMBRE ? esc(NOMBRE) + ', tu cuello de botella es:' : 'Tu cuello de botella es:') + '</p><h2>' + esc(K.titulo) + '</h2></div>',
       '<div class="contaste"><small>Sale de lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>']);
     lam('cuello-porque', 'Tu cuello de botella', 'Por qué te pasa', K.p.map(function (x) { return bloque({ p: x }); })
       .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>', '<h3 class="sub">Cómo se suele notar</h3>', bloque({ lista: K.senales }), '<p class="bloque nota">' + esc(K.resuelto) + '</p>']), 'papel');
