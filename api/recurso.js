@@ -85,7 +85,7 @@ const ETAPA = {
   '1000-3000': 2, '3000-5000': 3,
 };
 const SLUG = [null, 'tecnico', 'crecimiento', 'emprendedor', 'empresario'];
-const NOMBRE = [null, 'Coach Técnico', 'Coach en Crecimiento', 'Coach Emprendedor', 'Coach Empresario'];
+const NOMBRE = [null, 'Coach Técnico', 'Coach online', 'Con sistema', 'Dueño de negocio'];
 
 // api/reintentar-meta.js no reintenta los que tienen este estado
 const SIN_PERMISO = 'sin permiso de cookies';

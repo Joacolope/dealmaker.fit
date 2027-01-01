@@ -54,11 +54,11 @@
   var rangoHoy = c && RANGO[c] ? 'Hoy facturás ' + RANGO[c] + ' por mes.' : hoy.rango;
   fija('portada',
     '<p class="kicker">' + esc(window.RECURSO_NOMBRE) + ' · Etapa 0' + hoy.n + '</p>' +
-    '<h1>Tu plan: <span>' + esc(hoy.nombre) + '</span></h1>' +
+    '<h1>Tu etapa hoy: <span>' + esc(hoy.nombre) + '</span></h1>' +
     '<p class="portada-rango">' + esc(rangoHoy) + '</p>' +
     '<p class="portada-corto">' + esc(hoy.corto) + '</p>' +
     '<p class="portada-en">' + (K ? 'Lo armamos con lo que nos contaste. En la próxima lámina está lo que más te está frenando hoy.' : sigue
-      ? 'Acá tenés qué trabajar hoy en ' + esc(hoy.nombre) + ' y cómo se ve ' + esc(sigue.nombre) + ', la etapa que sigue.'
+      ? 'Acá tenés qué trabajar hoy en la etapa ' + esc(hoy.nombre) + ' y cómo se ve la que sigue, ' + esc(sigue.nombre) + '.'
       : 'Acá tenés qué trabajar para que el negocio siga creciendo sin que todo pase por vos.') + '</p>' +
     '<p class="baja" aria-hidden="true">Deslizá <span>↓</span></p>', '', 'lamina--portada');
 
@@ -142,7 +142,7 @@
     '<p class="bloque">Con resolver lo que te toca en esta etapa ya avanzás.</p>',
     '<div class="principio"><span>' + esc(hoy.principio[0]) + '</span><b>' + esc(hoy.principio[1]) + '</b></div>',
     '<div class="transicion"><span>' + esc(hoy.transicion.de) + '</span><i>→</i><span class="acento">' + esc(hoy.transicion.a) + '</span><p>' + esc(hoy.transicion.p) + '</p></div>',
-    sigue ? '<p class="bloque">Y cuando llegues a ' + esc(sigue.nombre) + ': ' + esc(sigue.principio[1].toLowerCase()) + '</p>' : '<p class="bloque">Es la última etapa, así que ahora te toca sostenerla y crecer sin que se te desordene todo.</p>']);
+    sigue ? '<p class="bloque">Y cuando llegues a la etapa ' + esc(sigue.nombre) + ': ' + esc(sigue.principio[1].toLowerCase()) + '</p>' : '<p class="bloque">Es la última etapa, así que ahora te toca sostenerla y crecer sin que se te desordene todo.</p>']);
   lam('estancan', 'Resumen', 'Por qué muchos se estancan', ['<p class="bloque">Porque se saltean pasos. Quieren:</p>',
     '<div class="lineas">' + window.ESTANCAN.lineas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>',
     '<p class="grande"><span>' + esc(window.ESTANCAN.frase) + '</span></p>'], 'papel');
