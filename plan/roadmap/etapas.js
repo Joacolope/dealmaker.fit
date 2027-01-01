@@ -397,7 +397,7 @@ window.CANALES = [
 window.CANALES_ROTULO = { hoy: 'Tu prioridad hoy', si: 'Usalo', comp: 'Complemento', no: 'Todavía no' };
 
 // El embudo de contenido (TOFU, MOFU, BOFU): va en el capítulo "Tu contenido", en todas las etapas.
-// ejemplos: { f: formato, t: texto del ejemplo, img: '/roadmap/ejemplos/archivo.webp', url: link a la publicación }. Con img se muestra la captura en vez del texto.
+// ejemplos: { f: formato, t: texto del ejemplo, img: '/roadmap/ejemplos/archivo.jpg', url: link a la publicación, ir: id de otra lámina del plan }. Con img se muestra la captura en vez del texto.
 // Son publicaciones reales de clientes. Falta el texto o la captura de cada una.
 window.EMBUDO = {
   clientes: 'Todos los ejemplos son de clientes nuestros.',
@@ -420,7 +420,8 @@ window.EMBUDO = {
       ejemplos: [{ f: 'Reel', t: 'Ejemplo 1', url: 'https://www.instagram.com/juancruz_fitness/reel/DV4AZMIDjaQ/' },
         { f: 'Reel', t: 'Ejemplo 2', url: 'https://www.instagram.com/rex_coach/reel/DeIkH9XROWL/' },
         { f: 'Publicación', t: 'Ejemplo 3', url: 'https://www.instagram.com/p/DVHaHkukq8e/' },
-        { f: 'Publicación', t: 'Ejemplo 4', url: 'https://www.instagram.com/p/Ddm6GVwgcak/' }] },
+        { f: 'Publicación', t: 'Ejemplo 4', url: 'https://www.instagram.com/p/Ddm6GVwgcak/' },
+        { f: 'Historias', t: '3 secuencias completas', ir: 'secuencia-1' }] },
     { sigla: 'BOFU', lugar: 'Abajo del embudo', meta: 'Que te escriban', quien: 'Gente que ya confía y está decidiendo.', donde: 'Historias, DM y algún reel',
       que: ['Un regalo a cambio de una palabra. La persona responde y ya tenés la charla abierta.',
         'Resultados de asesorados, con la captura.',
@@ -428,6 +429,38 @@ window.EMBUDO = {
       medida: 'Cuántos te responden, y cuántas de esas charlas terminan en llamada.',
       ejemplos: [{ f: 'Reel', t: 'Ejemplo 1', url: 'https://www.instagram.com/rex_coach/reel/DVuQcd-kbSj/' },
         { f: 'Publicación', t: 'Ejemplo 2', url: 'https://www.instagram.com/p/DaI_K6tRzOU/' }] },
+  ],
+  // Secuencias reales de historias de clientes, en orden. Las capturas están en /roadmap/ejemplos
+  secuencias: [
+    {
+      titulo: 'De la pregunta al pedido, en cinco historias',
+      p: 'Cada una prepara la que sigue, y el pedido recién llega en la última.',
+      fotos: [
+        ['historia-1', 'Pregunta', 'Una encuesta fácil de responder.'],
+        ['historia-2', 'Problema', 'Nombra lo que le pasa a la mayoría.'],
+        ['historia-3', 'Prueba', 'Muestra a quienes ya lo resolvieron.'],
+        ['historia-4', 'Invitación', 'Por qué empezar hoy.'],
+        ['historia-5', 'Pedido', 'Una sola palabra para responder.'],
+      ],
+    },
+    {
+      titulo: 'Arrancar por la frase que más escuchás',
+      p: 'Tres historias para padres y madres que dicen que no tienen tiempo.',
+      fotos: [
+        ['padres-1', 'La frase', 'Lo que le dicen todos los días.'],
+        ['padres-2', 'La prueba', 'Padres que ya lo hacen, y por qué les funciona.'],
+        ['padres-3', 'El recurso', 'Algo útil a cambio de una palabra.'],
+      ],
+    },
+    {
+      titulo: 'Dar ganas antes de mostrar el recurso',
+      p: 'Primero intriga, después contexto, y al final la guía.',
+      fotos: [
+        ['rutina-1', 'Intriga', 'No cuenta nada todavía.'],
+        ['rutina-2', 'Contexto', 'Sus alumnas ya lo están haciendo.'],
+        ['rutina-3', 'El recurso', 'La guía, a cambio de una palabra.'],
+      ],
+    },
   ],
   reels: {
     p: 'El reel tiene dos trabajos: traerte gente nueva y hacer que confíe. La venta pasa después, en las historias y en el DM, porque el que te conoció hace un minuto todavía no está para agendar.',
@@ -513,6 +546,22 @@ window.VEHICULO = {
 };
 
 // Cierre: siguiente paso
+// La idea que abre el plan y vuelve antes de agendar
+window.PARADIGMA = {
+  inicio: {
+    titulo: 'Esto es mejor que cualquier mentoría promedio del mercado, y es gratis',
+    p: ['La información está en todos lados, así que acá la tenés completa y ordenada para tu etapa. Aprovechala.',
+      'Lo que cambia es cómo se aplica. Cada caso es un mundo, y llevarlo al tuyo con alguien al lado te hace crecer más rápido y te ahorra la curva de aprendizaje.'],
+  },
+  final: {
+    titulo: 'La información ya la tenés',
+    p: ['Es mejor que cualquier mentoría promedio del mercado, y te la llevás gratis.',
+      'Ahora falta aplicarla a tu caso, con tus horarios, tu precio y la gente que ya te sigue. Cada caso es un mundo.'],
+    solo: ['Por tu cuenta', 'Se puede, vas probando hasta encontrar qué te funciona a vos.'],
+    con: ['Con nosotros', 'Lo aplicamos a tu caso, vas más rápido y te ahorrás la curva de aprendizaje.'],
+  },
+};
+
 window.CIERRE = {
   titulo: 'Ya sabés en qué etapa estás. Ahora hay que moverse.',
   p: 'Este plan te muestra el camino. Lo que falta es mirar tu caso y ver:',
