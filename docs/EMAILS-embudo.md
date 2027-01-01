@@ -32,20 +32,21 @@ Los casos son los que ya están en la landing, con la misma frase. No hay cifras
 | 8. Planes escalera y combos | 5.4 |
 | 9. Escalar sin trabajar 10 o 12 horas | 1.5, 5.7 |
 | 10. Ver a otros construir lo que querés | 1.5, 2.4, 5.12 |
-| 11. Vivir de tu pasión | 1.6, 2.4, 5.15 |
+| 11. Vivir de tu pasión | 1.7, 2.4, 5.15 |
 | 12. Entra un asesorado y se va otro | 5.12 |
 | 13. Seguís con el trabajo fijo | 2.3, 5.7 |
 | 14. Amás entrenar, odiás vender | 2.3, 5.14 |
-| 15. Un mes bueno y dos malos | 1.6, 3.2, 5.12 |
+| 15. Un mes bueno y dos malos | 1.7, 3.2, 5.12 |
 | 16. Muchos clientes, cobrás barato | 1.4, 5.11 |
 | 17. Se te van al segundo o tercer mes | 5.5 |
 | 18. Quemaste plata en anuncios | 4.2, 5.9 |
 | 19. Piedras a otros mentores | 4.2, 5.3 |
 | 20. En Latam nadie paga caro | 1.4, 5.11 |
+| 21. No depender de los anuncios | 1.6 |
 
 ---
 
-## Secuencia 1: pre-booking, amarillo y verde (6 emails en 10 días)
+## Secuencia 1: pre-booking, amarillo y verde (7 emails en 11 días)
 
 Terminó el quiz y todavía no agendó. Se corta si agenda o si empieza la aplicación.
 
@@ -155,7 +156,29 @@ Rama
 
 PD: vení así como estás, no hace falta que tengas todo ordenado
 
-### 1.6 · Día 10, a las 10:00
+### 1.6 · Día 9, a las 10:00
+
+*Epifanía: si apagás los anuncios se apaga el negocio, ángulo 21*
+
+**Asunto:** apagá los anuncios y no te escribe nadie
+
+{{nombre}}, seguro conocés a alguno así, pone plata en anuncios y le escriben, la deja de poner y se queda sin mensajes,
+
+y un martes le bloquean la cuenta y ese mes no entra ningún asesorado
+
+Es como el alumno que solo entrena si te tiene al lado, te vas una semana y no pisa el gimnasio
+
+Un reel que subiste hace meses todavía te puede traer un mensaje, un anuncio apagado ya no trae nada
+
+Primero que te escriban por lo que contás, y cuando eso funcione, ahí sí ponele plata para que lo vea más gente
+
+En la llamada vemos cómo armarlo con lo que ya tenés
+
+[LINK_LLAMADA]
+
+Rama
+
+### 1.7 · Día 11, a las 10:00
 
 *Último empujón, ángulos 11 y 15*
 

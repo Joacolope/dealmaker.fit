@@ -64,6 +64,19 @@ module.exports = {
     ]
   },
   "1.6": {
+    "asunto": "apagá los anuncios y no te escribe nadie",
+    "cuerpo": [
+      "{{nombre}}, seguro conocés a alguno así, pone plata en anuncios y le escriben, la deja de poner y se queda sin mensajes,",
+      "y un martes le bloquean la cuenta y ese mes no entra ningún asesorado",
+      "Es como el alumno que solo entrena si te tiene al lado, te vas una semana y no pisa el gimnasio",
+      "Un reel que subiste hace meses todavía te puede traer un mensaje, un anuncio apagado ya no trae nada",
+      "Primero que te escriban por lo que contás, y cuando eso funcione, ahí sí ponele plata para que lo vea más gente",
+      "En la llamada vemos cómo armarlo con lo que ya tenés",
+      "[LINK_LLAMADA]",
+      "Rama"
+    ]
+  },
+  "1.7": {
     "asunto": "no te escribo más por la llamada",
     "cuerpo": [
       "{{nombre}}, este es el último mail que te mando por la llamada, no quiero ser pesado,",

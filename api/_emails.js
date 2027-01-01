@@ -26,7 +26,7 @@ const MIN = 60e3, HORA = 60 * MIN, DIA = 24 * HORA;
 // El 1.1 sale a los 5 minutos, para que primero se abra WhatsApp, y a cualquier hora (nocturno): lo está esperando.
 const SECUENCIAS = {
   'plan-parcial': { prioridad: 1, correos: [{ id: '3.1', min: 60 }, { id: '3.2', dia: 1 }] },
-  'plan-califica': { prioridad: 2, correos: [{ id: '1.1', min: 5, entrega: true, nocturno: true }, { id: '1.2', min: 24 * 60 }, { id: '1.3', dia: 3 }, { id: '1.4', dia: 5 }, { id: '1.5', dia: 7 }, { id: '1.6', dia: 10 }] },
+  'plan-califica': { prioridad: 2, correos: [{ id: '1.1', min: 5, entrega: true, nocturno: true }, { id: '1.2', min: 24 * 60 }, { id: '1.3', dia: 3 }, { id: '1.4', dia: 5 }, { id: '1.5', dia: 7 }, { id: '1.6', dia: 9 }, { id: '1.7', dia: 11 }] },
   'no-califica': { prioridad: 2, correos: [{ id: '2.1', min: 30, entrega: true }, { id: '2.2', dia: 4 }, { id: '2.3', dia: 10 }, { id: '2.4', dia: 20 }] },
   aplicacion: { prioridad: 3, correos: [{ id: '4.1', min: 30 }, { id: '4.2', dia: 1 }, { id: '4.3', dia: 3 }] },
   // 18 correos en 72 horas: ver turnosCita()
