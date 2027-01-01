@@ -90,6 +90,18 @@ const NOMBRE = [null, 'Coach Técnico', 'Coach en Crecimiento', 'Coach Emprended
 // api/reintentar-meta.js no reintenta los que tienen este estado
 const SIN_PERMISO = 'sin permiso de cookies';
 
+// Respuestas que viajan en el link del plan (&d=, un dígito por pregunta): con eso plan/roadmap/cuello.js arma su cuello de botella.
+// Mismas listas y mismo orden que CODIGO en ese archivo. Una opción nueva va al final.
+const CODIGO_PLAN = [
+  ['profesion', ['online', 'entrenador', 'nutricionista', 'kinesiologo', 'dueno', 'estudiante', 'otro', 'empleado']],
+  ['bottleneck', ['consultas', 'no-compran', 'horas', 'pasar-online', 'precio', 'solo']],
+  ['modalidad', ['presencial', 'mixto', 'online', 'sin-clientes']],
+  ['horas', ['no-presencial', 'menos-4', '4-8', '8-10', 'mas-10']],
+  ['asesorados', ['ninguno', '1-5', '6-15', '16-30', 'mas-30']],
+  ['contenido', ['casi-nunca', 'a-veces', 'semanal', 'diario']],
+];
+const codigoPlan = d => CODIGO_PLAN.map(([campo, valores]) => { const i = valores.indexOf(d[campo]); return i < 0 ? '-' : i; }).join('');
+
 const texto = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 200);
 const permitido = (lista, v) => Object.prototype.hasOwnProperty.call(lista, v);
 
@@ -168,7 +180,7 @@ module.exports = async (req, res) => {
   // Semáforo: a dónde va la persona al terminar (plan/app.js). rojo = no califica · amarillo = califica · verde = califica del todo
   const semaforo = !califica ? 'rojo' : prioridad === 'alta' ? 'verde' : 'amarillo';
   const etapa = ETAPA[d.facturacion];
-  const url = SITIO_PLAN + '/roadmap/' + SLUG[etapa] + '?c=' + d.facturacion;
+  const url = SITIO_PLAN + '/roadmap/' + SLUG[etapa] + '?c=' + d.facturacion + '&d=' + codigoPlan(d);
   const prueba = email.endsWith('@resend.dev') || d.utm_source === 'prueba-tecnica';
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   const fbp = texto(b.fbp, 200);

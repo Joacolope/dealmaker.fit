@@ -1,0 +1,126 @@
+// Cuello de botella del plan: sale de las respuestas del cuestionario, con reglas fijas (sin IA). Para cambiar texto se toca solo este archivo.
+// Las respuestas llegan en el link como ?d=<6 dígitos>, uno por pregunta, en el orden de CODIGO. Lo arma api/recurso.js con estas
+// mismas listas: si se agrega una opción va AL FINAL, así los links ya enviados siguen andando. "-" = sin respuesta.
+// Sin ?d (link viejo, PDF) el plan sale igual que siempre, sin esta hoja.
+(function () {
+  var CODIGO = [
+    ['profesion', ['online', 'entrenador', 'nutricionista', 'kinesiologo', 'dueno', 'estudiante', 'otro', 'empleado']],
+    ['freno', ['consultas', 'no-compran', 'horas', 'pasar-online', 'precio', 'solo']],
+    ['modalidad', ['presencial', 'mixto', 'online', 'sin-clientes']],
+    ['horas', ['no-presencial', 'menos-4', '4-8', '8-10', 'mas-10']],
+    ['asesorados', ['ninguno', '1-5', '6-15', '16-30', 'mas-30']],
+    ['contenido', ['casi-nunca', 'a-veces', 'semanal', 'diario']],
+  ];
+  // "Lo que nos contaste": cada respuesta en pocas palabras
+  var DICHO = {
+    profesion: { online: 'Entrenador online', entrenador: 'Entrenador', nutricionista: 'Nutricionista', kinesiologo: 'Kinesiólogo', dueno: 'Dueño de gimnasio o estudio', estudiante: 'Estudiante' },
+    horas: { 'no-presencial': 'Sin presencial', 'menos-4': 'Menos de 4 h de presencial por día', '4-8': '4 a 8 h de presencial por día', '8-10': '8 a 10 h de presencial por día', 'mas-10': 'Más de 10 h de presencial por día' },
+    asesorados: { ninguno: 'Sin asesorados online', '1-5': '1 a 5 asesorados online', '6-15': '6 a 15 asesorados online', '16-30': '16 a 30 asesorados online', 'mas-30': 'Más de 30 asesorados online' },
+    contenido: { 'casi-nunca': 'Casi nunca publicás', 'a-veces': 'Publicás a veces', semanal: 'Publicás todas las semanas', diario: 'Publicás todos los días' },
+    freno: { consultas: 'No te llegan consultas', 'no-compran': 'Te escriben pero no te compran', horas: 'Cambiás horas por plata', 'pasar-online': 'No sabés cómo pasar al online', precio: 'No sabés cuánto cobrar', solo: 'Hacés todo solo' },
+  };
+
+  // Diagnóstico de cada freno: titulo, p (qué está pasando) y siSigue. r = respuestas, n = etapa (1 a 4)
+  var DIAGNOSTICO = {
+    consultas: function (r, n) {
+      var siSigue = 'Mientras siga así, tus clientes nuevos dependen de que alguien se acuerde de recomendarte.';
+      if (r.contenido === 'semanal' || r.contenido === 'diario') return {
+        titulo: 'Publicás, pero nadie siente que le hablás a él.',
+        p: ['Sos constante, que es lo que más le cuesta a la mayoría. Si igual no te llegan consultas, lo más probable es que tu contenido le sirva a cualquiera.',
+          'Y lo que le sirve a cualquiera se guarda, se lleva un me gusta y se olvida. La gente escribe cuando ve algo y piensa “esto me pasa a mí”.'],
+        siSigue: 'Mientras siga así, publicar más te va a cansar más, sin traerte más consultas.' };
+      if (r.contenido === 'a-veces') return {
+        titulo: 'Aparecés y desaparecés, y la gente se olvida de vos.',
+        p: ['Publicar a veces y sin plan suele ser así: una semana subís tres cosas, después te come el trabajo y no aparecés por quince días.',
+          'La gente casi nunca compra la primera vez que te ve. Te mira un tiempo, y el día que se decide le escribe al que tiene más presente.'],
+        siSigue: siSigue };
+      return {
+        titulo: n >= 3 ? 'Fuera de los que ya te conocen, nadie sabe lo que hacés.' : 'Sos bueno en lo tuyo, pero nadie se entera.',
+        p: ['No te llegan consultas y casi no publicás. Las dos cosas van juntas.',
+          'La persona que necesita lo que vos hacés está en Instagram ahora mismo, mirando a otro que capaz sabe menos que vos, pero aparece todos los días.'],
+        siSigue: siSigue };
+    },
+    'no-compran': function () {
+      return {
+        titulo: 'Te escriben con ganas y se van apenas escuchan el precio.',
+        p: ['Que te escriban ya lo lograste. La charla se corta después, y casi siempre en el mismo lugar: te preguntan cuánto sale, contestás el número y no aparecen más.',
+          'En ese momento la persona todavía no entendió qué le vas a resolver, entonces te compara con la cuota de un gimnasio. Así, cualquier precio le parece caro.'],
+        siSigue: 'Mientras siga así, publicar más te va a traer más charlas que se cortan en el mismo lugar.' };
+    },
+    horas: function (r) {
+      var muchas = r.horas === '8-10' || r.horas === 'mas-10';
+      return {
+        titulo: muchas ? 'Vendés horas, y ya no te quedan más para vender.' : 'Tu ingreso tiene un techo, y es tu agenda.',
+        p: [muchas
+          ? 'Trabajás ' + (r.horas === 'mas-10' ? 'más de 10' : 'de 8 a 10') + ' horas por día en presencial. Para ganar más tendrías que sumar otra, y no hay de dónde sacarla.'
+          : 'Cada cliente que sumás te pide más horas, y la semana que te tomás libre es una semana que no cobrás.',
+          'Esto no se arregla poniéndole más ganas, porque sale de lo que vendés. Mientras vendas clases o consultas sueltas, te van a pagar por el rato que estás ahí.'],
+        siSigue: 'Si lo dejás así, dentro de un año vas a estar ganando parecido y más cansado.' };
+    },
+    'pasar-online': function (r) {
+      var siSigue = 'Si lo dejás así, el online va a quedar para “cuando tenga tiempo”, y ese día no llega.';
+      if (r.asesorados && r.asesorados !== 'ninguno') return {
+        titulo: r.horas === 'no-presencial' || r.modalidad === 'online' ? 'Ya estás online, falta que te alcance para vivir de eso.' : 'Ya te pagan online, pero seguís atado al presencial.',
+        p: ['La duda más grande ya la resolviste: te pagan sin verte en persona.',
+          'Lo que falta es que entren de forma pareja. Si cada uno te llegó por un lado distinto, no tenés manera de saber cuándo llega el próximo.'],
+        siSigue: siSigue };
+      return {
+        titulo: 'Estás esperando tener todo listo para arrancar online.',
+        p: [r.modalidad === 'sin-clientes' ? 'Lo que estudiaste sirve igual a través de una pantalla, no hace falta que pases antes por años de gimnasio.' : 'Ya ayudás a gente en persona, y lo que sabés sirve igual a través de una pantalla.',
+          'Lo que suele frenar acá es pensar que primero van la web, la app, el logo y los miles de seguidores. Para arrancar te alcanza con una persona que te pague por un proceso online.'],
+        siSigue: siSigue };
+    },
+    precio: function (r, n) {
+      var siSigue = 'Mientras siga así, vas a terminar bajando el precio cada vez que alguien duda.';
+      if (n >= 3) return {
+        titulo: 'Das mucho más de lo que estás cobrando.',
+        p: ['Con lo que facturás ya sabés que la gente te paga. Muchas veces lo que pasa es que el precio quedó de cuando arrancabas, y el servicio creció pero el número no.',
+          'También suele faltar qué ofrecer después del primer programa, entonces cada mes empezás a vender otra vez desde cero.'],
+        siSigue: siSigue };
+      return {
+        titulo: 'No sabés cuánto cobrar porque todavía no está claro qué vendés.',
+        p: ['Ponerle precio a una clase es fácil, mirás cuánto cobra el de al lado. Con un proceso cuesta más, porque primero tenés que poder decir qué va a lograr esa persona, en cuánto tiempo y cómo.',
+          'Cuando eso no está claro, dudás al decir el número. Y el otro lo nota.'],
+        siSigue: siSigue };
+    },
+    solo: function (r, n) {
+      return {
+        titulo: 'Todo pasa por vos, y por eso no crece.',
+        p: ['Publicás, contestás, vendés, armás los planes y hacés el seguimiento. El día tiene las horas que tiene.',
+          n >= 3 ? 'Con lo que facturás ya podés empezar a soltar cosas. Lo que suele frenar es que está todo en tu cabeza, entonces explicarlo lleva más tiempo que hacerlo vos.'
+            : 'Dan ganas de contratar a alguien ya mismo. Pero si hoy cada cosa la hacés distinta según el día, esa persona te va a preguntar todo igual, y encima le vas a pagar.'],
+        siSigue: 'Si lo dejás así, el negocio va a crecer hasta donde te alcance el día.' };
+    },
+  };
+
+  // Por dónde empezar: [número de "Qué trabajar" en etapas.js (desde 0), por qué]. Una fila por etapa, de la 1 a la 4.
+  var EMPEZAR = {
+    consultas: [[2, 'Ahí tenés cuántas piezas subir por semana y de qué hablar en cada una.'], [1, 'Ahí ves qué publicar para que la gente te escriba.'],
+      [0, 'Ahí calculás cuántas conversaciones te hacen falta por mes.'], [2, 'Ahí ves qué revisar antes de traer más gente.']],
+    'no-compran': [[1, 'Cuando la persona entiende a dónde va a llegar con vos, el precio deja de ser lo primero que mira.'], [3, 'Con 4 o 5 preguntas antes de hablar de precio, la charla cambia.'],
+      [0, 'Ahí ves en qué paso se te está cortando la venta.'], [0, 'Con la venta escrita paso a paso, ves dónde se corta y lo podés corregir.']],
+    horas: [[1, 'Es el paso que te saca de cobrar por hora.'], [0, 'Es el camino para que entren asesorados online sin tener que vender otra hora tuya.'],
+      [2, 'Con el servicio escrito, atender a uno más te lleva mucho menos tiempo.'], [1, 'Cada tarea que soltás te devuelve horas todas las semanas.']],
+    'pasar-online': [[1, 'Primero armás qué vas a vender online, después buscás a quién.'], [0, 'Son los seis pasos para que los asesorados online lleguen todos los meses.'],
+      [0, 'Ahí calculás cuánto te falta para que el online te alcance.'], [0, 'Lo que hacés en persona tiene que quedar escrito para poder llevarlo al online.']],
+    precio: [[1, 'Con los cinco puntos de tu oferta escritos, el precio es mucho más fácil de poner y de decir.'], [4, 'En las llamadas te enterás de cuánto vale para el otro lo que vos hacés.'],
+      [1, 'Si el cliente se queda más tiempo, ganás más sin salir a buscar otro.'], [4, 'Ahí ves cuánto te deja cada cliente y qué le podés ofrecer después.']],
+    solo: [[1, 'Con una sola oferta dejás de armar todo de cero para cada cliente.'], [5, 'Antes de sumar a alguien, con cinco números ves qué parte hay que arreglar.'],
+      [4, 'Ahí está qué soltar primero y qué te conviene seguir haciendo vos.'], [1, 'Ahí está cómo saber si una tarea ya se la podés pasar a otro.']],
+  };
+  // El que ya publica seguido en la etapa 1 empieza por el nicho: le falta a quién hablarle, no cuánto publicar
+  var EMPEZAR_NICHO = [0, 'Constancia ya tenés. Ahora elegí a una sola persona a la que hablarle, y todo lo que publiques va a rendir más.'];
+
+  // ?d -> { datos: [frases], titulo, p: [], siSigue, parte, porque } o null si no hay respuestas válidas
+  window.CUELLO = function (d, n) {
+    if (!/^[0-9-]{6}$/.test(d || '')) return null;
+    var r = {};
+    CODIGO.forEach(function (x, i) { var v = x[1][parseInt(d.charAt(i), 10)]; if (v) r[x[0]] = v; });
+    if (!r.freno) return null;
+    var x = DIAGNOSTICO[r.freno](r, n), e = EMPEZAR[r.freno][n - 1];
+    if (r.freno === 'consultas' && n === 1 && (r.contenido === 'semanal' || r.contenido === 'diario')) e = EMPEZAR_NICHO;
+    x.datos = ['profesion', 'horas', 'asesorados', 'contenido', 'freno'].map(function (k) { return DICHO[k][r[k]]; }).filter(Boolean);
+    x.parte = e[0]; x.porque = e[1];
+    return x;
+  };
+})();

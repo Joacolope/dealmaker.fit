@@ -5,6 +5,8 @@
   var n = parseInt(document.body.getAttribute('data-etapa'), 10) || 1;
   var hoy = ETAPAS[n - 1], sigue = ETAPAS[n] || null;
   var c = new URLSearchParams(location.search).get('c');
+  // Cuello de botella según sus respuestas (cuello.js). null si el link no las trae: el plan sale sin esa hoja
+  var K = window.CUELLO ? window.CUELLO(new URLSearchParams(location.search).get('d'), n) : null;
   var pie = 'Roadmap · Etapa 0' + hoy.n + ' · ' + hoy.nombre;
   var LOGO = '/logo.svg';
 
@@ -43,9 +45,16 @@
     '<h1 class="degrade">' + esc(hoy.nombre) + '</h1>' +
     '<p class="portada-rango">' + esc(rangoHoy) + '</p>' +
     '<p class="portada-corto">' + esc(hoy.corto) + '</p>' +
-    '<p class="portada-en">' + (sigue
-      ? 'En este documento: qué trabajar en ' + esc(hoy.nombre) + ' para pasarla, y cómo se ve ' + esc(sigue.nombre) + ', la etapa que sigue.'
-      : 'En este documento: cómo sostener la última etapa y por qué llegar no es el final.') + '</p>' });
+    '<p class="portada-en">' + (K ? 'Lo armamos con lo que nos contaste. En la hoja que sigue está lo que más te está frenando hoy, y por dónde empezar.' : sigue
+      ? 'Acá tenés qué trabajar hoy en ' + esc(hoy.nombre) + ' y cómo se ve ' + esc(sigue.nombre) + ', la etapa que sigue.'
+      : 'Acá tenés qué trabajar para que el negocio siga creciendo sin que todo pase por vos.') + '</p>' });
+
+  if (K) S.push({ id: 'cuello', indice: 'Tu cuello de botella', mini: 'Tu diagnóstico', partes: [titulo(K.titulo, 'Tu cuello de botella'),
+    '<div class="contaste"><small>Lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>']
+    .concat(K.p.map(function (x) { return bloque({ p: x }); }))
+    .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>',
+      '<div class="foco"><small>Empezá por acá</small><b>' + esc(hoy.partes[K.parte].titulo) + '</b><p>' + esc(K.porque) + '</p>' +
+      '<a class="ir-hoja" href="#hoy-p' + K.parte + '" data-ir="hoy-p' + K.parte + '">Ir a la hoja <span></span> →</a></div>']) });
 
   S.push({ id: 'donde', indice: 'Dónde estás', mini: 'Dónde estás', partes: [titulo('Dónde estás', 'Las 4 etapas'),
     '<div class="mapa">' + ETAPAS.map(function (e) {
@@ -53,7 +62,7 @@
       return '<div class="mapa-fila' + (estado ? ' activa' : '') + (e.n === hoy.n ? ' hoy' : '') + '"><span class="mapa-n">0' + e.n + '</span><div><b>' + esc(e.nombre) +
         '</b><small>' + esc(e.rango) + '</small><span>' + esc(e.corto) + '</span></div>' + (estado ? '<em>' + estado + '</em>' : '') + '</div>';
     }).join('') + '</div>',
-    '<p class="bloque nota">' + (sigue ? 'Este documento desarrolla esas dos etapas: la tuya y la que sigue.' : 'Este documento desarrolla tu etapa, la última.') + ' Cada etapa tiene su propio documento.</p>',
+    '<p class="bloque nota">' + (sigue ? 'Este plan es sobre esas dos: la tuya y la que sigue.' : 'Este plan es sobre la tuya, que es la última.') + '</p>',
     '<h3 class="sub">Una aclaración importante</h3>'].concat(bloques(window.ACLARACION)) });
 
   S.push({ id: 'actual', indice: 'Tu etapa actual', mini: 'Tu etapa actual', partes: [titulo('Tu etapa actual', 'Etapa 0' + hoy.n),
@@ -66,12 +75,12 @@
   if (sigue) agregarEtapa(sigue, 'sigue');
 
   S.push({ id: 'resumen', indice: 'Resumen', mini: 'Resumen', partes: [titulo('No necesitás hacer todo al mismo tiempo', 'Resumen'),
-    '<p class="bloque">Necesitás solucionar el problema correspondiente a tu etapa.</p>',
+    '<p class="bloque">Con resolver lo que te toca en esta etapa ya avanzás.</p>',
     '<div class="principio"><span>' + esc(hoy.principio[0]) + '</span><b>' + esc(hoy.principio[1]) + '</b></div>',
     '<div class="transicion"><span>' + esc(hoy.transicion.de) + '</span><i>→</i><span class="acento">' + esc(hoy.transicion.a) + '</span><p>' + esc(hoy.transicion.p) + '</p></div>',
-    sigue ? '<p class="bloque">Y cuando llegues a ' + esc(sigue.nombre) + ': ' + esc(sigue.principio[1].toLowerCase()) + '</p>' : '<p class="bloque">Es la última etapa: lo que sigue es sostenerla y que el negocio crezca sin multiplicar el caos.</p>',
-    '<h3 class="sub">Por qué muchos profesionales se estancan</h3>',
-    '<p class="bloque">Porque intentan saltarse etapas. Quieren:</p>',
+    sigue ? '<p class="bloque">Y cuando llegues a ' + esc(sigue.nombre) + ': ' + esc(sigue.principio[1].toLowerCase()) + '</p>' : '<p class="bloque">Es la última etapa, así que ahora te toca sostenerla y crecer sin que se te desordene todo.</p>',
+    '<h3 class="sub">Por qué muchos se estancan</h3>',
+    '<p class="bloque">Porque se saltean pasos. Quieren:</p>',
     '<div class="lineas">' + window.ESTANCAN.lineas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>',
     '<p class="grande"><span>' + esc(window.ESTANCAN.frase) + '</span></p>'] });
 
@@ -84,7 +93,7 @@
   } else {
     var V = window.VEHICULO;
     S.push({ id: 'dealmaker', indice: 'DealMaker FIT', mini: 'DealMaker FIT', clase: 'hoja--oscura', unica: true, html:
-      '<p class="kicker">DealMaker FIT</p><h2 class="degrade">El vehículo para pasar de profesional a dueño de negocio</h2>' +
+      '<p class="kicker">DealMaker FIT</p><h2 class="degrade">De dar clases y consultas a tener tu propio negocio</h2>' +
       '<p class="oscura-p">' + esc(V.p) + '</p><div class="pildoras">' + V.pildoras.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<p class="kicker kicker--sep">La promesa</p><p class="oscura-promesa">' + esc(V.promesa) + '</p>' });
   }
@@ -118,7 +127,7 @@
         bloque({ p: F.p }), bloque({ dimensiones: F.pasos }).replace('"dimensiones"', '"dimensiones compacta"'), bloque({ medida: e.funnelNota }).replace('Cómo se mide', 'En tu etapa')] });
     }
     e.partes.forEach(function (p, i) {
-      S.push({ id: cual + '-p' + i, indice: (i + 1) + '. ' + p.titulo, sub: true, mini: mini, partes: [titulo(p.titulo, 'Qué trabajar · 0' + (i + 1))].concat(bloques(p.bloques)) });
+      S.push({ id: cual + '-p' + i, indice: (i + 1) + '. ' + p.titulo, sub: true, mini: mini, partes: [titulo(p.titulo, 'Qué trabajar · 0' + (i + 1) + (K && cual === 'hoy' && i === K.parte ? ' · Empezá por acá' : ''))].concat(bloques(p.bloques)) });
     });
     // Estrategias de DM: solo en las etapas 1 y 2, cuando son la de hoy
     if (cual === 'hoy' && e.n <= 2) {
@@ -180,6 +189,13 @@
     });
     var hojas = visor.querySelectorAll('.hoja');
     hojas.forEach(function (h, i) { h.querySelector('.pag').textContent = dos(i + 1) + ' / ' + dos(hojas.length); });
+    // "Ir a la hoja N" del cuello de botella: el número se sabe recién con todas las hojas armadas
+    var ir = visor.querySelector('.ir-hoja');
+    if (ir) {
+      var meta = visor.querySelector('[data-sec="' + ir.getAttribute('data-ir') + '"]');
+      ir.querySelector('span').textContent = [].indexOf.call(hojas, meta) + 1;
+      ir.addEventListener('click', function (ev) { ev.preventDefault(); meta.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'center' }); });
+    }
     armarIndice();
     escalar();
     contador();
