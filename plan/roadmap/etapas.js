@@ -421,16 +421,20 @@ window.EMBUDO = {
         { f: 'Reel', t: 'Ejemplo 2', url: 'https://www.instagram.com/rex_coach/reel/DeIkH9XROWL/' },
         { f: 'Publicación', t: 'Ejemplo 3', url: 'https://www.instagram.com/p/DVHaHkukq8e/' },
         { f: 'Publicación', t: 'Ejemplo 4', url: 'https://www.instagram.com/p/Ddm6GVwgcak/' },
-        { f: 'Historias', t: '3 secuencias completas', ir: 'secuencia-1' }] },
+        { f: 'Historias', t: '3 secuencias completas', corto: 'Ver las 11', ir: 'historias-todas' }] },
     { sigla: 'BOFU', lugar: 'Abajo del embudo', meta: 'Que te escriban', quien: 'Gente que ya confía y está decidiendo.', donde: 'Historias, DM y algún reel',
       que: ['Un regalo a cambio de una palabra. La persona responde y ya tenés la charla abierta.',
         'Resultados de asesorados, con la captura.',
         'Una o dos veces por mes, una invitación directa a trabajar con vos.'],
       medida: 'Cuántos te responden, y cuántas de esas charlas terminan en llamada.',
       ejemplos: [{ f: 'Reel', t: 'Ejemplo 1', url: 'https://www.instagram.com/rex_coach/reel/DVuQcd-kbSj/' },
-        { f: 'Publicación', t: 'Ejemplo 2', url: 'https://www.instagram.com/p/DaI_K6tRzOU/' }] },
+        { f: 'Publicación', t: 'Ejemplo 2', url: 'https://www.instagram.com/p/DaI_K6tRzOU/' },
+        { f: 'Historias', t: 'Así piden la palabra al final', corto: 'Cómo piden la palabra', ir: 'piden' }] },
   ],
   // Secuencias reales de historias de clientes, en orden. Las capturas están en /roadmap/ejemplos
+  todas: { titulo: 'Once historias, tres secuencias', p: 'Son de clientes nuestros, en el orden en que se subieron. Tocá una para ir a su secuencia.' },
+  piden: { titulo: 'Cómo piden la palabra', p: 'La última historia de cada secuencia. Muestra qué se lleva la persona y le pide una sola palabra.',
+    fotos: [['historia-5', 'ENERO', 'Una carpeta con su paso a paso.'], ['padres-3', 'SEMANA', 'Cómo acomodar tres entrenamientos.'], ['rutina-3', 'RUTINA', 'La guía para mujeres de más de 35.']] },
   secuencias: [
     {
       titulo: 'De la pregunta al pedido, en cinco historias',

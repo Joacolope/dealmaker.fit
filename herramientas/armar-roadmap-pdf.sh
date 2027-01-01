@@ -2,7 +2,7 @@
 # Exporta cada etapa del Roadmap DealMaker FIT a PDF con Chrome headless (?pdf=1 arma láminas de 450×800, una por página).
 # Uso: con la carpeta plan/ servida en http://localhost:4190 (npx serve -l 4190 plan), correr:
 #   bash herramientas/armar-roadmap-pdf.sh
-# Correrlo cada vez que cambie el contenido (plan/roadmap/etapas.js).
+# Correrlo cada vez que cambie el contenido (plan/roadmap/etapas.js o practica.js).
 set -e
 cd "$(dirname "$0")/.."
 CHROME="${CHROME:-/c/Program Files/Google/Chrome/Application/chrome.exe}"

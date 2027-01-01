@@ -1,5 +1,5 @@
 // Roadmap DealMaker FIT: arma el plan de una etapa (la de hoy + la que sigue) en láminas a pantalla completa que se scrollean.
-// El contenido vive en etapas.js y cuello.js; acá solo se dibuja. Nunca tocar el HTML para cambiar texto.
+// El contenido vive en etapas.js, cuello.js (diagnóstico) y practica.js (ejemplos, cuentas y mensajes); acá solo se dibuja. Nunca tocar el HTML para cambiar texto.
 // ?pdf=1 arma láminas de 450×800 para exportar a PDF (herramientas/armar-roadmap-pdf.sh). ?solo=<id> muestra una sola lámina.
 (function () {
   var ETAPAS = window.ETAPAS, RANGO = window.RANGO, EMB = window.EMBUDO;
@@ -40,10 +40,20 @@
     if (b.sub2) return '<h4 class="sub2">' + esc(b.sub2) + '</h4>';
     if (b.dimensiones) return '<div class="dimensiones' + (b.compacta ? ' compacta' : '') + '">' + b.dimensiones.map(function (d, i) {
       return '<div><b>' + (i + 1) + '. ' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join('') + '</div>';
+    if (b.ejemplo) return '<div class="ej"><small>' + esc(b.ejemplo) + '</small><dl class="ficha">' + b.filas.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl></div>';
+    if (b.compara) return '<div class="compara">' + b.compara.map(function (x) { return '<div><small>' + esc(x[0]) + '</small>' + x[1].map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }).join('') + '</div>';
+    if (b.tabla) return '<table class="tabla' + (b.tabla.cab ? '' : ' tabla--dos') + '">' + (b.tabla.cab ? '<thead><tr>' + b.tabla.cab.map(function (x) { return x ? '<th scope="col">' + esc(x) + '</th>' : '<td></td>'; }).join('') + '</tr></thead>' : '') +
+      '<tbody>' + b.tabla.filas.map(function (f) { return '<tr>' + f.map(function (x, i) { return i ? '<td>' + esc(x) + '</td>' : '<th scope="row">' + esc(x) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    if (b.agenda) return '<div class="semana semana--larga">' + b.agenda.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>';
+    if (b.traba) return '<div class="traba">' + (b.rotulo === '' ? '' : '<small>' + esc(b.rotulo || 'Si te trabás') + '</small>') + b.traba.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>';
     return '';
   }
   var bloques = function (arr) { return (arr || []).map(bloque); };
   // Ejemplo de publicación: la captura si hay imagen, si no el texto
+  function corto(e, i) { // versión chica, para el dibujo del embudo
+    var t = e.corto || e.f + ' ' + (i + 1);
+    return e.ir ? '<a href="#' + esc(e.ir) + '" data-ir="' + esc(e.ir) + '">' + esc(t) + ' <span aria-hidden="true">↓</span></a>' : '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(t) + ' <span aria-hidden="true">↗</span></a>';
+  }
   function post(e) {
     var dentro = e.img ? '<img src="' + esc(e.img) + '" alt="' + esc(e.t) + '" loading="lazy">' : '<figcaption>' + esc(e.t) + (e.url ? '\u00a0<span aria-hidden="true">↗</span>' : '') + '</figcaption>';
     if (e.url) dentro = '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + dentro + '</a>';
@@ -84,7 +94,13 @@
       '<div class="contaste"><small>Sale de lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'], 'rojo');
     lam('cuello-porque', 'Tu cuello de botella', 'Por qué te pasa', K.p.map(function (x) { return bloque({ p: x }); })
       .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>', '<h3 class="sub">Cómo se suele notar</h3>', bloque({ lista: K.senales }), '<p class="bloque nota">' + esc(K.resuelto) + '</p>']), 'rojo');
-    if (K.como) lam('cuello-como', 'Cómo hacerlo', K.como.titulo, [bloque({ preguntas: K.como.pasos }), bloque({ p: K.como.cierre })], 'amarillo');
+    // La parte práctica de su problema (practica.js): cómo se hace, la cuenta, un ejemplo, la primera semana y cómo saber si se resuelve
+    var X = window.PRACTICA_FRENO[K.freno](K.r, n), como = K.como || X.como;
+    lam('cuello-como', 'Cómo resolverlo', como.titulo, [bloque({ preguntas: como.pasos }), bloque({ p: como.cierre })], 'amarillo');
+    lam('cuello-cuenta', 'En números', X.cuenta.titulo, bloques(X.cuenta.bloques), 'azul');
+    lam('cuello-ejemplo', 'Un ejemplo', X.ejemplo.titulo, bloques(X.ejemplo.bloques), 'rojo');
+    lam('cuello-semana', 'Por dónde arrancar', X.semana.titulo, (X.semana.p ? [bloque({ p: X.semana.p })] : []).concat([bloque({ agenda: X.semana.dias })]), 'amarillo');
+    lam('cuello-mide', 'Cómo sabés que va bien', 'Un solo número por semana', [bloque({ medida: X.mide.anota, rotulo: 'Anotá esto' }), bloque({ traba: X.mide.si, rotulo: 'Qué revisar si no se mueve' })], 'azul');
     lam('cuello-plan', 'Tu plan', 'Este plan es para que lo resuelvas', [
       '<p class="bloque">Con estos pasos, en este orden:</p>',
       '<ol class="preguntas plan">' + hoy.partes.map(function (p, i) {
@@ -127,7 +143,7 @@
   lam('embudo', 'Qué publicar en cada parte', '', [
     '<div class="embudo" role="img" aria-label="Embudo de contenido: arriba TOFU, en el medio MOFU y abajo BOFU">' + EMB.niveles.map(function (v, i) {
       return '<div class="emb emb--' + (i + 1) + '"><p class="emb-cab"><b>' + esc(v.sigla) + '</b> ' + esc(v.meta) + '<small>' + esc(v.donde) + '</small></p>' +
-        '<div class="emb-ej">' + v.ejemplos.map(post).join('') + '</div></div>';
+        '<div class="emb-ej">' + v.ejemplos.map(corto).join('') + '</div></div>';
     }).join('') + '</div>', '<p class="emb-pie">' + esc(EMB.clientes) + '</p>']);
   // Un color por parte del embudo, el mismo en el dibujo, en su lámina y en la semana de historias
   var EMB_COLOR = ['azul', 'amarillo', 'rojo'];
@@ -138,15 +154,26 @@
       '<h3 class="sub">Ejemplos de clientes nuestros</h3>', '<div class="posts">' + v.ejemplos.map(post).join('') + '</div>',
       bloque({ medida: v.medida })], EMB_COLOR[i]);
   });
+  var REELS = window.PRACTICA_REELS;
+  REELS.forEach(function (x, i) { lam('reel-' + (i + 1), x.kicker, x.titulo, [bloque({ ejemplo: 'Guion', filas: x.filas }), bloque({ p: x.p })], x.color); });
+  // Las once historias juntas, cada una lleva a su secuencia
+  lam('historias-todas', 'Historias de clientes nuestros', EMB.todas.titulo, [bloque({ p: EMB.todas.p }),
+    '<div class="grilla">' + EMB.secuencias.map(function (q, k) { return q.fotos.map(function (f, i) {
+      return '<a href="#secuencia-' + (k + 1) + '" data-ir="secuencia-' + (k + 1) + '"><img src="/roadmap/ejemplos/' + f[0] + '.jpg" width="620" height="1103" alt="Secuencia ' + (k + 1) + ', historia ' + (i + 1) + ': ' + esc(f[1]) + '"' + (PDF ? '' : ' loading="lazy"') + '></a>'; }).join(''); }).join('') + '</div>']);
   // Secuencias de historias: una tira que en el celular se desliza de costado y en la compu entra entera
   EMB.secuencias.forEach(function (q, k) {
-    lam('secuencia-' + (k + 1), 'MOFU · Historias de un cliente nuestro', q.titulo, [bloque({ p: q.p }),
-      '<div class="tira' + (q.fotos.length < 4 ? ' tira--corta' : '') + '" tabindex="0" role="group" aria-label="' + esc(q.titulo) + '">' + q.fotos.map(function (f, i) {
+    lam('secuencia-' + (k + 1), 'MOFU · Historias de un cliente nuestro', q.titulo, [bloque({ p: q.p }), tira(q)]);
+    var m = window.PRACTICA_HISTORIAS[k];
+    lam('secuencia-' + (k + 1) + '-copiar', 'Para usarla vos', m.titulo, [bloque({ ejemplo: 'Cambiá lo que está entre corchetes', filas: m.filas }), bloque({ p: m.p })]);
+  });
+  lam('piden', 'BOFU · Historias de clientes nuestros', EMB.piden.titulo, [bloque({ p: EMB.piden.p }), tira(EMB.piden)], 'rojo');
+  function tira(q) {
+    return '<div class="tira' + (q.fotos.length < 4 ? ' tira--corta' : '') + '" tabindex="0" role="group" aria-label="' + esc(q.titulo) + '">' + q.fotos.map(function (f, i) {
         var src = '/roadmap/ejemplos/' + f[0] + '.jpg';
         return '<figure><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" width="620" height="1103" alt="Historia ' + (i + 1) + ': ' + esc(f[1]) + '"' + (PDF ? '' : ' loading="lazy"') + '></a>' +
           '<figcaption><b>' + (i + 1) + '. ' + esc(f[1]) + '</b>' + esc(f[2]) + '</figcaption></figure>';
-      }).join('') + '</div>']);
-  });
+      }).join('') + '</div>';
+  }
   lam('reels', 'Reels', 'Cómo se arma un reel', [bloque({ p: EMB.reels.p }), bloque({ preguntas: EMB.reels.pasos }), '<p class="bloque nota">' + esc(EMB.reels.nota) + '</p>', bloque({ medida: EMB.reels.medida })]);
   lam('historias', 'Historias', 'Una semana de historias', [bloque({ p: EMB.historias.p }),
     '<div class="semana">' + EMB.historias.semana.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span><em data-n="' + esc(String(d[2]).split(/\W/)[0].toLowerCase()) + '">' + esc(d[2]) + '</em></div>'; }).join('') + '</div>',
@@ -225,9 +252,14 @@
   function partesDe(e, cual) {
     var k = cual === 'hoy' ? 'Qué trabajar' : 'La que sigue · qué se trabaja';
     e.partes.forEach(function (p, i) {
-      lam(cual + '-p' + i, k + ' · 0' + (i + 1) + (K && cual === 'hoy' && i === K.parte ? ' · Empezá por acá' : ''), p.titulo, bloques(p.bloques), CICLO[i % 3]);
+      lam(cual + '-p' + i, k + ' · 0' + (i + 1) + (K && cual === 'hoy' && i === K.parte ? ' · Empezá por acá' : ''), p.titulo, bloques(practico(p.bloques, e.slug, i)), CICLO[i % 3]);
     });
     (e.extra || []).forEach(function (x, i) { lam(cual + '-x' + i, 'Etapa 0' + e.n, x.titulo, bloques(x.bloques)); });
+  }
+  // Suma el ejemplo y el "si te trabás" de practica.js, y deja "Cómo se mide" al final
+  function practico(arr, slug, i) {
+    var mas = (window.PRACTICA[slug] || [])[i] || [], fin = arr.length && arr[arr.length - 1].medida ? arr.length - 1 : arr.length;
+    return arr.slice(0, fin).concat(mas, arr.slice(fin));
   }
   function trampasYSenal(e, cual) {
     var k = (cual === 'hoy' ? 'Tu etapa' : 'La que sigue') + ' · 0' + e.n;
@@ -292,6 +324,17 @@
         }
         puestos++;
       });
+    });
+    // Una frase o una medida sola en su lámina queda perdida: se trae de la anterior el bloque de arriba (con su título), si entra
+    visor.querySelectorAll('.titulo--sigue').forEach(function (cab) {
+      var aca = cab.parentNode, antes = aca.parentNode.previousElementSibling, de = antes && antes.firstChild;
+      if (aca.children.length !== 2 || aca.lastElementChild.offsetHeight > 150 || !de) return;
+      var mover = [], x = de.lastElementChild;
+      if (x) { mover.push(x); while ((x = x.previousElementSibling) && (/^H\d$/.test(x.tagName) || (x.tagName === 'P' && /:$/.test(x.textContent.trim())))) mover.push(x); }
+      if (de.children.length - mover.length < 2 || mover.some(function (m) { return m.tagName === 'HEADER'; })) return;
+      var suma = mover.reduce(function (t, m) { return t + m.offsetHeight + 20; }, 0);
+      if (aca.offsetHeight + suma > tope) return;
+      mover.forEach(function (m) { aca.insertBefore(m, cab.nextSibling); });
     });
     var laminas = visor.querySelectorAll('.lamina');
     laminas.forEach(function (l, i) { l.querySelector('.pag').textContent = dos(i + 1) + ' / ' + dos(laminas.length); });

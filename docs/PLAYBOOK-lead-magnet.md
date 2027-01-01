@@ -156,7 +156,7 @@ En la vista previa de Vercel, `/?plan=1` hace que ese navegador vea el subdomini
 
 ## Mantenimiento
 
-- Texto del roadmap: solo `plan/roadmap/etapas.js`. Después, regenerar los PDFs:
+- Texto del roadmap: `plan/roadmap/etapas.js`, `cuello.js` (diagnóstico) y `practica.js` (ejemplos, cuentas y mensajes). Después, regenerar los PDFs:
   `npx serve -l 4190 plan` y `bash herramientas/armar-roadmap-pdf.sh`.
 - Vista previa del hero: tarjetas dibujadas con HTML/CSS en `plan/index.html` (`.previa`, `.hoja`), sin imágenes. `plan/previa-portada.webp` queda solo para `og:image`.
 - Prueba social: testimonios en video desde `/assets/casos.js` (misma lista que la landing principal) y portadas de casos en `plan/casos/*.webp` (720 × 900).

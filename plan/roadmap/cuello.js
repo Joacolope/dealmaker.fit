@@ -159,6 +159,7 @@
     var seguido = r.contenido === 'semanal' || r.contenido === 'diario';
     x.mezcla = r.freno === 'no-compran' ? 1 : seguido && r.freno === 'consultas' ? 2 : r.contenido && !seguido ? 0 : -1;
     x.parte = e[0]; x.porque = e[1];
+    x.freno = r.freno; x.r = r; // con esto practica.js elige su parte práctica
     return x;
   };
 })();
