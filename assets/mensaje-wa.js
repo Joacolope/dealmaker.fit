@@ -14,10 +14,10 @@
   var AYUDA = {
     consultas: 'que me lleguen consultas',
     'no-compran': 'convertir en clientes a los que me escriben',
-    horas: 'dejar de cambiar horas por plata',
+    horas: 'dejar de trabajar por hora',
     'pasar-online': 'pasar del presencial al online',
-    precio: 'saber cuánto cobrar y cómo venderlo',
-    solo: 'dejar de hacer todo solo',
+    precio: 'dejar de cobrar tan barato',
+    solo: 'que no dependa todo de mí',
     // Opciones anteriores del formulario
     captar: 'conseguir clientes por redes sociales',
     estables: 'tener ingresos más estables',

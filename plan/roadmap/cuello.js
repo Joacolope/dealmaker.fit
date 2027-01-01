@@ -48,6 +48,7 @@
         siSigue: 'Mientras siga así, publicar más te va a traer más charlas que se cortan en el mismo lugar.' };
     },
     horas: function (r) {
+      var unidad = r.profesion === 'nutricionista' || r.profesion === 'kinesiologo' ? 'consultas' : 'clases';
       var muchas = r.horas === '8-10' || r.horas === 'mas-10';
       return {
         titulo: muchas ? 'Vendés horas, y ya no te quedan más para vender.' : 'Tu ingreso tiene un techo, y es tu agenda.',
@@ -55,7 +56,7 @@
           ? 'Trabajás ' + (r.horas === 'mas-10' ? 'más de 10' : 'de 8 a 10') + ' horas por día en presencial. Para ganar más tendrías que sumar otra, y no hay de dónde sacarla.'
           : 'Cada cliente que sumás te pide más horas, y la semana que te tomás libre es una semana que no cobrás.',
           'Un ejemplo: un asesorado online te paga 100.000 pesos por mes. Si se queda en promedio 6 meses, vale 600.000 pesos, y no te ocupa un turno fijo en la agenda.',
-          'Para ganar eso con clases tendrías que sumar horas que no tenés. Con un programa online de 600.000 pesos, cada cliente nuevo suma plata sin sumar turnos.'],
+          'Para ganar eso con ' + unidad + ' tendrías que sumar horas que no tenés. Con un programa online de 600.000 pesos, cada cliente nuevo suma plata sin sumar turnos.'],
         siSigue: 'Si lo dejás así, dentro de un año vas a estar ganando parecido y más cansado.',
         como: { titulo: 'Cómo pasar de vender horas a vender un proceso',
           pasos: ['Elegí un resultado que ya lográs con tus clientes de hoy.', 'Armá un proceso online para llegar a ese resultado, con su plan y su seguimiento.',
@@ -124,7 +125,8 @@
   var SENALES = {
     consultas: function () { return ['Pasan días sin que nadie te pregunte por tu servicio.', 'Los clientes nuevos te llegan por un conocido, casi nunca por Instagram.', 'Subís algo y no sabés si sirvió.']; },
     'no-compran': function () { return ['Te preguntan el precio en el primer mensaje.', 'Contestás el número y te clavan el visto.', 'Te dicen “lo pienso y te aviso”, y no avisan.']; },
-    horas: function () { return ['Tu día está armado por turnos, de la mañana a la noche.', 'Si te enfermás o te vas de viaje, esa semana no cobrás.', 'Para ganar más, lo único que se te ocurre es sumar otra clase.']; },
+    horas: function (r) { return ['Tu día está armado por turnos, de la mañana a la noche.', 'Si te enfermás o te vas de viaje, esa semana no cobrás.',
+      'Para ganar más, lo único que se te ocurre es sumar otra ' + (r.profesion === 'nutricionista' || r.profesion === 'kinesiologo' ? 'consulta' : 'clase') + '.']; },
     'pasar-online': function (r) {
       return r.asesorados && r.asesorados !== 'ninguno'
         ? ['Cada asesorado online te llegó por un lado distinto.', 'Hay meses que entran dos y meses que no entra ninguno.', 'No sabés cuántos van a entrar el mes que viene.']
@@ -153,6 +155,9 @@
     if (r.freno === 'consultas' && n === 1 && (r.contenido === 'semanal' || r.contenido === 'diario')) e = EMPEZAR_NICHO;
     x.datos = ['profesion', 'horas', 'asesorados', 'contenido', 'freno'].map(function (k) { return DICHO[k][r[k]]; }).filter(Boolean);
     x.senales = SENALES[r.freno](r, n); x.resuelto = RESUELTO[r.freno];
+    // Cuál de los tres casos de "Cuánto de cada uno" (EMBUDO.mezcla en etapas.js) es el suyo; -1 si no se puede saber
+    var seguido = r.contenido === 'semanal' || r.contenido === 'diario';
+    x.mezcla = r.freno === 'no-compran' ? 1 : seguido && r.freno === 'consultas' ? 2 : r.contenido && !seguido ? 0 : -1;
     x.parte = e[0]; x.porque = e[1];
     return x;
   };

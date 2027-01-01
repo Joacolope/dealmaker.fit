@@ -119,7 +119,10 @@
     '<div class="semana">' + EMB.historias.semana.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span><em>' + esc(d[2]) + '</em></div>'; }).join('') + '</div>',
     bloque({ lista: EMB.historias.reglas }), bloque({ medida: EMB.historias.medida })]);
   lam('mezcla', 'Tu mezcla', 'Cuánto de cada uno', [bloque({ p: EMB.mezcla.p }),
-    '<div class="dimensiones">' + EMB.mezcla.casos.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join('') + '</div>',
+    '<div class="dimensiones">' + EMB.mezcla.casos.map(function (d, i) {
+      var tuyo = K && K.mezcla === i;
+      return '<div' + (tuyo ? ' class="tuyo"' : '') + '><b>' + esc(d[0]) + (tuyo ? '<em>Tu caso</em>' : '') + '</b><span>' + esc(d[1]) + '</span></div>';
+    }).join('') + '</div>',
     '<p class="bloque nota">' + esc(EMB.mezcla.nota) + '</p>'], 'papel');
   // YouTube: desde los $2k por mes. En la etapa 1 todavía no va.
   if (n >= 2) {

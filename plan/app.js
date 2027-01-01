@@ -178,6 +178,9 @@
         var semaforo = j.semaforo || (j.califica ? 'amarillo' : 'rojo');
         var datosLink = 'e=' + (j.etapa || 1) + '&c=' + encodeURIComponent(respuestas.facturacion) +
           '&v=' + encodeURIComponent(respuestas.profesion) + '&b=' + encodeURIComponent(respuestas.bottleneck);
+        // Las respuestas en 6 dígitos (las arma el servidor): con eso el plan abre con su cuello de botella
+        var dPlan = (String(j.url || '').match(/[?&]d=([0-9-]{6})(?:&|$)/) || [])[1];
+        if (dPlan) datosLink += '&d=' + dPlan;
         try { sessionStorage.setItem('lm', JSON.stringify({ n: datos.nombre.split(/\s+/)[0], ig: datos.ig, pr: respuestas.profesion, cb: respuestas.bottleneck })); } catch (err) {}
 
         if (semaforo === 'verde') {
