@@ -372,6 +372,73 @@ window.FUNNEL = {
   ],
 };
 
+// Cómo viene creciendo el nicho en España y Latinoamérica. Cada número lleva su fuente: si se cambia un dato, se cambia la fuente.
+window.MERCADO = [
+  { kicker: 'España', dato: '7,1 millones', titulo: 'de personas van al gimnasio en España.',
+    p: 'Un 8,3% más que el año anterior. De los tres mercados más grandes de Europa, es el que más creció.',
+    fuente: 'Fuente: EuropeActive y Deloitte, datos al cierre de 2025.' },
+  { kicker: 'Latinoamérica', dato: '735 millones', titulo: 'de dólares movieron las apps de fitness en Latinoamérica en 2025.',
+    p: 'Para 2033 se estima que van a ser unos 1.900 millones. Es gente que ya paga por entrenar desde el celular.',
+    fuente: 'Fuente: estimación de Grand View Research.' },
+];
+window.MERCADO_CIERRE = { titulo: 'La gente ya entrena y ya paga',
+  p: ['Cada año hay más personas entrenando, y más personas acostumbradas a pagar por hacerlo desde el celular.',
+    'Para que te elijan a vos primero te tienen que conocer, y eso pasa por tu contenido. De eso se trata este plan.'] };
+
+// El embudo de contenido (TOFU, MOFU, BOFU): va en el capítulo "Tu contenido", en todas las etapas.
+// ejemplos: { f: formato, t: texto del ejemplo, img: '/roadmap/ejemplos/archivo.webp' }. Con img se muestra la captura en vez del texto.
+// Hoy son ejemplos de muestra: se reemplazan por publicaciones reales de clientes.
+window.EMBUDO = {
+  intro: 'Un embudo es ancho arriba y angosto abajo. Arriba entra mucha gente que recién te conoce, y abajo llegan los pocos que están listos para pagarte. A cada parte le toca un contenido distinto.',
+  siglas: 'TOFU, MOFU y BOFU son las siglas en inglés de arriba, medio y abajo del embudo (top, middle y bottom of funnel).',
+  niveles: [
+    { sigla: 'TOFU', lugar: 'Arriba del embudo', meta: 'Que te conozcan', quien: 'Gente que todavía no sabe que existís.', donde: 'Reels',
+      que: ['Un tema que le interesa a mucha gente, contado para tu nicho. Si le sirve a cualquiera, te trae seguidores que nunca te van a comprar.',
+        'Mirá qué videos ya funcionaron en tu nicho, tomá la idea y contala con lo que vos sabés.',
+        'Cerrá regalando algo a cambio de un comentario, una rutina o una guía.'],
+      medida: 'Cuánta gente que no te seguía vio el reel, y cuántos comentaron.',
+      ejemplos: [{ f: 'Reel', t: '3 errores que te frenan si corrés y te duele la rodilla' }, { f: 'Reel', t: 'Nunca hagas hip thrust si querés mejorar tus glúteos' }] },
+    { sigla: 'MOFU', lugar: 'Medio del embudo', meta: 'Que confíen en vos', quien: 'Gente que ya te sigue y te está mirando.', donde: 'Reels, historias y YouTube',
+      que: ['Las frases que más te repiten por DM, en las llamadas y tus propios clientes. Agarrá una y mostrá por qué los está frenando.',
+        'Cómo trabajás, paso a paso.',
+        'Casos y resultados de tus asesorados.'],
+      medida: 'Cuántos te responden las historias, y cuántos DMs te llegan de gente que ya te seguía.',
+      ejemplos: [{ f: 'Reel', t: 'Entrenar más días no te va a hacer bajar más rápido' }, { f: 'YouTube', t: 'Mi rutina de piernas completa, explicada' }] },
+    { sigla: 'BOFU', lugar: 'Abajo del embudo', meta: 'Que te escriban', quien: 'Gente que ya confía y está decidiendo.', donde: 'Historias y DM',
+      que: ['Un regalo a cambio de una palabra. La persona responde y ya tenés la charla abierta.',
+        'Resultados de asesorados, con la captura.',
+        'Una o dos veces por mes, una invitación directa a trabajar con vos.'],
+      medida: 'Cuántos te responden, y cuántas de esas charlas terminan en llamada.',
+      ejemplos: [{ f: 'Historia', t: 'Respondé “RUTINA” y te la mando' }, { f: 'Historia', t: 'El resultado de un asesorado, con su captura' }] },
+  ],
+  reels: {
+    p: 'El reel tiene dos trabajos: traerte gente nueva y hacer que confíe. La venta pasa después, en las historias y en el DM, porque el que te conoció hace un minuto todavía no está para agendar.',
+    pasos: ['Gancho: los primeros 3 segundos deciden si se queda.', 'Lo que prometiste en el gancho, sin vueltas.', 'Un regalo a cambio de un comentario: “comentá RUTINA y te la mando”.'],
+    nota: 'Los carruseles sirven de complemento, por ejemplo para repetir una idea que ya te funcionó en un reel.',
+    medida: 'Cada reel termina con un regalo, y anotás cuántos comentarios trajo.',
+  },
+  historias: {
+    p: 'En las historias es donde te responden, y del que responde sale la charla por DM. Una semana completa se ve así:',
+    semana: [['Lun', 'Un regalo a cambio de una palabra', 'BOFU'], ['Mar', 'Preguntas y respuestas', 'MOFU'], ['Mié', 'Invitación a trabajar con vos', 'BOFU'], ['Jue', 'Cómo trabajás, con resultados', 'MOFU'],
+      ['Vie', 'Un regalo que resuelve un dolor puntual', 'BOFU'], ['Sáb', 'Video a cámara, sin edición, de 2 a 5 minutos', 'MOFU'], ['Dom', 'Resultados y tu vida real', 'MOFU']],
+    reglas: ['Una secuencia por día, de 3 a 5 historias.', 'La primera es la que más importa.', 'Más texto que video.'],
+    medida: 'Historias subidas al menos 6 días por semana, y cuántas respuestas trajeron.',
+  },
+  mezcla: {
+    p: 'Cuánto publicar de cada parte depende de lo que te está pasando hoy:',
+    casos: [['Recién arrancás, o te ve poca gente', 'De cada 10 reels, 8 para que te conozcan (TOFU) y 2 para que confíen (MOFU).'],
+      ['Te ven y te comentan, pero nadie agenda', 'Al revés: de cada 10 reels, 8 para que confíen (MOFU) y 2 para que te conozcan (TOFU).'],
+      ['Publicás cosas muy técnicas y te ven 500 personas', 'Subí los reels de arriba (TOFU), con temas más amplios de tu nicho.']],
+    nota: 'La parte de abajo (BOFU) va siempre en las historias.',
+  },
+  youtube: {
+    p: 'En YouTube la gente te busca. Un video largo te sigue trayendo personas meses después de subirlo, y el que te miró 15 minutos llega a la charla confiando en vos. Por eso sirve arriba y en el medio del embudo.',
+    que: ['Tu rutina, explicada ejercicio por ejercicio.', 'Un entrenamiento completo, de principio a fin.', 'Cómo armás el plan de un asesorado.', 'Las dudas que más te repiten por DM.'],
+    nota: 'De cada video largo salen varios reels: cortás las mejores partes y las subís a Instagram.',
+    medida: 'Un video largo cada una o dos semanas, y cuántos de los que te escriben te conocieron por YouTube.',
+  },
+};
+
 // Estrategias de DM: van en la etapa de hoy cuando es la 1 o la 2, después de "Qué trabajar".
 window.DM = [
   { titulo: 'Los 4 tipos de DM', bloques: [
