@@ -3,6 +3,7 @@
 Solo emails, el WhatsApp va aparte. Casual y corto, con comas en vez de puntos, sin guiones largos y con "PD:". Asuntos atrevidos.
 Cada email busca una epifanía, no dar un tip: la persona se da cuenta de algo sola. Lo que la frena se nombra como una creencia suya.
 Sin preguntas ni pedidos de respuesta: solo sube el nivel de conciencia.
+Tiene que sonar a Rama hablando: escenas concretas, sin frases del tipo "no es esto, es lo otro" ni cierres de póster.
 Todas las horas son las de la persona.
 Salen por Resend desde el sitio. Los recordatorios con día, hora y link de la llamada van en GoHighLevel, en `docs/EMAILS-recordatorios-ghl.md`.
 
@@ -59,25 +60,25 @@ Hola {{nombre}}, acá está tu plan,
 
 Me marcaste que hoy te frena esto, {{frena}}, así que leelo pensando en eso
 
-No hagas todo, andá a "Qué tenés que trabajar", en tu etapa, y elegí una sola cosa para esta semana
+No te pongas a hacer todo junto que te vas a marear, andá a "Qué tenés que trabajar", en tu etapa, agarrá una sola cosa y dale esta semana
 
 Rama
 
 ### 1.2 · Al día siguiente, a la misma hora
 
-*Epifanía: no te falta gente, te sobra la que no compra, ángulos 4, 5 y 6*
+*Epifanía: le hablás a tus colegas y no al que paga, ángulos 4, 5 y 6*
 
 **Asunto:** la razón por la cual tus videos los miran otros entrenadores
 
-{{nombre}}, abrí tu último reel y mirá quién le dio like, seguro hay un montón de entrenadores,
+{{nombre}}, abrí tu último reel y fijate quién le dio like, te apuesto a que un montón son entrenadores,
 
-ninguno de esos te va a pagar
+son unos genios, pero no te van a pagar nunca
 
-Pasa porque, sin darte cuenta, hacés contenido para que tus colegas no te critiquen, y terminás hablando como un colega
+Pasa porque grabás pensando en que no te critique un colega, y terminás explicando el ángulo de la rodilla
 
-Tu cliente no entiende esas palabras, entiende lo que le pasa a él, que entrena hace un año y se ve igual
+Tu cliente de ángulos no entiende nada, hace un año que va al gimnasio y se ve igual, eso es lo que le da bronca
 
-Cuando el video habla de eso capaz tenés menos likes, pero te está mirando el que sí compra
+Contá eso, capaz tenés menos likes, pero te empieza a mirar el que paga
 
 Rama
 
@@ -85,17 +86,17 @@ PD: por si perdiste el plan, [LINK_PLAN]
 
 ### 1.3 · Día 3, a las 10:00
 
-*Epifanía: el cliente no puede medir cuánto sabés, con caso, ángulos 1, 2 y 3*
+*Epifanía: el cliente no puede ver cuánto sabés, con caso, ángulos 1, 2 y 3*
 
 **Asunto:** el pibe de 20 te está ganando
 
-{{nombre}}, vos estudiaste años, él hizo dos cursos, y el que tiene la agenda llena es él,
+{{nombre}}, da bronca, vos estudiaste años, el pibe hizo dos cursos y tiene la agenda llena,
 
-no sabe más que vos, pero tu cliente no puede medir cuánto sabe cada uno
+sabe menos que vos, pero eso el cliente no lo puede ver, nadie te pide el título por Instagram
 
-Lo único que nota es quién entiende lo que le pasa
+El pibe habla siempre del mismo problema, entonces el que lo tiene piensa "este me entiende" y le escribe
 
-Él habla de un solo problema, vos hablás de todo, y al que habla de todo lo meten en la misma bolsa que al que promete bajar 5 kilos en un mes
+Vos un día hablás de fuerza, otro de nutrición, otro de movilidad, y quedás en la misma bolsa que el que promete bajar 5 kilos en un mes
 
 Joaco encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta
 
@@ -103,7 +104,7 @@ Joaco encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta
 
 Rama
 
-PD: si a vos te cuesta decir en una frase a quién ayudás, a tu cliente le cuesta el doble entenderlo
+PD: probá explicarle a un amigo en una frase a quién ayudás, si te trabás ahí, tu cliente también se pierde
 
 ### 1.4 · Día 5, a las 10:00
 
@@ -113,15 +114,15 @@ PD: si a vos te cuesta decir en una frase a quién ayudás, a tu cliente le cues
 
 {{nombre}}, seguro lo dijiste más de una vez,
 
-ahora pensá en el último que te dijo "está caro", y en el celular desde el que te lo escribió
+y capaz el último que te dijo "está caro" te lo escribió desde un celular que sale más que eso
 
-Plata había, lo que no vio es qué le iba a cambiar a él
+Plata tenía, la puso en algo que entendía
 
-"Rutina y dieta por WhatsApp" se compara por precio, porque hay mil iguales, "volver a entrenar sin dolor de espalda" no tiene con qué compararse
+Si le decís "rutina y dieta por WhatsApp" te compara con otros veinte que venden lo mismo y elige al más barato, yo haría igual
 
-El país es el mismo en los dos casos, lo que cambia es lo que el cliente entiende que está comprando
+Si le decís "volver a entrenar sin que te duela la espalda", y justo le duele la espalda, ya no está mirando a los otros veinte
 
-En la llamada miramos qué entiende la gente cuando lee tu oferta
+En la llamada vemos cómo se lee tu oferta desde afuera
 
 [LINK_LLAMADA]
 
@@ -129,23 +130,27 @@ Rama
 
 ### 1.5 · Día 7, a las 10:00
 
-*Epifanía: no tenés un negocio, tenés un trabajo sin jefe, ángulos 9 y 10*
+*Epifanía: tenés un trabajo sin jefe, ángulos 9 y 10*
 
 **Asunto:** no tenés un negocio
 
-{{nombre}}, si para ganar el doble tenés que trabajar el doble, y ya estás 10 o 12 horas por día, no tenés un negocio, tenés un trabajo sin jefe,
+{{nombre}}, suena feo, pero hacé la cuenta,
 
-la hora se vende una sola vez, y el día que no vas, no cobrás
+para ganar el doble tendrías que laburar el doble, y ya estás 10 o 12 horas por día en el gimnasio, no entra
 
-Ese otro coach que mirás de reojo no trabaja más que vos, dejó de vender horas y empezó a vender un resultado
+Te enfermás una semana y esa semana no cobrás, te vas de vacaciones y tampoco
 
-En la llamada vemos por dónde salís vos
+Eso es un trabajo, nada más que el jefe sos vos, y encima te explotás
+
+El coach ese que mirás de reojo capaz labura menos que vos, pero dejó de cobrar por hora
+
+Si querés lo vemos con tus números
 
 [LINK_LLAMADA]
 
 Rama
 
-PD: no hace falta que tengas todo ordenado, para eso es la llamada
+PD: vení así como estás, no hace falta que tengas todo ordenado
 
 ### 1.6 · Día 10, a las 10:00
 
@@ -153,13 +158,13 @@ PD: no hace falta que tengas todo ordenado, para eso es la llamada
 
 **Asunto:** no te escribo más por la llamada
 
-{{nombre}}, este es el último mail que te mando por la llamada,
+{{nombre}}, este es el último mail que te mando por la llamada, no quiero ser pesado,
 
-un mes bueno y dos malos no se arreglan con más ganas, se arreglan cuando dejás de depender de que alguien te recomiende
+si venís con un mes bueno y dos malos, ponerle más ganas no lo va a cambiar, porque seguís esperando que alguien te recomiende
 
-Es fácil dejarlo para más adelante, pero más adelante suele ser el mismo mes malo con otra fecha
+Y lo de "arranco más adelante" ya sabés cómo termina, es la dieta del lunes de tus alumnos
 
-El plan te queda, y la llamada está acá para cuando la quieras
+El plan te queda, usalo, y si en algún momento querés charlarlo, es acá
 
 [LINK_LLAMADA]
 
@@ -181,7 +186,7 @@ Hola {{nombre}}, acá está tu plan,
 
 [LINK_PLAN]
 
-Es para la etapa en la que estás hoy, hacé solo el primer paso y bancalo dos semanas
+Está armado para donde estás hoy, hacé el primer paso nada más y bancalo dos semanas antes de pasar al otro
 
 Si te trabás, respondeme este mail
 
@@ -193,15 +198,13 @@ Rama
 
 **Asunto:** le estás enseñando a no necesitarte
 
-{{nombre}}, el que mira tu video explicando un ejercicio lo aprende, lo guarda y se va,
+{{nombre}}, subís un video explicando bien la sentadilla, el que lo ve aprende, lo guarda y se va a hacerla solo,
 
-ya tiene lo que vino a buscar, no le hacés falta
+buenísimo para él, pero a vos no te necesita más
 
-Cuando a uno le duele algo no busca una clase, busca a alguien que entienda qué le pasa
+El que te puede pagar está en otra, le duele la espalda hace meses, ya probó de todo y no sabe qué tiene
 
-"3 ejercicios para la espalda" le habla al que quiere entrenar solo, "por qué te sigue doliendo la espalda aunque entrenes" le habla al que necesita ayuda
-
-El tema es el mismo, cambia quién se siente llamado
+Si le ponés "3 ejercicios para la espalda" ni frena, ya vio cien, si le ponés "por qué te sigue doliendo la espalda aunque entrenes" se queda a escuchar
 
 Rama
 
@@ -211,15 +214,15 @@ Rama
 
 **Asunto:** "yo soy entrenador, no vendedor"
 
-{{nombre}}, cada vez que lograste que alguien haga una repetición más cuando ya no quería, vendiste,
+{{nombre}}, vivís convenciendo gente de hacer una repetición más cuando ya no da más,
 
-lo hacés todos los días y nunca te dio vergüenza
+eso es vender, y nunca te dio vergüenza
 
-La vergüenza aparece cuando hay plata en el medio, porque sentís que le estás sacando algo
+Te agarra cuando hay que hablar de plata, ahí te achicás, bajás el precio o directamente no decís nada
 
-Miralo al revés, el que se va sin que le ofrezcas nada se lleva el mismo problema con el que vino, y vos seguís en el trabajo fijo que querés largar
+Y esa persona se va con el mismo problema con el que vino, y vos al otro día volvés al trabajo fijo que querés largar
 
-Ofrecer tu ayuda también es ayudar
+Acordate de eso la próxima vez que te dé cosa ofrecer lo tuyo
 
 Rama
 
@@ -229,13 +232,13 @@ Rama
 
 **Asunto:** la verdad de por qué no arrancaste
 
-{{nombre}}, hace casi tres semanas te mandé el plan, y si todavía no lo tocaste, eso te dice algo importante,
+{{nombre}}, hace casi tres semanas te mandé el plan, si no lo abriste más todo bien, pasa un montón,
 
-no te falta información, si fuera eso, con el plan alcanzaba, y con todos los cursos que hiciste también
+pero fijate que información ya tenés, el plan, los cursos, los videos guardados, y seguís en el mismo lugar
 
-Los que ves viviendo de lo que les gusta no esperaron a sentirse listos, arrancaron con lo que sabían
+Los que ves que viven de esto también arrancaron sin sentirse listos, con videos que hoy les dan vergüenza
 
-Sentirse listo viene después de empezar, igual que las ganas de entrenar
+Es como el alumno que espera tener ganas para ir a entrenar, las ganas le vienen cuando ya está ahí
 
 Rama
 
@@ -249,7 +252,7 @@ Se corta apenas lo termina.
 
 **Asunto:** te fuiste justo antes de lo bueno
 
-{{nombre}}, te faltan siete preguntas de un toque y te mando tu plan,
+{{nombre}}, te quedaron siete preguntas, son de un toque, y te mando tu plan,
 
 [LINK_QUIZ]
 
@@ -257,17 +260,17 @@ Rama
 
 ### 3.2 · Al día siguiente, a las 10:00
 
-*Epifanía: eso no es un negocio, es suerte, ángulo 15*
+*Epifanía: vivís de que te recomienden, ángulo 15*
 
 **Asunto:** no sabés cuánto vas a ganar el mes que viene
 
-{{nombre}}, y mientras no lo sepas, eso no es un negocio, es suerte,
+{{nombre}}, y así es imposible organizarse,
 
-un mes te recomiendan y zafás, al otro no y la sufrís
+un mes te recomiendan y zafás, al otro no te escribe nadie
 
-El plan te muestra cómo conseguir asesorados online sin esperar a que alguien hable de vos
+El plan te muestra cómo conseguir asesorados online sin estar esperando que alguien hable de vos
 
-Es gratis y es un minuto, [LINK_QUIZ]
+Es gratis y lleva un minuto, [LINK_QUIZ]
 
 Si no te interesa todo bien, no te escribo más por esto
 
@@ -283,7 +286,7 @@ Se corta cuando agenda.
 
 **Asunto:** casi agendás
 
-{{nombre}}, te faltó lo último, elegir día y horario,
+{{nombre}}, te quedó sin elegir el día y la hora,
 
 es un minuto, [LINK_LLAMADA]
 
@@ -297,13 +300,11 @@ Rama
 
 {{nombre}}, si pensaste eso te entiendo,
 
-capaz ya le pagaste a uno que te dio una plantilla, o quemaste plata en anuncios y te llegaron curiosos
+capaz ya le pagaste a uno que te mandó una plantilla y desapareció, o pusiste plata en anuncios y te escribieron curiosos
 
-Lo más probable es que nadie haya mirado tu caso antes de cobrarte, te dieron lo mismo que a todos
+Seguramente nadie miró tu caso antes de cobrarte, y vos sabés que a dos alumnos no les podés dar la misma rutina
 
-Vos no le das la misma rutina a dos alumnos distintos, con tu negocio pasa igual
-
-Acá empezamos al revés, primero miramos lo tuyo, y si no te puedo ayudar te lo digo
+Acá primero miramos lo tuyo, y si no te puedo ayudar te lo digo y listo
 
 [LINK_LLAMADA]
 
@@ -313,9 +314,9 @@ Rama
 
 **Asunto:** última vez que te escribo por esto
 
-{{nombre}}, si no es el momento, todo bien,
+{{nombre}}, si no es el momento todo bien, en serio,
 
-si te frenó una duda, respondeme y la vemos
+si fue por una duda, respondeme y la vemos
 
 Y si querés la llamada, es acá, [LINK_LLAMADA]
 
@@ -335,13 +336,13 @@ Ninguno sale de noche ni en la última hora antes de la llamada. Si no entran to
 
 **Asunto:** no agendes y desaparezcas
 
-{{nombre}}, ya tenés tu llamada, el día, la hora y el link te llegan en otro mail,
+{{nombre}}, ya tenés tu llamada, en otro mail te llegan el día, la hora y el link,
 
-hablamos de tu caso, dónde estás, qué te frena y cómo salís de ahí
+vamos a hablar de lo tuyo, dónde estás hoy y qué te está trabando
 
-Hasta ese día te voy a mandar varios mails cortos, leelos, te van a servir aunque no trabajemos juntos
+Hasta ese día te voy a escribir bastante, son mails cortos, leelos aunque sea en el baño, te sirven igual si después no trabajamos juntos
 
-Ahora hacé una sola cosa, aceptá la invitación en tu calendario
+Lo único que te pido ahora es que aceptes la invitación en tu calendario, así no se te pasa
 
 Rama
 
@@ -361,9 +362,9 @@ cuántas horas por día trabajás
 
 cuántos asesorados online tenés
 
-Ahora dividí lo que ganás por las horas que trabajás en el mes, eso es lo que vale tu hora hoy
+Ahora dividí lo que ganás por todas las horas que metiste en el mes, a eso te están pagando la hora
 
-Suele dar menos de lo que uno piensa, y explica por qué sumar horas no te cambia el mes
+Puede que el número te caiga mal, mejor que te caiga mal ahora y no dentro de dos años
 
 Traelos a la llamada, arrancamos por ahí
 
@@ -375,33 +376,31 @@ Rama
 
 **Asunto:** te vendieron humo
 
-{{nombre}}, pagaste, te dieron 80 horas de clases, un grupo con 300 personas y un "metele que se puede", y quedaste igual,
+{{nombre}}, pagaste, te dieron 80 horas de clases, te metieron en un grupo con 300 personas, "metele que se puede", y a los dos meses estabas igual,
 
-entonces pensás "las mentorías no sirven"
+es lógico que pienses que las mentorías no sirven
 
-Es lo mismo que te dice un alumno cuando te cuenta que a él el gimnasio no le funciona
+Ahora, cuando viene uno y te dice "a mí el gimnasio no me funciona", vos ya sabés, se bajó una rutina de internet y no lo corrigió nadie
 
-Y vos ya sabés lo que pasó, hacía una rutina copiada de internet y no lo miraba nadie
-
-El gimnasio no falló, faltó alguien que mirara su caso, con lo tuyo pasó igual
+Bueno, con vos hicieron eso, te dieron la rutina de internet
 
 Rama
 
-PD: antes de pagarle a cualquiera, a mí también, preguntá quién va a mirar lo tuyo
+PD: antes de pagarle a alguien, a mí también, preguntá quién va a mirar lo tuyo
 
 ### 5.4 · Día 1, 6 horas después
 
-*Epifanía: si elige el cliente, vos no sos el experto, con caso, ángulo 8*
+*Epifanía: le pedís al cliente que elija él, con caso, ángulo 8*
 
 **Asunto:** tu lista de planes te hace ver barato
 
-{{nombre}}, imaginate que vas al médico con dolor de rodilla, te ofrece básico, premium o full, y te pide que elijas vos,
+{{nombre}}, te duele la rodilla, vas al médico, y en vez de revisarte te pasa una lista, básico, premium y full, elegí,
 
-no volvés más
+te vas y no volvés más
 
-Eso le hacés a tu cliente cuando le mandás la lista de planes
+Tu cliente siente algo parecido cuando te pregunta cómo trabajás y le mandás el PDF con los tres planes
 
-Te escribió porque no sabe qué necesita, y le devolvés la decisión, entonces elige por lo único que entiende, el precio
+Te escribió porque no sabe qué necesita, entonces mira el precio y agarra el más barato
 
 Nahue estructuró su servicio y pudo cobrar más, mirá cómo lo cuenta
 
@@ -415,15 +414,15 @@ Rama
 
 **Asunto:** otro curso no te va a salvar
 
-{{nombre}}, contá los cursos que hiciste en los últimos años, y al lado de cada uno poné cuántos clientes te trajo,
+{{nombre}}, hacé la lista de los cursos que pagaste en los últimos años, y al lado poné cuántos clientes te trajo cada uno,
 
-estudiar se siente como avanzar, y es más cómodo que mostrarte y decir tu precio
+duele un poco
 
-Por eso podés saber cada vez más y seguir vendiéndote igual que cualquiera
+Anotarse en otro es cómodo, estás sentado, aprendés y nadie te dice que no, grabarte y decir tu precio ya es otra cosa
 
 No te falta saber, te falta saber demostrarlo en contenido, y que el que entra no se te vaya al segundo mes
 
-Eso lo trabajamos con chats 1 a 1, llamadas 1 a 1 y clases cortas para ver y aplicar
+En eso trabajamos, con chats 1 a 1, llamadas 1 a 1 y clases cortas para ver y aplicar
 
 Rama
 
@@ -433,13 +432,13 @@ Rama
 
 **Asunto:** no te voy a prometer plata
 
-{{nombre}}, cuando un colega promete "10 kilos en un mes", vos ya sabés que es humo,
+{{nombre}}, vos ves a uno que promete "10 kilos en un mes" y ya sabés que es humo,
 
-conmigo usá el mismo filtro, si alguna vez te prometo un número, desconfiá
+hacé lo mismo conmigo, si en la llamada te prometo un número, cortame
 
-En la llamada vas a ver cuál es tu problema principal y qué va primero, trabajemos juntos o no
+Lo que sí te llevás es cuál es el problema más grande que tenés hoy y por dónde empezar, trabajemos juntos o no
 
-Vos poné la verdad, aunque los números no te gusten, igual que le pedís a un alumno el primer día
+Eso sí, contame la verdad aunque te dé vergüenza, no seas como el alumno que te jura que come bien
 
 Rama
 
@@ -451,13 +450,11 @@ Rama
 
 {{nombre}}, "cuando afloje un poco arranco con lo online",
 
-no afloja nunca, y no es casualidad
+capaz lo venís diciendo hace un año, y no aflojó
 
-Cada hora que le vendés al gimnasio, o al trabajo fijo, es una hora menos para salir de ahí
+Tampoco va a aflojar, porque cada hora que se te libera la llenás con otro alumno en el gimnasio, o te la come el trabajo fijo
 
-Vos creés que no arrancás porque no tenés tiempo, y es al revés, no tenés tiempo porque no arrancaste
-
-No hace falta largar todo, se empieza soltando la hora que menos te deja
+No te digo que largues todo mañana, empezá por esa hora que te pagan poco y encima te queda lejos, esa la podés soltar
 
 Rama
 
@@ -467,13 +464,13 @@ Rama
 
 **Asunto:** tu foto en cuero no vende
 
-{{nombre}}, vos la subís para que vean que sabés,
+{{nombre}}, la foto sale bárbara y te la likean todos los que entrenan,
 
-tu cliente la mira y ve otra cosa, lo lejos que está él
+pero el que te tendría que contratar la ve tirado en el sillón, después de laburar todo el día, y piensa "yo nunca voy a llegar a eso"
 
-Y el que se siente lejos no escribe, se va
+Ni se le ocurre escribirte, sigue de largo
 
-Capaz lo que más orgullo te da mostrar es lo que lo está espantando
+A ese hablale de cómo está hoy, o mostrale a alguien que arrancó como él
 
 Joaco primero encontró su nicho y después duplicó sus clientes, en ese orden
 
@@ -487,7 +484,7 @@ Rama
 
 **Asunto:** no lances ese programa de $47
 
-{{nombre}}, seguro pensaste en alguna de estas tres,
+{{nombre}}, seguro se te cruzó alguna de estas,
 
 lanzar algo de $47 o $97 "porque es más fácil"
 
@@ -495,11 +492,11 @@ poner plata en anuncios para que lleguen solos
 
 hacer una certificación más
 
-Parecen tres ideas distintas, pero las tres te salvan de lo mismo, hablar con una persona y decirle cuánto sale
+Con las tres te ahorrás sentarte a hablar con alguien y decirle cuánto sale
 
-Y esa charla es la que más te enseña, ahí escuchás por qué te compran y por qué no
+Te entiendo, es incómodo, pero en esas charlas te enterás de por qué te compran y por qué no
 
-Si hoy tenés ganas de hacer alguna, frená, lo vemos en la llamada
+Si estabas por hacer alguna, aguantá hasta la llamada
 
 Rama
 
@@ -511,13 +508,11 @@ Rama
 
 {{nombre}}, "me encanta lo que hacés, pero ahora no puedo",
 
-el que te escribe eso casi siempre llegó por un video donde enseñabas algo gratis
+fijate de dónde salió esa persona, casi siempre es de un video donde regalabas algo, la rutina, los 5 tips, el PDF
 
-Y el que viene por algo gratis busca más gratis, no te toca mala gente, la estás llamando
+Vino por lo gratis y se lo llevó, no te hizo nada malo
 
-El que paga llega cuando un video cuenta su problema mejor de lo que él lo podría explicar
-
-Cambiás lo que decís y cambia quién te escribe
+El que paga no anda buscando tips, anda mal con algo hace rato, y te escribe cuando te escucha contar justo eso que le pasa
 
 Rama
 
@@ -529,13 +524,13 @@ Rama
 
 {{nombre}}, "si subo el precio se me van todos, acá nadie paga caro",
 
-hacé la cuenta, si cobrás el doble y se te va la mitad, ganás lo mismo trabajando la mitad
+vamos a un caso bien malo, cobrás el doble y se te va la mitad, ganás la misma plata con la mitad de los alumnos
 
-O sea que lo que más miedo te da te deja igual de plata y con la tarde libre
+O sea, el desastre que te imaginás es cobrar lo mismo y tener la tarde libre
 
-Entonces el miedo no es a perder clientes, es a que te digan que no
+Lo que cuesta de verdad es decir el número en voz alta y que te digan que no, eso incomoda a cualquiera
 
-Y un "no" a tu precio no es un "no" a vos, muchas veces es que no entendió qué le iba a cambiar
+Después de varias veces ya no te tiembla la voz
 
 Rama
 
@@ -545,15 +540,13 @@ Rama
 
 **Asunto:** no es una mala racha
 
-{{nombre}}, entra un asesorado y se va otro, un mes bueno y dos malos, y te decís "ya va a repuntar",
+{{nombre}}, entra un asesorado y se va otro, un mes zafás y los dos siguientes la remás, y te decís "ya va a repuntar",
 
-capaz el año pasado te dijiste lo mismo
+capaz el año pasado también lo decías
 
-Cuando algo pasa siempre deja de ser una racha, es cómo está armado
+Una mala racha dura un mes o dos, lo tuyo ya es la forma en que trabajás, dependés de que alguien te recomiende y no sabés cuándo va a pasar
 
-Y lo que ves en otros coaches tampoco es suerte, armaron algo que funciona también en el mes malo
-
-Ellos saben de dónde va a venir el próximo cliente, vos lo estás esperando
+Ese coach que ves siempre lleno también tiene semanas flojas, pero sabe qué hacer para que le escriban
 
 Rama
 
@@ -569,11 +562,11 @@ no siempre te falta vender más, sino retener a la gente más tiempo
 
 no te falta saber, te falta saber demostrarlo en contenido
 
-no te falta tiempo, se lo vendés todo al gimnasio
+el tiempo lo tenés, se lo estás vendiendo todo al gimnasio
 
-no es el país, es lo que entienden de tu oferta
+en Latam pagan, cuando entienden qué les estás vendiendo
 
-La que más te molestó leer es la más tuya, arrancamos por ahí
+Seguro una te molestó más que las otras, anotala y arrancamos por ahí
 
 Rama
 
@@ -583,15 +576,13 @@ Rama
 
 **Asunto:** los entrenadores no están hechos para vender
 
-{{nombre}}, eso te dijeron, o te lo dijiste vos después del último visto,
+{{nombre}}, te lo dijeron, o te lo dijiste vos cuando pasaste el precio y te clavaron el visto,
 
-ahora acordate de la primera clase con un alumno nuevo
-
-Le preguntaste qué le dolía, qué quería, qué había probado, y le dijiste qué necesitaba
+acordate de la primera clase con un alumno nuevo, le preguntaste qué le dolía, qué había probado, y después le dijiste "mirá, vos necesitás esto"
 
 Y te hizo caso
 
-Eso era una venta, lo que odiás no es vender, es mandar un precio y rogar que contesten
+Ahí ya le vendiste, lo que te sale mal es mandar el precio solo, por WhatsApp, y quedarte mirando si lo leyó
 
 Rama
 
@@ -601,7 +592,7 @@ Rama
 
 **Asunto:** "sí, pero mi caso es distinto"
 
-{{nombre}}, lo vas a pensar cuando veas estos videos, así que te lo digo antes,
+{{nombre}}, lo vas a pensar apenas veas estos videos, así que te aviso antes,
 
 Juan Cruz pasó de la facultad a trabajar online
 
@@ -609,9 +600,7 @@ Cris creció en vistas y ventas, y lanzó su mentoría
 
 Martín ordenó sus objetivos y empezó a vender más
 
-Tres casos distintos entre sí, y ninguno es el tuyo, capaz ser distinto no era el problema
-
-Mirá uno y fijate qué parte sí se parece
+Entre ellos no se parecen en nada, y capaz ninguno se parece a vos, igual mirá uno, alguna parte te va a sonar
 
 [LINK_CASOS]
 
@@ -625,13 +614,11 @@ Rama
 
 {{nombre}}, "mejor lo dejo para cuando tenga más clientes",
 
-es como el que se quiere poner en forma antes de ir al gimnasio
+es el que te dice que primero baja unos kilos y después se anota en el gimnasio
 
-A ese lo conocés, te lo dijo mil veces y nunca volvió
+Ya sabés cómo sigue, ni baja los kilos ni se anota
 
-Vos ya sabés que el momento ideal no llega, se lo explicás a tus alumnos todo el tiempo
-
-Esta vez el alumno sos vos
+Si te agarró la duda es normal, vení igual, y si veo que no es para vos te lo digo de una
 
 Rama
 
@@ -641,13 +628,13 @@ Rama
 
 **Asunto:** tu martes me lo dice todo
 
-{{nombre}}, pensá en un martes tuyo, la hora a la que arrancás, las horas que pasás entrenando gente, la hora a la que volvés,
+{{nombre}}, acordate del martes pasado, a qué hora sonó la alarma, cuántas horas estuviste parado entrenando gente, a qué hora cenaste,
 
 ahora pensá en el martes que te gustaría tener dentro de un año
 
-Si no cambia nada, dentro de un año te toca el mismo martes que hoy, ese es el costo de esperar, y no se ve porque nadie te lo cobra
+Si seguís igual va a ser el mismo martes, con un año más de cansancio encima
 
-De eso vamos a hablar, no de algoritmos
+De eso quiero que hablemos, el algoritmo lo dejamos para otro día
 
 Rama
 
@@ -661,9 +648,9 @@ PD: si lo decidís con tu pareja o con un socio, contale hoy
 
 {{nombre}}, se viene tu llamada,
 
-buscá un lugar tranquilo, tené tus tres números y entrá dos minutos antes
+buscate un lugar tranquilo, tené a mano los tres números y entrá un par de minutos antes
 
-El link está en el mail de confirmación, y si no podés, reprogramá desde ahí
+El link está en el mail de confirmación, si se te complicó reprogramá desde ahí, pero no me dejes colgado
 
 Nos vemos
 

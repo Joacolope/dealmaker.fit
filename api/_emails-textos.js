@@ -6,18 +6,18 @@ module.exports = {
       "Hola {{nombre}}, acá está tu plan,",
       "[LINK_PLAN]",
       "Me marcaste que hoy te frena esto, {{frena}}, así que leelo pensando en eso",
-      "No hagas todo, andá a \"Qué tenés que trabajar\", en tu etapa, y elegí una sola cosa para esta semana",
+      "No te pongas a hacer todo junto que te vas a marear, andá a \"Qué tenés que trabajar\", en tu etapa, agarrá una sola cosa y dale esta semana",
       "Rama"
     ]
   },
   "1.2": {
     "asunto": "la razón por la cual tus videos los miran otros entrenadores",
     "cuerpo": [
-      "{{nombre}}, abrí tu último reel y mirá quién le dio like, seguro hay un montón de entrenadores,",
-      "ninguno de esos te va a pagar",
-      "Pasa porque, sin darte cuenta, hacés contenido para que tus colegas no te critiquen, y terminás hablando como un colega",
-      "Tu cliente no entiende esas palabras, entiende lo que le pasa a él, que entrena hace un año y se ve igual",
-      "Cuando el video habla de eso capaz tenés menos likes, pero te está mirando el que sí compra",
+      "{{nombre}}, abrí tu último reel y fijate quién le dio like, te apuesto a que un montón son entrenadores,",
+      "son unos genios, pero no te van a pagar nunca",
+      "Pasa porque grabás pensando en que no te critique un colega, y terminás explicando el ángulo de la rodilla",
+      "Tu cliente de ángulos no entiende nada, hace un año que va al gimnasio y se ve igual, eso es lo que le da bronca",
+      "Contá eso, capaz tenés menos likes, pero te empieza a mirar el que paga",
       "Rama",
       "PD: por si perdiste el plan, [LINK_PLAN]"
     ]
@@ -25,25 +25,25 @@ module.exports = {
   "1.3": {
     "asunto": "el pibe de 20 te está ganando",
     "cuerpo": [
-      "{{nombre}}, vos estudiaste años, él hizo dos cursos, y el que tiene la agenda llena es él,",
-      "no sabe más que vos, pero tu cliente no puede medir cuánto sabe cada uno",
-      "Lo único que nota es quién entiende lo que le pasa",
-      "Él habla de un solo problema, vos hablás de todo, y al que habla de todo lo meten en la misma bolsa que al que promete bajar 5 kilos en un mes",
+      "{{nombre}}, da bronca, vos estudiaste años, el pibe hizo dos cursos y tiene la agenda llena,",
+      "sabe menos que vos, pero eso el cliente no lo puede ver, nadie te pide el título por Instagram",
+      "El pibe habla siempre del mismo problema, entonces el que lo tiene piensa \"este me entiende\" y le escribe",
+      "Vos un día hablás de fuerza, otro de nutrición, otro de movilidad, y quedás en la misma bolsa que el que promete bajar 5 kilos en un mes",
       "Joaco encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta",
       "[LINK_CASOS]",
       "Rama",
-      "PD: si a vos te cuesta decir en una frase a quién ayudás, a tu cliente le cuesta el doble entenderlo"
+      "PD: probá explicarle a un amigo en una frase a quién ayudás, si te trabás ahí, tu cliente también se pierde"
     ]
   },
   "1.4": {
     "asunto": "\"acá nadie pagaría 500 dólares\"",
     "cuerpo": [
       "{{nombre}}, seguro lo dijiste más de una vez,",
-      "ahora pensá en el último que te dijo \"está caro\", y en el celular desde el que te lo escribió",
-      "Plata había, lo que no vio es qué le iba a cambiar a él",
-      "\"Rutina y dieta por WhatsApp\" se compara por precio, porque hay mil iguales, \"volver a entrenar sin dolor de espalda\" no tiene con qué compararse",
-      "El país es el mismo en los dos casos, lo que cambia es lo que el cliente entiende que está comprando",
-      "En la llamada miramos qué entiende la gente cuando lee tu oferta",
+      "y capaz el último que te dijo \"está caro\" te lo escribió desde un celular que sale más que eso",
+      "Plata tenía, la puso en algo que entendía",
+      "Si le decís \"rutina y dieta por WhatsApp\" te compara con otros veinte que venden lo mismo y elige al más barato, yo haría igual",
+      "Si le decís \"volver a entrenar sin que te duela la espalda\", y justo le duele la espalda, ya no está mirando a los otros veinte",
+      "En la llamada vemos cómo se lee tu oferta desde afuera",
       "[LINK_LLAMADA]",
       "Rama"
     ]
@@ -51,22 +51,24 @@ module.exports = {
   "1.5": {
     "asunto": "no tenés un negocio",
     "cuerpo": [
-      "{{nombre}}, si para ganar el doble tenés que trabajar el doble, y ya estás 10 o 12 horas por día, no tenés un negocio, tenés un trabajo sin jefe,",
-      "la hora se vende una sola vez, y el día que no vas, no cobrás",
-      "Ese otro coach que mirás de reojo no trabaja más que vos, dejó de vender horas y empezó a vender un resultado",
-      "En la llamada vemos por dónde salís vos",
+      "{{nombre}}, suena feo, pero hacé la cuenta,",
+      "para ganar el doble tendrías que laburar el doble, y ya estás 10 o 12 horas por día en el gimnasio, no entra",
+      "Te enfermás una semana y esa semana no cobrás, te vas de vacaciones y tampoco",
+      "Eso es un trabajo, nada más que el jefe sos vos, y encima te explotás",
+      "El coach ese que mirás de reojo capaz labura menos que vos, pero dejó de cobrar por hora",
+      "Si querés lo vemos con tus números",
       "[LINK_LLAMADA]",
       "Rama",
-      "PD: no hace falta que tengas todo ordenado, para eso es la llamada"
+      "PD: vení así como estás, no hace falta que tengas todo ordenado"
     ]
   },
   "1.6": {
     "asunto": "no te escribo más por la llamada",
     "cuerpo": [
-      "{{nombre}}, este es el último mail que te mando por la llamada,",
-      "un mes bueno y dos malos no se arreglan con más ganas, se arreglan cuando dejás de depender de que alguien te recomiende",
-      "Es fácil dejarlo para más adelante, pero más adelante suele ser el mismo mes malo con otra fecha",
-      "El plan te queda, y la llamada está acá para cuando la quieras",
+      "{{nombre}}, este es el último mail que te mando por la llamada, no quiero ser pesado,",
+      "si venís con un mes bueno y dos malos, ponerle más ganas no lo va a cambiar, porque seguís esperando que alguien te recomiende",
+      "Y lo de \"arranco más adelante\" ya sabés cómo termina, es la dieta del lunes de tus alumnos",
+      "El plan te queda, usalo, y si en algún momento querés charlarlo, es acá",
       "[LINK_LLAMADA]",
       "Rama"
     ]
@@ -76,7 +78,7 @@ module.exports = {
     "cuerpo": [
       "Hola {{nombre}}, acá está tu plan,",
       "[LINK_PLAN]",
-      "Es para la etapa en la que estás hoy, hacé solo el primer paso y bancalo dos semanas",
+      "Está armado para donde estás hoy, hacé el primer paso nada más y bancalo dos semanas antes de pasar al otro",
       "Si te trabás, respondeme este mail",
       "Rama"
     ]
@@ -84,39 +86,38 @@ module.exports = {
   "2.2": {
     "asunto": "le estás enseñando a no necesitarte",
     "cuerpo": [
-      "{{nombre}}, el que mira tu video explicando un ejercicio lo aprende, lo guarda y se va,",
-      "ya tiene lo que vino a buscar, no le hacés falta",
-      "Cuando a uno le duele algo no busca una clase, busca a alguien que entienda qué le pasa",
-      "\"3 ejercicios para la espalda\" le habla al que quiere entrenar solo, \"por qué te sigue doliendo la espalda aunque entrenes\" le habla al que necesita ayuda",
-      "El tema es el mismo, cambia quién se siente llamado",
+      "{{nombre}}, subís un video explicando bien la sentadilla, el que lo ve aprende, lo guarda y se va a hacerla solo,",
+      "buenísimo para él, pero a vos no te necesita más",
+      "El que te puede pagar está en otra, le duele la espalda hace meses, ya probó de todo y no sabe qué tiene",
+      "Si le ponés \"3 ejercicios para la espalda\" ni frena, ya vio cien, si le ponés \"por qué te sigue doliendo la espalda aunque entrenes\" se queda a escuchar",
       "Rama"
     ]
   },
   "2.3": {
     "asunto": "\"yo soy entrenador, no vendedor\"",
     "cuerpo": [
-      "{{nombre}}, cada vez que lograste que alguien haga una repetición más cuando ya no quería, vendiste,",
-      "lo hacés todos los días y nunca te dio vergüenza",
-      "La vergüenza aparece cuando hay plata en el medio, porque sentís que le estás sacando algo",
-      "Miralo al revés, el que se va sin que le ofrezcas nada se lleva el mismo problema con el que vino, y vos seguís en el trabajo fijo que querés largar",
-      "Ofrecer tu ayuda también es ayudar",
+      "{{nombre}}, vivís convenciendo gente de hacer una repetición más cuando ya no da más,",
+      "eso es vender, y nunca te dio vergüenza",
+      "Te agarra cuando hay que hablar de plata, ahí te achicás, bajás el precio o directamente no decís nada",
+      "Y esa persona se va con el mismo problema con el que vino, y vos al otro día volvés al trabajo fijo que querés largar",
+      "Acordate de eso la próxima vez que te dé cosa ofrecer lo tuyo",
       "Rama"
     ]
   },
   "2.4": {
     "asunto": "la verdad de por qué no arrancaste",
     "cuerpo": [
-      "{{nombre}}, hace casi tres semanas te mandé el plan, y si todavía no lo tocaste, eso te dice algo importante,",
-      "no te falta información, si fuera eso, con el plan alcanzaba, y con todos los cursos que hiciste también",
-      "Los que ves viviendo de lo que les gusta no esperaron a sentirse listos, arrancaron con lo que sabían",
-      "Sentirse listo viene después de empezar, igual que las ganas de entrenar",
+      "{{nombre}}, hace casi tres semanas te mandé el plan, si no lo abriste más todo bien, pasa un montón,",
+      "pero fijate que información ya tenés, el plan, los cursos, los videos guardados, y seguís en el mismo lugar",
+      "Los que ves que viven de esto también arrancaron sin sentirse listos, con videos que hoy les dan vergüenza",
+      "Es como el alumno que espera tener ganas para ir a entrenar, las ganas le vienen cuando ya está ahí",
       "Rama"
     ]
   },
   "3.1": {
     "asunto": "te fuiste justo antes de lo bueno",
     "cuerpo": [
-      "{{nombre}}, te faltan siete preguntas de un toque y te mando tu plan,",
+      "{{nombre}}, te quedaron siete preguntas, son de un toque, y te mando tu plan,",
       "[LINK_QUIZ]",
       "Rama"
     ]
@@ -124,10 +125,10 @@ module.exports = {
   "3.2": {
     "asunto": "no sabés cuánto vas a ganar el mes que viene",
     "cuerpo": [
-      "{{nombre}}, y mientras no lo sepas, eso no es un negocio, es suerte,",
-      "un mes te recomiendan y zafás, al otro no y la sufrís",
-      "El plan te muestra cómo conseguir asesorados online sin esperar a que alguien hable de vos",
-      "Es gratis y es un minuto, [LINK_QUIZ]",
+      "{{nombre}}, y así es imposible organizarse,",
+      "un mes te recomiendan y zafás, al otro no te escribe nadie",
+      "El plan te muestra cómo conseguir asesorados online sin estar esperando que alguien hable de vos",
+      "Es gratis y lleva un minuto, [LINK_QUIZ]",
       "Si no te interesa todo bien, no te escribo más por esto",
       "Rama"
     ]
@@ -135,7 +136,7 @@ module.exports = {
   "4.1": {
     "asunto": "casi agendás",
     "cuerpo": [
-      "{{nombre}}, te faltó lo último, elegir día y horario,",
+      "{{nombre}}, te quedó sin elegir el día y la hora,",
       "es un minuto, [LINK_LLAMADA]",
       "Rama"
     ]
@@ -144,10 +145,9 @@ module.exports = {
     "asunto": "\"otro más que me quiere vender\"",
     "cuerpo": [
       "{{nombre}}, si pensaste eso te entiendo,",
-      "capaz ya le pagaste a uno que te dio una plantilla, o quemaste plata en anuncios y te llegaron curiosos",
-      "Lo más probable es que nadie haya mirado tu caso antes de cobrarte, te dieron lo mismo que a todos",
-      "Vos no le das la misma rutina a dos alumnos distintos, con tu negocio pasa igual",
-      "Acá empezamos al revés, primero miramos lo tuyo, y si no te puedo ayudar te lo digo",
+      "capaz ya le pagaste a uno que te mandó una plantilla y desapareció, o pusiste plata en anuncios y te escribieron curiosos",
+      "Seguramente nadie miró tu caso antes de cobrarte, y vos sabés que a dos alumnos no les podés dar la misma rutina",
+      "Acá primero miramos lo tuyo, y si no te puedo ayudar te lo digo y listo",
       "[LINK_LLAMADA]",
       "Rama"
     ]
@@ -155,8 +155,8 @@ module.exports = {
   "4.3": {
     "asunto": "última vez que te escribo por esto",
     "cuerpo": [
-      "{{nombre}}, si no es el momento, todo bien,",
-      "si te frenó una duda, respondeme y la vemos",
+      "{{nombre}}, si no es el momento todo bien, en serio,",
+      "si fue por una duda, respondeme y la vemos",
       "Y si querés la llamada, es acá, [LINK_LLAMADA]",
       "Rama"
     ]
@@ -164,10 +164,10 @@ module.exports = {
   "5.1": {
     "asunto": "no agendes y desaparezcas",
     "cuerpo": [
-      "{{nombre}}, ya tenés tu llamada, el día, la hora y el link te llegan en otro mail,",
-      "hablamos de tu caso, dónde estás, qué te frena y cómo salís de ahí",
-      "Hasta ese día te voy a mandar varios mails cortos, leelos, te van a servir aunque no trabajemos juntos",
-      "Ahora hacé una sola cosa, aceptá la invitación en tu calendario",
+      "{{nombre}}, ya tenés tu llamada, en otro mail te llegan el día, la hora y el link,",
+      "vamos a hablar de lo tuyo, dónde estás hoy y qué te está trabando",
+      "Hasta ese día te voy a escribir bastante, son mails cortos, leelos aunque sea en el baño, te sirven igual si después no trabajamos juntos",
+      "Lo único que te pido ahora es que aceptes la invitación en tu calendario, así no se te pasa",
       "Rama",
       "PD: si no te llegó, fijate en spam o en promociones"
     ]
@@ -179,8 +179,8 @@ module.exports = {
       "cuánto ganás por mes",
       "cuántas horas por día trabajás",
       "cuántos asesorados online tenés",
-      "Ahora dividí lo que ganás por las horas que trabajás en el mes, eso es lo que vale tu hora hoy",
-      "Suele dar menos de lo que uno piensa, y explica por qué sumar horas no te cambia el mes",
+      "Ahora dividí lo que ganás por todas las horas que metiste en el mes, a eso te están pagando la hora",
+      "Puede que el número te caiga mal, mejor que te caiga mal ahora y no dentro de dos años",
       "Traelos a la llamada, arrancamos por ahí",
       "Rama"
     ]
@@ -188,22 +188,21 @@ module.exports = {
   "5.3": {
     "asunto": "te vendieron humo",
     "cuerpo": [
-      "{{nombre}}, pagaste, te dieron 80 horas de clases, un grupo con 300 personas y un \"metele que se puede\", y quedaste igual,",
-      "entonces pensás \"las mentorías no sirven\"",
-      "Es lo mismo que te dice un alumno cuando te cuenta que a él el gimnasio no le funciona",
-      "Y vos ya sabés lo que pasó, hacía una rutina copiada de internet y no lo miraba nadie",
-      "El gimnasio no falló, faltó alguien que mirara su caso, con lo tuyo pasó igual",
+      "{{nombre}}, pagaste, te dieron 80 horas de clases, te metieron en un grupo con 300 personas, \"metele que se puede\", y a los dos meses estabas igual,",
+      "es lógico que pienses que las mentorías no sirven",
+      "Ahora, cuando viene uno y te dice \"a mí el gimnasio no me funciona\", vos ya sabés, se bajó una rutina de internet y no lo corrigió nadie",
+      "Bueno, con vos hicieron eso, te dieron la rutina de internet",
       "Rama",
-      "PD: antes de pagarle a cualquiera, a mí también, preguntá quién va a mirar lo tuyo"
+      "PD: antes de pagarle a alguien, a mí también, preguntá quién va a mirar lo tuyo"
     ]
   },
   "5.4": {
     "asunto": "tu lista de planes te hace ver barato",
     "cuerpo": [
-      "{{nombre}}, imaginate que vas al médico con dolor de rodilla, te ofrece básico, premium o full, y te pide que elijas vos,",
-      "no volvés más",
-      "Eso le hacés a tu cliente cuando le mandás la lista de planes",
-      "Te escribió porque no sabe qué necesita, y le devolvés la decisión, entonces elige por lo único que entiende, el precio",
+      "{{nombre}}, te duele la rodilla, vas al médico, y en vez de revisarte te pasa una lista, básico, premium y full, elegí,",
+      "te vas y no volvés más",
+      "Tu cliente siente algo parecido cuando te pregunta cómo trabajás y le mandás el PDF con los tres planes",
+      "Te escribió porque no sabe qué necesita, entonces mira el precio y agarra el más barato",
       "Nahue estructuró su servicio y pudo cobrar más, mirá cómo lo cuenta",
       "[LINK_CASOS]",
       "Rama"
@@ -212,21 +211,21 @@ module.exports = {
   "5.5": {
     "asunto": "otro curso no te va a salvar",
     "cuerpo": [
-      "{{nombre}}, contá los cursos que hiciste en los últimos años, y al lado de cada uno poné cuántos clientes te trajo,",
-      "estudiar se siente como avanzar, y es más cómodo que mostrarte y decir tu precio",
-      "Por eso podés saber cada vez más y seguir vendiéndote igual que cualquiera",
+      "{{nombre}}, hacé la lista de los cursos que pagaste en los últimos años, y al lado poné cuántos clientes te trajo cada uno,",
+      "duele un poco",
+      "Anotarse en otro es cómodo, estás sentado, aprendés y nadie te dice que no, grabarte y decir tu precio ya es otra cosa",
       "No te falta saber, te falta saber demostrarlo en contenido, y que el que entra no se te vaya al segundo mes",
-      "Eso lo trabajamos con chats 1 a 1, llamadas 1 a 1 y clases cortas para ver y aplicar",
+      "En eso trabajamos, con chats 1 a 1, llamadas 1 a 1 y clases cortas para ver y aplicar",
       "Rama"
     ]
   },
   "5.6": {
     "asunto": "no te voy a prometer plata",
     "cuerpo": [
-      "{{nombre}}, cuando un colega promete \"10 kilos en un mes\", vos ya sabés que es humo,",
-      "conmigo usá el mismo filtro, si alguna vez te prometo un número, desconfiá",
-      "En la llamada vas a ver cuál es tu problema principal y qué va primero, trabajemos juntos o no",
-      "Vos poné la verdad, aunque los números no te gusten, igual que le pedís a un alumno el primer día",
+      "{{nombre}}, vos ves a uno que promete \"10 kilos en un mes\" y ya sabés que es humo,",
+      "hacé lo mismo conmigo, si en la llamada te prometo un número, cortame",
+      "Lo que sí te llevás es cuál es el problema más grande que tenés hoy y por dónde empezar, trabajemos juntos o no",
+      "Eso sí, contame la verdad aunque te dé vergüenza, no seas como el alumno que te jura que come bien",
       "Rama"
     ]
   },
@@ -234,20 +233,19 @@ module.exports = {
     "asunto": "no tenés tiempo, ese es el problema",
     "cuerpo": [
       "{{nombre}}, \"cuando afloje un poco arranco con lo online\",",
-      "no afloja nunca, y no es casualidad",
-      "Cada hora que le vendés al gimnasio, o al trabajo fijo, es una hora menos para salir de ahí",
-      "Vos creés que no arrancás porque no tenés tiempo, y es al revés, no tenés tiempo porque no arrancaste",
-      "No hace falta largar todo, se empieza soltando la hora que menos te deja",
+      "capaz lo venís diciendo hace un año, y no aflojó",
+      "Tampoco va a aflojar, porque cada hora que se te libera la llenás con otro alumno en el gimnasio, o te la come el trabajo fijo",
+      "No te digo que largues todo mañana, empezá por esa hora que te pagan poco y encima te queda lejos, esa la podés soltar",
       "Rama"
     ]
   },
   "5.8": {
     "asunto": "tu foto en cuero no vende",
     "cuerpo": [
-      "{{nombre}}, vos la subís para que vean que sabés,",
-      "tu cliente la mira y ve otra cosa, lo lejos que está él",
-      "Y el que se siente lejos no escribe, se va",
-      "Capaz lo que más orgullo te da mostrar es lo que lo está espantando",
+      "{{nombre}}, la foto sale bárbara y te la likean todos los que entrenan,",
+      "pero el que te tendría que contratar la ve tirado en el sillón, después de laburar todo el día, y piensa \"yo nunca voy a llegar a eso\"",
+      "Ni se le ocurre escribirte, sigue de largo",
+      "A ese hablale de cómo está hoy, o mostrale a alguien que arrancó como él",
       "Joaco primero encontró su nicho y después duplicó sus clientes, en ese orden",
       "[LINK_CASOS]",
       "Rama"
@@ -256,13 +254,13 @@ module.exports = {
   "5.9": {
     "asunto": "no lances ese programa de $47",
     "cuerpo": [
-      "{{nombre}}, seguro pensaste en alguna de estas tres,",
+      "{{nombre}}, seguro se te cruzó alguna de estas,",
       "lanzar algo de $47 o $97 \"porque es más fácil\"",
       "poner plata en anuncios para que lleguen solos",
       "hacer una certificación más",
-      "Parecen tres ideas distintas, pero las tres te salvan de lo mismo, hablar con una persona y decirle cuánto sale",
-      "Y esa charla es la que más te enseña, ahí escuchás por qué te compran y por qué no",
-      "Si hoy tenés ganas de hacer alguna, frená, lo vemos en la llamada",
+      "Con las tres te ahorrás sentarte a hablar con alguien y decirle cuánto sale",
+      "Te entiendo, es incómodo, pero en esas charlas te enterás de por qué te compran y por qué no",
+      "Si estabas por hacer alguna, aguantá hasta la llamada",
       "Rama"
     ]
   },
@@ -270,10 +268,9 @@ module.exports = {
     "asunto": "a los que no tienen plata los trajiste vos",
     "cuerpo": [
       "{{nombre}}, \"me encanta lo que hacés, pero ahora no puedo\",",
-      "el que te escribe eso casi siempre llegó por un video donde enseñabas algo gratis",
-      "Y el que viene por algo gratis busca más gratis, no te toca mala gente, la estás llamando",
-      "El que paga llega cuando un video cuenta su problema mejor de lo que él lo podría explicar",
-      "Cambiás lo que decís y cambia quién te escribe",
+      "fijate de dónde salió esa persona, casi siempre es de un video donde regalabas algo, la rutina, los 5 tips, el PDF",
+      "Vino por lo gratis y se lo llevó, no te hizo nada malo",
+      "El que paga no anda buscando tips, anda mal con algo hace rato, y te escribe cuando te escucha contar justo eso que le pasa",
       "Rama"
     ]
   },
@@ -281,21 +278,20 @@ module.exports = {
     "asunto": "ojalá se te vaya la mitad",
     "cuerpo": [
       "{{nombre}}, \"si subo el precio se me van todos, acá nadie paga caro\",",
-      "hacé la cuenta, si cobrás el doble y se te va la mitad, ganás lo mismo trabajando la mitad",
-      "O sea que lo que más miedo te da te deja igual de plata y con la tarde libre",
-      "Entonces el miedo no es a perder clientes, es a que te digan que no",
-      "Y un \"no\" a tu precio no es un \"no\" a vos, muchas veces es que no entendió qué le iba a cambiar",
+      "vamos a un caso bien malo, cobrás el doble y se te va la mitad, ganás la misma plata con la mitad de los alumnos",
+      "O sea, el desastre que te imaginás es cobrar lo mismo y tener la tarde libre",
+      "Lo que cuesta de verdad es decir el número en voz alta y que te digan que no, eso incomoda a cualquiera",
+      "Después de varias veces ya no te tiembla la voz",
       "Rama"
     ]
   },
   "5.12": {
     "asunto": "no es una mala racha",
     "cuerpo": [
-      "{{nombre}}, entra un asesorado y se va otro, un mes bueno y dos malos, y te decís \"ya va a repuntar\",",
-      "capaz el año pasado te dijiste lo mismo",
-      "Cuando algo pasa siempre deja de ser una racha, es cómo está armado",
-      "Y lo que ves en otros coaches tampoco es suerte, armaron algo que funciona también en el mes malo",
-      "Ellos saben de dónde va a venir el próximo cliente, vos lo estás esperando",
+      "{{nombre}}, entra un asesorado y se va otro, un mes zafás y los dos siguientes la remás, y te decís \"ya va a repuntar\",",
+      "capaz el año pasado también lo decías",
+      "Una mala racha dura un mes o dos, lo tuyo ya es la forma en que trabajás, dependés de que alguien te recomiende y no sabés cuándo va a pasar",
+      "Ese coach que ves siempre lleno también tiene semanas flojas, pero sabe qué hacer para que le escriban",
       "Rama"
     ]
   },
@@ -305,32 +301,30 @@ module.exports = {
       "{{nombre}}, lo que te quise decir en estos días, resumido:",
       "no siempre te falta vender más, sino retener a la gente más tiempo",
       "no te falta saber, te falta saber demostrarlo en contenido",
-      "no te falta tiempo, se lo vendés todo al gimnasio",
-      "no es el país, es lo que entienden de tu oferta",
-      "La que más te molestó leer es la más tuya, arrancamos por ahí",
+      "el tiempo lo tenés, se lo estás vendiendo todo al gimnasio",
+      "en Latam pagan, cuando entienden qué les estás vendiendo",
+      "Seguro una te molestó más que las otras, anotala y arrancamos por ahí",
       "Rama"
     ]
   },
   "5.14": {
     "asunto": "los entrenadores no están hechos para vender",
     "cuerpo": [
-      "{{nombre}}, eso te dijeron, o te lo dijiste vos después del último visto,",
-      "ahora acordate de la primera clase con un alumno nuevo",
-      "Le preguntaste qué le dolía, qué quería, qué había probado, y le dijiste qué necesitaba",
+      "{{nombre}}, te lo dijeron, o te lo dijiste vos cuando pasaste el precio y te clavaron el visto,",
+      "acordate de la primera clase con un alumno nuevo, le preguntaste qué le dolía, qué había probado, y después le dijiste \"mirá, vos necesitás esto\"",
       "Y te hizo caso",
-      "Eso era una venta, lo que odiás no es vender, es mandar un precio y rogar que contesten",
+      "Ahí ya le vendiste, lo que te sale mal es mandar el precio solo, por WhatsApp, y quedarte mirando si lo leyó",
       "Rama"
     ]
   },
   "5.15": {
     "asunto": "\"sí, pero mi caso es distinto\"",
     "cuerpo": [
-      "{{nombre}}, lo vas a pensar cuando veas estos videos, así que te lo digo antes,",
+      "{{nombre}}, lo vas a pensar apenas veas estos videos, así que te aviso antes,",
       "Juan Cruz pasó de la facultad a trabajar online",
       "Cris creció en vistas y ventas, y lanzó su mentoría",
       "Martín ordenó sus objetivos y empezó a vender más",
-      "Tres casos distintos entre sí, y ninguno es el tuyo, capaz ser distinto no era el problema",
-      "Mirá uno y fijate qué parte sí se parece",
+      "Entre ellos no se parecen en nada, y capaz ninguno se parece a vos, igual mirá uno, alguna parte te va a sonar",
       "[LINK_CASOS]",
       "Rama"
     ]
@@ -339,20 +333,19 @@ module.exports = {
     "asunto": "ni se te ocurra echarte atrás",
     "cuerpo": [
       "{{nombre}}, \"mejor lo dejo para cuando tenga más clientes\",",
-      "es como el que se quiere poner en forma antes de ir al gimnasio",
-      "A ese lo conocés, te lo dijo mil veces y nunca volvió",
-      "Vos ya sabés que el momento ideal no llega, se lo explicás a tus alumnos todo el tiempo",
-      "Esta vez el alumno sos vos",
+      "es el que te dice que primero baja unos kilos y después se anota en el gimnasio",
+      "Ya sabés cómo sigue, ni baja los kilos ni se anota",
+      "Si te agarró la duda es normal, vení igual, y si veo que no es para vos te lo digo de una",
       "Rama"
     ]
   },
   "5.17": {
     "asunto": "tu martes me lo dice todo",
     "cuerpo": [
-      "{{nombre}}, pensá en un martes tuyo, la hora a la que arrancás, las horas que pasás entrenando gente, la hora a la que volvés,",
+      "{{nombre}}, acordate del martes pasado, a qué hora sonó la alarma, cuántas horas estuviste parado entrenando gente, a qué hora cenaste,",
       "ahora pensá en el martes que te gustaría tener dentro de un año",
-      "Si no cambia nada, dentro de un año te toca el mismo martes que hoy, ese es el costo de esperar, y no se ve porque nadie te lo cobra",
-      "De eso vamos a hablar, no de algoritmos",
+      "Si seguís igual va a ser el mismo martes, con un año más de cansancio encima",
+      "De eso quiero que hablemos, el algoritmo lo dejamos para otro día",
       "Rama",
       "PD: si lo decidís con tu pareja o con un socio, contale hoy"
     ]
@@ -361,8 +354,8 @@ module.exports = {
     "asunto": "no me dejes esperando",
     "cuerpo": [
       "{{nombre}}, se viene tu llamada,",
-      "buscá un lugar tranquilo, tené tus tres números y entrá dos minutos antes",
-      "El link está en el mail de confirmación, y si no podés, reprogramá desde ahí",
+      "buscate un lugar tranquilo, tené a mano los tres números y entrá un par de minutos antes",
+      "El link está en el mail de confirmación, si se te complicó reprogramá desde ahí, pero no me dejes colgado",
       "Nos vemos",
       "Rama"
     ]
