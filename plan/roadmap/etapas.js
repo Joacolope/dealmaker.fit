@@ -202,7 +202,7 @@ window.ETAPAS = [
   },
 
   {
-    n: 3, slug: 'emprendedor', nombre: 'Con sistema', rango: '$3k – $5k / mes', c: '3000-5000',
+    n: 3, slug: 'emprendedor', nombre: 'Experto', rango: '$3k – $5k / mes', c: '3000-5000',
     funnelNota: 'El camino es el mismo. Lo medís de punta a punta, y recién cuando funciona le sumás anuncios.',
     corto: 'Ya tenés un negocio. Ahora te toca ordenarlo para que sea más estable y los clientes se queden más tiempo.',
     cita: '“Tengo un negocio online, ahora quiero que funcione mejor.”',
@@ -284,7 +284,7 @@ window.ETAPAS = [
   },
 
   {
-    n: 4, slug: 'empresario', nombre: 'Dueño de negocio', rango: '+$5k / mes', c: 'mas-5000',
+    n: 4, slug: 'empresario', nombre: 'Marca fitness', rango: '+$5k / mes', c: 'mas-5000',
     funnelNota: 'El camino es el mismo, pero ahora lo maneja un equipo y los anuncios lo hacen crecer.',
     corto: 'El negocio anda bien. Ahora falta que pueda crecer sin que todo pase por vos.',
     cita: '“El negocio funciona, pero si me voy una semana se frena todo.”',
