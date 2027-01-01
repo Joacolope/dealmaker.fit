@@ -45,8 +45,9 @@
   var bloques = function (arr) { return (arr || []).map(bloque); };
   // Ejemplo de publicación: la captura si hay imagen, si no el texto
   function post(e) {
-    return '<figure class="post' + (e.img ? ' post--img' : '') + '"><em>' + esc(e.f) + '</em>' +
-      (e.img ? '<img src="' + esc(e.img) + '" alt="' + esc(e.t) + '" loading="lazy">' : '<figcaption>' + esc(e.t) + '</figcaption>') + '</figure>';
+    var dentro = e.img ? '<img src="' + esc(e.img) + '" alt="' + esc(e.t) + '" loading="lazy">' : '<figcaption>' + esc(e.t) + (e.url ? ' <span aria-hidden="true">↗</span>' : '') + '</figcaption>';
+    if (e.url) dentro = '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + dentro + '</a>';
+    return '<figure class="post' + (e.img ? ' post--img' : '') + '"><em>' + esc(e.f) + '</em>' + dentro + '</figure>';
   }
 
   // ===== Láminas =====

@@ -396,8 +396,8 @@ window.CANALES = [
 window.CANALES_ROTULO = { hoy: 'Tu prioridad hoy', si: 'Usalo', comp: 'Complemento', no: 'Todavía no' };
 
 // El embudo de contenido (TOFU, MOFU, BOFU): va en el capítulo "Tu contenido", en todas las etapas.
-// ejemplos: { f: formato, t: texto del ejemplo, img: '/roadmap/ejemplos/archivo.webp' }. Con img se muestra la captura en vez del texto.
-// Hoy son ejemplos de muestra: se reemplazan por publicaciones reales de clientes.
+// ejemplos: { f: formato, t: texto del ejemplo, img: '/roadmap/ejemplos/archivo.webp', url: link a la publicación }. Con img se muestra la captura en vez del texto.
+// Los de TOFU son reels reales de un cliente. Los de MOFU y BOFU son de muestra: se reemplazan por publicaciones reales de clientes.
 window.EMBUDO = {
   intro: 'Un embudo es ancho arriba y angosto abajo. Arriba entra mucha gente que recién te conoce, y abajo llegan los pocos que están listos para pagarte. A cada parte le toca un contenido distinto.',
   siglas: 'TOFU, MOFU y BOFU son las siglas en inglés de arriba, medio y abajo del embudo (top, middle y bottom of funnel).',
@@ -407,7 +407,10 @@ window.EMBUDO = {
         'Mirá qué videos ya funcionaron en tu nicho, tomá la idea y contala con lo que vos sabés.',
         'Cerrá regalando algo a cambio de un comentario, una rutina o una guía.'],
       medida: 'Cuánta gente que no te seguía vio el reel, y cuántos comentaron.',
-      ejemplos: [{ f: 'Reel', t: '3 errores que te frenan si corrés y te duele la rodilla' }, { f: 'Reel', t: 'Nunca hagas hip thrust si querés mejorar tus glúteos' }] },
+      // Reels reales de un cliente. Falta el texto o la captura de cada uno: con img se muestra la captura.
+      ejemplos: [{ f: 'Reel', t: 'Ejemplo 1 de @juancruz_fitness', url: 'https://www.instagram.com/juancruz_fitness/reel/DbJkDpeB8cu/' },
+        { f: 'Reel', t: 'Ejemplo 2 de @juancruz_fitness', url: 'https://www.instagram.com/juancruz_fitness/reel/Dec4ppJPQTk/' },
+        { f: 'Reel', t: 'Ejemplo 3 de @juancruz_fitness', url: 'https://www.instagram.com/juancruz_fitness/reel/DZbH4jfODBW/' }] },
     { sigla: 'MOFU', lugar: 'Medio del embudo', meta: 'Que confíen en vos', quien: 'Gente que ya te sigue y te está mirando.', donde: 'Reels, historias y YouTube',
       que: ['Las frases que más te repiten por DM, en las llamadas y tus propios clientes. Agarrá una y mostrá por qué los está frenando.',
         'Cómo trabajás, paso a paso.',
