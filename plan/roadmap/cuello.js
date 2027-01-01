@@ -54,8 +54,13 @@
         p: [muchas
           ? 'Trabajás ' + (r.horas === 'mas-10' ? 'más de 10' : 'de 8 a 10') + ' horas por día en presencial. Para ganar más tendrías que sumar otra, y no hay de dónde sacarla.'
           : 'Cada cliente que sumás te pide más horas, y la semana que te tomás libre es una semana que no cobrás.',
-          'Esto no se arregla poniéndole más ganas, porque sale de lo que vendés. Mientras vendas clases o consultas sueltas, te van a pagar por el rato que estás ahí.'],
-        siSigue: 'Si lo dejás así, dentro de un año vas a estar ganando parecido y más cansado.' };
+          'Un ejemplo: das 8 clases por día a 8.000 pesos. Son 64.000 pesos por día, y para ganar más tendrías que meter otra clase.',
+          'En cambio, un asesorado online que te paga 100.000 pesos por mes no te ocupa un turno fijo. Con 10 sumás 1.000.000 por mes sin agregar una sola clase.'],
+        siSigue: 'Si lo dejás así, dentro de un año vas a estar ganando parecido y más cansado.',
+        como: { titulo: 'Cómo pasar de vender horas a vender un proceso',
+          pasos: ['Elegí un resultado que ya lográs con tus clientes de hoy.', 'Armá un proceso online para llegar a ese resultado, con su plan y su seguimiento.',
+            'Ponele precio al proceso completo.', 'Ofrecéselo primero a quien ya te conoce, y usá contenido e historias para que lleguen personas nuevas.'],
+          cierre: 'Cada asesorado online que sumás es plata que no depende de tu agenda. Cuando eso cubre lo que te deja un turno, ese turno lo podés soltar.' } };
     },
     'pasar-online': function (r) {
       var siSigue = 'Si lo dejás así, el online va a quedar para “cuando tenga tiempo”, y ese día no llega.';
@@ -86,9 +91,14 @@
       return {
         titulo: 'Todo pasa por vos, y por eso no crece.',
         p: ['Publicás, contestás, vendés, armás los planes y hacés el seguimiento. El día tiene las horas que tiene.',
+          'Un ejemplo: tenés 30 asesorados y cada uno te lleva una hora por semana entre plan, seguimiento y mensajes. Son 30 horas, y todavía falta publicar, contestar consultas y vender. Para sumar 10 más necesitarías 10 horas que no tenés.',
           n >= 3 ? 'Con lo que facturás ya podés empezar a soltar cosas. Lo que suele frenar es que está todo en tu cabeza, entonces explicarlo lleva más tiempo que hacerlo vos.'
             : 'Dan ganas de contratar a alguien ya mismo. Pero si hoy cada cosa la hacés distinta según el día, esa persona te va a preguntar todo igual, y encima le vas a pagar.'],
-        siSigue: 'Si lo dejás así, el negocio va a crecer hasta donde te alcance el día.' };
+        siSigue: 'Si lo dejás así, el negocio va a crecer hasta donde te alcance el día.',
+        como: { titulo: 'Cómo hacer que no dependa todo de vos',
+          pasos: ['Anotá durante una semana en qué se te van las horas.', 'Marcá lo que hacés igual con cada cliente.',
+            'Escribí eso paso a paso, o grabalo una vez en video.', 'Pasale primero lo más repetido a otra persona o a una herramienta.'],
+          cierre: 'Recién con eso escrito tiene sentido sumar a alguien. Vos te quedás con lo que solo vos podés hacer.' } };
     },
   };
 
