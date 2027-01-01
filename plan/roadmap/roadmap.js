@@ -51,16 +51,21 @@
   }
 
   // ===== Láminas =====
-  // { id, kicker, titulo, partes[] (se reparten en las láminas que hagan falta), tema: '' oscuro | 'papel' | 'acento' }  o  { id, fija: html, tema, clase }
-  var S = [], nCap = 0;
-  function lam(id, kicker, titulo, partes, tema) { S.push({ id: id, kicker: kicker, titulo: titulo, partes: partes, tema: tema || '' }); }
-  function fija(id, html, tema, clase) { S.push({ id: id, fija: html, tema: tema || '', clase: clase || '' }); }
-  function capitulo(id, titulo, sub) {
-    fija(id, '<p class="cap-num">' + dos(nCap++) + '</p><h2>' + esc(titulo) + '</h2>' + (sub ? '<p class="cap-sub">' + esc(sub) + '</p>' : ''), 'acento', 'lamina--cap');
+  // { id, kicker, titulo, partes[] (se reparten en las láminas que hagan falta), tema, color }  o  { id, fija: html, tema, clase, color }
+  // tema: '' fondo suave del color | 'papel' blanco | 'acento' fondo lleno del color | 'noche' negro
+  // color: rojo | azul | amarillo | negro. Cada capítulo tiene el suyo (COLOR), y una lámina puede pedir otro.
+  var D_ = window.DIBUJO, CICLO = ['azul', 'rojo', 'amarillo'], DE_ETAPA = [null, 'azul', 'amarillo', 'rojo', 'negro'];
+  var S = [], nCap = 0, COLOR = DE_ETAPA[n];
+  function lam(id, kicker, titulo, partes, tema, color) { S.push({ id: id, kicker: kicker, titulo: titulo, partes: partes, tema: tema || '', color: color || COLOR }); }
+  function fija(id, html, tema, clase, color) { S.push({ id: id, fija: html, tema: tema || '', clase: clase || '', color: color || COLOR }); }
+  // Tapa de capítulo: fondo lleno y un dibujo. despues = color de las láminas del capítulo, si no es el de la tapa
+  function capitulo(id, titulo, sub, color, dibujo, despues) {
+    fija(id, '<div class="arte">' + dibujo + '</div><div class="texto"><p class="cap-num">' + dos(nCap++) + '</p><h2>' + esc(titulo) + '</h2>' + (sub ? '<p class="cap-sub">' + esc(sub) + '</p>' : '') + '</div>', 'acento', 'lamina--cap', color);
+    COLOR = despues || color;
   }
 
   var rangoHoy = c && RANGO[c] ? 'Hoy facturás ' + RANGO[c] + ' por mes.' : hoy.rango;
-  fija('portada',
+  fija('portada', '<div class="arte">' + D_.mosaico() + '</div><div class="texto">' +
     '<p class="kicker">' + esc(window.RECURSO_NOMBRE) + ' · Etapa 0' + hoy.n + '</p>' +
     '<h1>' + (NOMBRE ? esc(NOMBRE) + ', tu etapa hoy: ' : 'Tu etapa hoy: ') + '<span>' + esc(hoy.nombre) + '</span></h1>' +
     '<p class="portada-rango">' + esc(rangoHoy) + '</p>' +
@@ -68,37 +73,37 @@
     '<p class="portada-en">' + (K ? 'Lo armamos con lo que nos contaste. Primero tu cuello de botella, después el plan para resolverlo.' : sigue
       ? 'Acá tenés qué trabajar hoy en la etapa ' + esc(hoy.nombre) + ' y cómo se ve la que sigue, ' + esc(sigue.nombre) + '.'
       : 'Acá tenés qué trabajar para que el negocio siga creciendo sin que todo pase por vos.') + '</p>' +
-    '<p class="baja" aria-hidden="true">Deslizá <span>↓</span></p>', '', 'lamina--portada');
+    '<p class="baja" aria-hidden="true">Deslizá <span>↓</span></p></div>', 'noche', 'lamina--portada');
 
   // Con respuestas, el plan abre así: tu cuello de botella es X, por qué te pasa, y el plan numerado para resolverlo
   if (K) {
     lam('cuello', 'Tu diagnóstico', '', [
-      '<div class="cuello-x"><p>' + (NOMBRE ? esc(NOMBRE) + ', tu cuello de botella es:' : 'Tu cuello de botella es:') + '</p><h2>' + esc(K.titulo) + '</h2></div>',
-      '<div class="contaste"><small>Sale de lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>']);
+      '<div class="cuello-x">' + D_.cuello() + '<p>' + (NOMBRE ? esc(NOMBRE) + ', tu cuello de botella es:' : 'Tu cuello de botella es:') + '</p><h2>' + esc(K.titulo) + '</h2></div>',
+      '<div class="contaste"><small>Sale de lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'], 'acento', 'rojo');
     lam('cuello-porque', 'Tu cuello de botella', 'Por qué te pasa', K.p.map(function (x) { return bloque({ p: x }); })
-      .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>', '<h3 class="sub">Cómo se suele notar</h3>', bloque({ lista: K.senales }), '<p class="bloque nota">' + esc(K.resuelto) + '</p>']), 'papel');
-    if (K.como) lam('cuello-como', 'Cómo hacerlo', K.como.titulo, [bloque({ preguntas: K.como.pasos }), bloque({ p: K.como.cierre })]);
+      .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>', '<h3 class="sub">Cómo se suele notar</h3>', bloque({ lista: K.senales }), '<p class="bloque nota">' + esc(K.resuelto) + '</p>']), 'papel', 'rojo');
+    if (K.como) lam('cuello-como', 'Cómo hacerlo', K.como.titulo, [bloque({ preguntas: K.como.pasos }), bloque({ p: K.como.cierre })], '', 'amarillo');
     lam('cuello-plan', 'Tu plan', 'Este plan es para que lo resuelvas', [
       '<p class="bloque">Con estos pasos, en este orden:</p>',
       '<ol class="preguntas plan">' + hoy.partes.map(function (p, i) {
         return '<li' + (i === K.parte ? ' class="empieza"' : '') + '><a href="#hoy-p' + i + '" data-ir="hoy-p' + i + '">' + esc(p.titulo) + '</a>' +
           (i === K.parte ? '<em>Empezá por acá</em><small>' + esc(K.porque) + '</small>' : '') + '</li>';
-      }).join('') + '</ol>']);
+      }).join('') + '</ol>'], '', 'azul');
   }
 
   lam('leer', 'Antes de empezar', 'Cómo usar este plan', [bloque({ lista: ['Leelo en orden, cada parte se apoya en la anterior.', 'Cada paso termina con “Cómo se mide”. Cuando lo cumplís, pasás al que sigue.',
-    'Guardá el link para volver cuando quieras.', 'Si te trabás en algo, escribinos por WhatsApp.'] })], K ? '' : 'papel');
+    'Guardá el link para volver cuando quieras.', 'Si te trabás en algo, escribinos por WhatsApp.'] })], 'papel', 'amarillo');
 
-  capitulo('cap-mercado', 'Por qué ahora', 'Primero los números, después el plan.');
+  capitulo('cap-mercado', 'Por qué ahora', 'Primero los números, después el plan.', 'azul', D_.barras());
   window.MERCADO.forEach(function (m, i) {
-    lam('mercado-' + i, m.kicker, '', ['<p class="dato"><b>' + esc(m.dato) + '</b> ' + esc(m.titulo) + '</p>', bloque({ p: m.p }), '<p class="bloque fuente">' + esc(m.fuente) + '</p>']);
+    lam('mercado-' + i, m.kicker, '', ['<p class="dato"><b>' + esc(m.dato) + '</b> ' + esc(m.titulo) + '</p>'].concat(m.barras ? [D_.comparar(m.barras)] : [], [bloque({ p: m.p }), '<p class="bloque fuente">' + esc(m.fuente) + '</p>']), '', i % 2 ? 'rojo' : 'azul');
   });
   lam('mercado-vos', 'Qué significa para vos', window.MERCADO_CIERRE.titulo, window.MERCADO_CIERRE.p.map(function (x) { return bloque({ p: x }); }), 'papel');
 
-  capitulo('cap-etapa', 'Tu etapa: ' + hoy.nombre, hoy.cita);
+  capitulo('cap-etapa', 'Tu etapa: ' + hoy.nombre, hoy.cita, DE_ETAPA[n], D_.escalera(n, DE_ETAPA[n]));
   lam('donde', 'Las 4 etapas', 'Dónde estás', ['<div class="mapa">' + ETAPAS.map(function (e) {
     var estado = e.n === hoy.n ? 'Estás acá' : (sigue && e.n === sigue.n ? 'La que sigue' : '');
-    return '<div class="mapa-fila' + (estado ? ' activa' : '') + (e.n === hoy.n ? ' hoy' : '') + '"><span class="mapa-n">0' + e.n + '</span><div><b>' + esc(e.nombre) +
+    return '<div class="mapa-fila' + (estado ? ' activa' : '') + (e.n === hoy.n ? ' hoy' : '') + '" data-color="' + DE_ETAPA[e.n] + '"><span class="mapa-n">' + e.n + '</span><div><b>' + esc(e.nombre) +
       '</b><small>' + esc(e.rango) + '</small><span>' + esc(e.corto) + '</span></div>' + (estado ? '<em>' + estado + '</em>' : '') + '</div>';
   }).join('') + '</div>',
     '<p class="bloque nota">' + (sigue ? 'Este plan es sobre esas dos: la tuya y la que sigue.' : 'Este plan es sobre la tuya, que es la última.') + '</p>']);
@@ -106,12 +111,12 @@
   comoYProblema(hoy, 'hoy');
 
   // ===== Tu contenido: el camino de Instagram y el embudo TOFU / MOFU / BOFU =====
-  capitulo('cap-contenido', 'Tu contenido', 'Qué publicar para que te conozcan, confíen y te escriban.');
+  capitulo('cap-contenido', 'Tu contenido', 'Qué publicar para que te conozcan, confíen y te escriban.', 'negro', D_.embudo(), 'amarillo');
   lam('canales', 'Los canales', 'Qué canal usar y para qué', window.CANALES.map(function (x, i) {
     var k = x.cuando[n - 1];
     // YouTube recién suma desde los $2k: en la etapa 2 con menos de eso, todavía no (igual que la lámina de YouTube)
     if (k === 'comp' && c !== '2000-3000') k = 'no';
-    return '<div class="canal canal--' + k + '"><span class="canal-n">' + (i + 1) + '</span><div><b>' + esc(x.canal) + '</b><em>' + esc(window.CANALES_ROTULO[k]) + '</em>' +
+    return '<div class="canal canal--' + k + '" data-color="' + CICLO[i % 3] + '"><span class="canal-n">' + (i + 1) + '</span><div><b>' + esc(x.canal) + '</b><em>' + esc(window.CANALES_ROTULO[k]) + '</em>' +
       '<span>' + esc(x.para) + '</span><small>' + esc(x.prioridad) + ' ' + esc(x.nota) + '</small></div></div>';
   }));
   var F = window.FUNNEL;
@@ -122,21 +127,23 @@
       return '<div class="emb emb--' + (i + 1) + '"><p class="emb-cab"><b>' + esc(v.sigla) + '</b> ' + esc(v.meta) + '<small>' + esc(v.donde) + '</small></p>' +
         '<div class="emb-ej">' + v.ejemplos.map(post).join('') + '</div></div>';
     }).join('') + '</div>', '<p class="emb-pie">' + esc(EMB.clientes) + '</p>'], 'papel');
+  // Un color por parte del embudo, el mismo en el dibujo, en su lámina y en la semana de historias
+  var EMB_COLOR = ['azul', 'amarillo', 'rojo'];
   EMB.niveles.forEach(function (v, i) {
     lam('nivel-' + (i + 1), v.sigla + ' · ' + v.lugar, v.meta, [
       '<dl class="ficha"><dt>A quién le hablás</dt><dd>' + esc(v.quien) + '</dd><dt>Dónde</dt><dd>' + esc(v.donde) + '</dd></dl>',
       '<h3 class="sub">Qué publicar</h3>', bloque({ lista: v.que }),
       '<h3 class="sub">Ejemplos de clientes nuestros</h3>', '<div class="posts">' + v.ejemplos.map(post).join('') + '</div>',
-      bloque({ medida: v.medida })]);
+      bloque({ medida: v.medida })], i % 2 ? 'papel' : '', EMB_COLOR[i]);
   });
   lam('reels', 'Reels', 'Cómo se arma un reel', [bloque({ p: EMB.reels.p }), bloque({ preguntas: EMB.reels.pasos }), '<p class="bloque nota">' + esc(EMB.reels.nota) + '</p>', bloque({ medida: EMB.reels.medida })], 'papel');
   lam('historias', 'Historias', 'Una semana de historias', [bloque({ p: EMB.historias.p }),
-    '<div class="semana">' + EMB.historias.semana.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span><em>' + esc(d[2]) + '</em></div>'; }).join('') + '</div>',
+    '<div class="semana">' + EMB.historias.semana.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span><em data-n="' + esc(String(d[2]).split(/\W/)[0].toLowerCase()) + '">' + esc(d[2]) + '</em></div>'; }).join('') + '</div>',
     bloque({ lista: EMB.historias.reglas }), bloque({ medida: EMB.historias.medida })]);
   lam('mezcla', 'Tu mezcla', 'Cuánto de cada uno', [bloque({ p: EMB.mezcla.p }),
     '<div class="dimensiones">' + EMB.mezcla.casos.map(function (d, i) {
       var tuyo = K && K.mezcla === i;
-      return '<div' + (tuyo ? ' class="tuyo"' : '') + '><b>' + esc(d[0]) + (tuyo ? '<em>Tu caso</em>' : '') + '</b><span>' + esc(d[1]) + '</span></div>';
+      return '<div' + (tuyo ? ' class="tuyo"' : '') + '><b>' + esc(d[0]) + (tuyo ? ' <em>Tu caso</em>' : '') + '</b><span>' + esc(d[1]) + '</span></div>';
     }).join('') + '</div>',
     '<p class="bloque nota">' + esc(EMB.mezcla.nota) + '</p>'], 'papel');
   // YouTube: desde los $2k por mes. En la etapa 1 todavía no va.
@@ -144,27 +151,28 @@
     var ya = n > 2 || c === '2000-3000';
     var Y = EMB.youtube;
     lam('youtube', 'YouTube · desde los $2k por mes', n > 2 ? 'Ya te toca sumar videos largos' : ya ? 'Ya podés sumar videos largos, como complemento' : 'Cuando pases los $2k, sumá videos largos',
-      [bloque({ p: Y.p }), '<h3 class="sub">Para qué es ideal</h3>', bloque({ lista: Y.ideal }), '<h3 class="sub">Qué grabar</h3>', bloque({ lista: Y.que }), '<p class="bloque nota">' + esc(Y.nota) + '</p>', bloque({ medida: Y.medida })]);
+      [bloque({ p: Y.p }), '<h3 class="sub">Para qué es ideal</h3>', bloque({ lista: Y.ideal }), '<h3 class="sub">Qué grabar</h3>', bloque({ lista: Y.que }), '<p class="bloque nota">' + esc(Y.nota) + '</p>', bloque({ medida: Y.medida })], '', 'rojo');
   }
 
   lam('anuncios', 'Anuncios · desde la etapa 3', n > 2 ? 'Anuncios, para escalar lo que ya te funciona' : 'Anuncios, todavía no',
-    ['<ol class="preguntas">' + EMB.anuncios.pasos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>']);
+    ['<ol class="preguntas">' + EMB.anuncios.pasos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'], 'papel', 'azul');
 
-  capitulo('cap-trabajar', 'Qué trabajar', 'Paso por paso, en este orden.');
+  capitulo('cap-trabajar', 'Qué trabajar', 'Paso por paso, en este orden.', 'azul', D_.bloques(hoy.partes.length, K ? K.parte : -1));
   partesDe(hoy, 'hoy');
   // Estrategias de DM: solo en las etapas 1 y 2
   if (n <= 2) {
-    window.DM.forEach(function (d, i) { lam('dm' + i, 'Estrategias de DM', d.titulo, bloques(d.bloques), i % 2 ? 'papel' : ''); });
+    window.DM.forEach(function (d, i) { lam('dm' + i, 'Estrategias de DM', d.titulo, bloques(d.bloques), i % 2 ? 'papel' : '', CICLO[i % 3]); });
   }
   trampasYSenal(hoy, 'hoy');
 
   if (sigue) {
-    capitulo('cap-sigue', 'La que sigue: ' + sigue.nombre, sigue.cita);
+    capitulo('cap-sigue', 'La que sigue: ' + sigue.nombre, sigue.cita, DE_ETAPA[n + 1], D_.escalera(n + 1, DE_ETAPA[n + 1]));
     comoYProblema(sigue, 'sigue');
     lam('sigue-trabajo', 'La que sigue · 0' + sigue.n, 'Qué se trabaja ahí', [bloque({ preguntas: sigue.partes.map(function (p) { return p.titulo; }) }),
       '<p class="bloque nota">Cuando llegues, cada uno de estos pasos va a tener su detalle, igual que los tuyos de hoy.</p>']);
   }
 
+  COLOR = 'amarillo';
   lam('resumen', 'Resumen', 'No necesitás hacer todo al mismo tiempo', [
     '<p class="bloque">Con resolver lo que te toca en esta etapa ya avanzás.</p>',
     '<div class="principio"><span>' + esc(hoy.principio[0]) + '</span><b>' + esc(hoy.principio[1]) + '</b></div>',
@@ -172,13 +180,13 @@
     sigue ? '<p class="bloque">Y cuando llegues a la etapa ' + esc(sigue.nombre) + ': ' + esc(sigue.principio[1].toLowerCase()) + '</p>' : '<p class="bloque">Es la última etapa, así que ahora te toca sostenerla y crecer sin que se te desordene todo.</p>']);
   lam('estancan', 'Resumen', 'Por qué muchos se estancan', ['<p class="bloque">Porque se saltean pasos. Quieren:</p>',
     '<div class="lineas">' + window.ESTANCAN.lineas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>',
-    '<p class="grande"><span>' + esc(window.ESTANCAN.frase) + '</span></p>'], 'papel');
+    '<p class="grande"><span>' + esc(window.ESTANCAN.frase) + '</span></p>'], 'papel', 'rojo');
 
   if (sigue) {
     var D = window.DESTINO;
     lam('destino', 'El destino', D.titulo, ['<p class="bloque">' + esc(D.p) + '</p>',
       '<div class="pildoras">' + D.pildoras.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>',
-      '<div class="lineas">' + D.sin.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>']);
+      '<div class="lineas">' + D.sin.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'], '', 'azul');
   } else {
     var V = window.VEHICULO;
     lam('dealmaker', 'DealMaker FIT', 'De dar clases y consultas a tener tu propio negocio', ['<p class="bloque">' + esc(V.p) + '</p>',
@@ -193,7 +201,7 @@
     '<div class="lineas">' + C.lineas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
     '<p class="bloque">Ese es el trabajo dentro de DealMaker FIT.</p>' +
     '<div class="cierre-pasos">' + C.pasos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-    '<a class="boton" href="' + esc(window.AGENDA) + '">Agendar mi sesión →</a><p class="cierre-remate">Es un clic. Sin vueltas.</p>', 'papel', 'lamina--cierre');
+    '<a class="boton" href="' + esc(window.AGENDA) + '">Agendar mi sesión →</a><p class="cierre-remate">Es un clic. Sin vueltas.</p>', 'noche', 'lamina--cierre', 'amarillo');
 
   function comoYProblema(e, cual) {
     var k = (cual === 'hoy' ? 'Tu etapa' : 'La que sigue') + ' · 0' + e.n;
@@ -204,7 +212,7 @@
   function partesDe(e, cual) {
     var k = cual === 'hoy' ? 'Qué trabajar' : 'La que sigue · qué se trabaja';
     e.partes.forEach(function (p, i) {
-      lam(cual + '-p' + i, k + ' · 0' + (i + 1) + (K && cual === 'hoy' && i === K.parte ? ' · Empezá por acá' : ''), p.titulo, bloques(p.bloques), i % 2 ? 'papel' : '');
+      lam(cual + '-p' + i, k + ' · 0' + (i + 1) + (K && cual === 'hoy' && i === K.parte ? ' · Empezá por acá' : ''), p.titulo, bloques(p.bloques), i % 2 ? 'papel' : '', CICLO[i % 3]);
     });
     (e.extra || []).forEach(function (x, i) { lam(cual + '-x' + i, 'Etapa 0' + e.n, x.titulo, bloques(x.bloques)); });
   }
@@ -213,9 +221,9 @@
     lam(cual + '-trampa', k, e.trampas.length > 1 ? 'Las trampas de esta etapa' : 'La trampa de esta etapa', e.trampas.map(function (t) {
       return '<div class="bloque--trampa"><small>Trampa</small><b>' + esc(t.titulo) + '</b>' + bloques(t.bloques).join('') +
         (t.frase ? '<p class="trampa-frase">' + esc(t.frase) + '</p>' : '') + '</div>';
-    }), 'papel');
+    }), 'papel', 'rojo');
     lam(cual + '-senal', k, 'Señal de avance', bloques(e.senal)
-      .concat(e.siguiente.length ? ['<h3 class="sub">Para pasar a la siguiente etapa</h3>'].concat(bloques(e.siguiente)) : []));
+      .concat(e.siguiente.length ? ['<h3 class="sub">Para pasar a la siguiente etapa</h3>'].concat(bloques(e.siguiente)) : []), '', 'azul');
   }
 
   // ===== Armado: cada sección ocupa las láminas que necesite para que cada una entre en la pantalla =====
@@ -229,6 +237,7 @@
     var l = document.createElement('section');
     l.className = 'lamina' + (sec.tema ? ' lamina--' + sec.tema : '') + (sec.clase ? ' ' + sec.clase : '');
     l.setAttribute('data-sec', sec.id);
+    if (sec.color) l.setAttribute('data-color', sec.color);
     if (!cont) l.id = sec.id;
     l.innerHTML = '<div class="cuerpo"></div><div class="lam-pie"><span>' + esc(pie) + '</span><span class="pag"></span></div>';
     visor.appendChild(l);
@@ -282,7 +291,8 @@
       var i = [].indexOf.call(laminas, l);
       if (cuenta) cuenta.textContent = (i + 1) + ' / ' + laminas.length;
       if (avance) avance.style.width = ((i + 1) / laminas.length * 100) + '%';
-      document.body.setAttribute('data-tema', /lamina--(papel|acento)/.test(l.className) ? RegExp.$1 : 'oscuro');
+      var col = l.getAttribute('data-color');
+      document.body.setAttribute('data-tema', /--noche/.test(l.className) || (/--acento/.test(l.className) && col !== 'amarillo') ? 'oscuro' : 'claro');
       document.body.classList.toggle('sin-agendar', i === 0 || l.getAttribute('data-sec') === 'cierre');
     };
     marcar(laminas[0]);
