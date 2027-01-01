@@ -397,8 +397,9 @@ window.CANALES_ROTULO = { hoy: 'Tu prioridad hoy', si: 'Usalo', comp: 'Complemen
 
 // El embudo de contenido (TOFU, MOFU, BOFU): va en el capítulo "Tu contenido", en todas las etapas.
 // ejemplos: { f: formato, t: texto del ejemplo, img: '/roadmap/ejemplos/archivo.webp', url: link a la publicación }. Con img se muestra la captura en vez del texto.
-// Los de TOFU son reels reales de un cliente. Los de MOFU y BOFU son de muestra: se reemplazan por publicaciones reales de clientes.
+// Son publicaciones reales de clientes. Falta el texto o la captura de cada una.
 window.EMBUDO = {
+  clientes: 'Todos los ejemplos son de clientes nuestros.',
   intro: 'Un embudo es ancho arriba y angosto abajo. Arriba entra mucha gente que recién te conoce, y abajo llegan los pocos que están listos para pagarte. A cada parte le toca un contenido distinto.',
   siglas: 'TOFU, MOFU y BOFU son las siglas en inglés de arriba, medio y abajo del embudo (top, middle y bottom of funnel).',
   niveles: [
@@ -407,22 +408,25 @@ window.EMBUDO = {
         'Mirá qué videos ya funcionaron en tu nicho, tomá la idea y contala con lo que vos sabés.',
         'Cerrá regalando algo a cambio de un comentario, una rutina o una guía.'],
       medida: 'Cuánta gente que no te seguía vio el reel, y cuántos comentaron.',
-      // Reels reales de un cliente. Falta el texto o la captura de cada uno: con img se muestra la captura.
       ejemplos: [{ f: 'Reel', t: 'Ejemplo 1 de @juancruz_fitness', url: 'https://www.instagram.com/juancruz_fitness/reel/DbJkDpeB8cu/' },
         { f: 'Reel', t: 'Ejemplo 2 de @juancruz_fitness', url: 'https://www.instagram.com/juancruz_fitness/reel/Dec4ppJPQTk/' },
         { f: 'Reel', t: 'Ejemplo 3 de @juancruz_fitness', url: 'https://www.instagram.com/juancruz_fitness/reel/DZbH4jfODBW/' }] },
-    { sigla: 'MOFU', lugar: 'Medio del embudo', meta: 'Que confíen en vos', quien: 'Gente que ya te sigue y te está mirando.', donde: 'Reels, historias y YouTube',
+    { sigla: 'MOFU', lugar: 'Medio del embudo', meta: 'Que confíen en vos', quien: 'Gente que ya te sigue y te está mirando.', donde: 'Reels, publicaciones, historias y YouTube',
       que: ['Las frases que más te repiten por DM, en las llamadas y tus propios clientes. Agarrá una y mostrá por qué los está frenando.',
         'Cómo trabajás, paso a paso.',
         'Casos y resultados de tus asesorados.'],
       medida: 'Cuántos te responden las historias, y cuántos DMs te llegan de gente que ya te seguía.',
-      ejemplos: [{ f: 'Reel', t: 'Entrenar más días no te va a hacer bajar más rápido' }, { f: 'YouTube', t: 'Mi rutina de piernas completa, explicada' }] },
-    { sigla: 'BOFU', lugar: 'Abajo del embudo', meta: 'Que te escriban', quien: 'Gente que ya confía y está decidiendo.', donde: 'Historias y DM',
+      ejemplos: [{ f: 'Reel', t: 'Ejemplo 1 de @juancruz_fitness', url: 'https://www.instagram.com/juancruz_fitness/reel/DV4AZMIDjaQ/' },
+        { f: 'Reel', t: 'Ejemplo 2 de @rex_coach', url: 'https://www.instagram.com/rex_coach/reel/DeIkH9XROWL/' },
+        { f: 'Publicación', t: 'Ejemplo 3', url: 'https://www.instagram.com/p/DVHaHkukq8e/' },
+        { f: 'Publicación', t: 'Ejemplo 4', url: 'https://www.instagram.com/p/Ddm6GVwgcak/' }] },
+    { sigla: 'BOFU', lugar: 'Abajo del embudo', meta: 'Que te escriban', quien: 'Gente que ya confía y está decidiendo.', donde: 'Historias, DM y algún reel',
       que: ['Un regalo a cambio de una palabra. La persona responde y ya tenés la charla abierta.',
         'Resultados de asesorados, con la captura.',
         'Una o dos veces por mes, una invitación directa a trabajar con vos.'],
       medida: 'Cuántos te responden, y cuántas de esas charlas terminan en llamada.',
-      ejemplos: [{ f: 'Historia', t: 'Respondé “RUTINA” y te la mando' }, { f: 'Historia', t: 'El resultado de un asesorado, con su captura' }] },
+      ejemplos: [{ f: 'Reel', t: 'Ejemplo 1 de @rex_coach', url: 'https://www.instagram.com/rex_coach/reel/DVuQcd-kbSj/' },
+        { f: 'Publicación', t: 'Ejemplo 2', url: 'https://www.instagram.com/p/DaI_K6tRzOU/' }] },
   ],
   reels: {
     p: 'El reel tiene dos trabajos: traerte gente nueva y hacer que confíe. La venta pasa después, en las historias y en el DM, porque el que te conoció hace un minuto todavía no está para agendar.',
@@ -445,10 +449,15 @@ window.EMBUDO = {
     nota: 'La parte de abajo (BOFU) va siempre en las historias.',
   },
   youtube: {
-    p: 'En YouTube la gente te busca. Un video largo te sigue trayendo personas meses después de subirlo, y el que te miró 15 minutos llega a la charla confiando en vos. Por eso sirve arriba y en el medio del embudo.',
+    p: 'En YouTube la gente te busca. Es muy bueno para ganar autoridad y para que te encuentren a largo plazo: un video largo te sigue trayendo personas meses después de subirlo, y el que te miró 15 minutos llega a la charla confiando en vos. Por eso sirve arriba y en el medio del embudo.',
+    ideal: ['Tutoriales más profundos.', 'Casos completos de asesorados.', 'Tu filosofía y tu método.'],
     que: ['Tu rutina, explicada ejercicio por ejercicio.', 'Un entrenamiento completo, de principio a fin.', 'Cómo armás el plan de un asesorado.', 'Las dudas que más te repiten por DM.'],
     nota: 'De cada video largo salen varios reels y Shorts: cortás las mejores partes y las subís.',
     medida: 'Un video largo cada una o dos semanas, y cuántos de los que te escriben te conocieron por YouTube.',
+  },
+  anuncios: {
+    pasos: ['No empieces con anuncios.', 'Primero armá un sistema orgánico que convierta.', 'Después usá como anuncios los reels y carruseles que mejor te funcionaron.',
+      'Los anuncios más naturales, estilo UGC, rinden mejor que los muy producidos.'],
   },
 };
 

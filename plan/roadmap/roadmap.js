@@ -45,7 +45,7 @@
   var bloques = function (arr) { return (arr || []).map(bloque); };
   // Ejemplo de publicación: la captura si hay imagen, si no el texto
   function post(e) {
-    var dentro = e.img ? '<img src="' + esc(e.img) + '" alt="' + esc(e.t) + '" loading="lazy">' : '<figcaption>' + esc(e.t) + (e.url ? ' <span aria-hidden="true">↗</span>' : '') + '</figcaption>';
+    var dentro = e.img ? '<img src="' + esc(e.img) + '" alt="' + esc(e.t) + '" loading="lazy">' : '<figcaption>' + esc(e.t) + (e.url ? '\u00a0<span aria-hidden="true">↗</span>' : '') + '</figcaption>';
     if (e.url) dentro = '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + dentro + '</a>';
     return '<figure class="post' + (e.img ? ' post--img' : '') + '"><em>' + esc(e.f) + '</em>' + dentro + '</figure>';
   }
@@ -109,6 +109,8 @@
   capitulo('cap-contenido', 'Tu contenido', 'Qué publicar para que te conozcan, confíen y te escriban.');
   lam('canales', 'Los canales', 'Qué canal usar y para qué', window.CANALES.map(function (x, i) {
     var k = x.cuando[n - 1];
+    // YouTube recién suma desde los $2k: en la etapa 2 con menos de eso, todavía no (igual que la lámina de YouTube)
+    if (k === 'comp' && c !== '2000-3000') k = 'no';
     return '<div class="canal canal--' + k + '"><span class="canal-n">' + (i + 1) + '</span><div><b>' + esc(x.canal) + '</b><em>' + esc(window.CANALES_ROTULO[k]) + '</em>' +
       '<span>' + esc(x.para) + '</span><small>' + esc(x.prioridad) + ' ' + esc(x.nota) + '</small></div></div>';
   }));
@@ -119,12 +121,12 @@
     '<div class="embudo" role="img" aria-label="Embudo de contenido: arriba TOFU, en el medio MOFU y abajo BOFU">' + EMB.niveles.map(function (v, i) {
       return '<div class="emb emb--' + (i + 1) + '"><p class="emb-cab"><b>' + esc(v.sigla) + '</b> ' + esc(v.meta) + '<small>' + esc(v.donde) + '</small></p>' +
         '<div class="emb-ej">' + v.ejemplos.map(post).join('') + '</div></div>';
-    }).join('') + '</div>'], 'papel');
+    }).join('') + '</div>', '<p class="emb-pie">' + esc(EMB.clientes) + '</p>'], 'papel');
   EMB.niveles.forEach(function (v, i) {
     lam('nivel-' + (i + 1), v.sigla + ' · ' + v.lugar, v.meta, [
       '<dl class="ficha"><dt>A quién le hablás</dt><dd>' + esc(v.quien) + '</dd><dt>Dónde</dt><dd>' + esc(v.donde) + '</dd></dl>',
       '<h3 class="sub">Qué publicar</h3>', bloque({ lista: v.que }),
-      '<h3 class="sub">Ejemplos</h3>', '<div class="posts">' + v.ejemplos.map(post).join('') + '</div>',
+      '<h3 class="sub">Ejemplos de clientes nuestros</h3>', '<div class="posts">' + v.ejemplos.map(post).join('') + '</div>',
       bloque({ medida: v.medida })]);
   });
   lam('reels', 'Reels', 'Cómo se arma un reel', [bloque({ p: EMB.reels.p }), bloque({ preguntas: EMB.reels.pasos }), '<p class="bloque nota">' + esc(EMB.reels.nota) + '</p>', bloque({ medida: EMB.reels.medida })], 'papel');
@@ -142,8 +144,11 @@
     var ya = n > 2 || c === '2000-3000';
     var Y = EMB.youtube;
     lam('youtube', 'YouTube · desde los $2k por mes', n > 2 ? 'Ya te toca sumar videos largos' : ya ? 'Ya podés sumar videos largos, como complemento' : 'Cuando pases los $2k, sumá videos largos',
-      [bloque({ p: Y.p }), '<h3 class="sub">Qué grabar</h3>', bloque({ lista: Y.que }), '<p class="bloque nota">' + esc(Y.nota) + '</p>', bloque({ medida: Y.medida })]);
+      [bloque({ p: Y.p }), '<h3 class="sub">Para qué es ideal</h3>', bloque({ lista: Y.ideal }), '<h3 class="sub">Qué grabar</h3>', bloque({ lista: Y.que }), '<p class="bloque nota">' + esc(Y.nota) + '</p>', bloque({ medida: Y.medida })]);
   }
+
+  lam('anuncios', 'Anuncios · desde la etapa 3', n > 2 ? 'Anuncios, para escalar lo que ya te funciona' : 'Anuncios, todavía no',
+    ['<ol class="preguntas">' + EMB.anuncios.pasos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>']);
 
   capitulo('cap-trabajar', 'Qué trabajar', 'Paso por paso, en este orden.');
   partesDe(hoy, 'hoy');

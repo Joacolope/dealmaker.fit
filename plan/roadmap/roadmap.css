@@ -208,6 +208,7 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 .emb-cab { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
 .emb-cab b { font-size: 18px; font-weight: 800; letter-spacing: .02em; margin-right: 2px; }
 .emb-cab small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+.emb-pie { margin: 0; text-align: center; font-size: 14px; font-weight: 600; }
 .emb-ej { margin-top: 5px; display: grid; gap: 4px; }
 .post { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--caja); display: grid; gap: 2px; text-align: left; }
 .post em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; opacity: .65; }
@@ -229,6 +230,9 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 .semana b { font-size: 13.5px; }
 .semana span { font-size: 14.5px; line-height: 1.3; }
 .semana em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--linea); color: var(--sec); }
+
+/* En el celular el dibujo muestra hasta dos ejemplos por parte: están todos en la lámina de cada una */
+@media (max-width: 899px) { .emb .post:nth-child(n+3) { display: none; } }
 
 /* ===== Compu ===== */
 @media (min-width: 900px) {
@@ -254,7 +258,7 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
   .emb .post { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 6px; }
   .emb-cab { font-size: 16px; }
   .emb-cab b { font-size: 22px; }
-  .emb .post figcaption { font-size: 14px; }
+  .emb .post figcaption { font-size: 13px; }
   .emb-ej { grid-template-columns: 1fr 1fr; }
   .posts { grid-template-columns: 1fr 1fr; }
   .agendar span { font-size: 15px; }
