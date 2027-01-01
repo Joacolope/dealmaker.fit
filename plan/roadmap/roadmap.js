@@ -57,19 +57,25 @@
     '<h1>Tu etapa hoy: <span>' + esc(hoy.nombre) + '</span></h1>' +
     '<p class="portada-rango">' + esc(rangoHoy) + '</p>' +
     '<p class="portada-corto">' + esc(hoy.corto) + '</p>' +
-    '<p class="portada-en">' + (K ? 'Lo armamos con lo que nos contaste. En la próxima lámina está lo que más te está frenando hoy.' : sigue
+    '<p class="portada-en">' + (K ? 'Lo armamos con lo que nos contaste. Primero tu cuello de botella, después el plan para resolverlo.' : sigue
       ? 'Acá tenés qué trabajar hoy en la etapa ' + esc(hoy.nombre) + ' y cómo se ve la que sigue, ' + esc(sigue.nombre) + '.'
       : 'Acá tenés qué trabajar para que el negocio siga creciendo sin que todo pase por vos.') + '</p>' +
     '<p class="baja" aria-hidden="true">Deslizá <span>↓</span></p>', '', 'lamina--portada');
 
+  // Con respuestas, el plan abre así: tu cuello de botella es X, por qué te pasa, y el plan numerado para resolverlo
   if (K) {
-    lam('cuello', 'Tu cuello de botella', K.titulo,
-      ['<div class="contaste"><small>Lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>']
-        .concat(K.p.map(function (x) { return bloque({ p: x }); }))
-        .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>']));
-    lam('empezar', 'Por dónde empezar', hoy.partes[K.parte].titulo,
-      [bloque({ p: K.porque }), '<p class="bloque"><a class="boton boton--chico" href="#hoy-p' + K.parte + '" data-ir="hoy-p' + K.parte + '">Ir a ese paso →</a></p>',
-        '<p class="bloque nota">O seguí leyendo en orden, que llegás igual.</p>'], 'papel');
+    lam('cuello', 'Tu diagnóstico', '', [
+      '<div class="cuello-x"><p>Tu cuello de botella es:</p><h2>' + esc(K.titulo) + '</h2></div>',
+      '<div class="contaste"><small>Sale de lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>']);
+    lam('cuello-porque', 'Tu cuello de botella', 'Por qué te pasa', K.p.map(function (x) { return bloque({ p: x }); })
+      .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>', '<h3 class="sub">Cómo se suele notar</h3>', bloque({ lista: K.senales }), '<p class="bloque nota">' + esc(K.resuelto) + '</p>']), 'papel');
+    if (K.como) lam('cuello-como', 'Cómo hacerlo', K.como.titulo, [bloque({ preguntas: K.como.pasos }), bloque({ p: K.como.cierre })]);
+    lam('cuello-plan', 'Tu plan', 'Este plan es para que lo resuelvas', [
+      '<p class="bloque">Con estos pasos, en este orden:</p>',
+      '<ol class="preguntas plan">' + hoy.partes.map(function (p, i) {
+        return '<li' + (i === K.parte ? ' class="empieza"' : '') + '><a href="#hoy-p' + i + '" data-ir="hoy-p' + i + '">' + esc(p.titulo) + '</a>' +
+          (i === K.parte ? '<em>Empezá por acá</em><small>' + esc(K.porque) + '</small>' : '') + '</li>';
+      }).join('') + '</ol>']);
   }
 
   lam('leer', 'Antes de empezar', 'Cómo usar este plan', [bloque({ lista: ['Leelo en orden, cada parte se apoya en la anterior.', 'Cada paso termina con “Cómo se mide”. Cuando lo cumplís, pasás al que sigue.',

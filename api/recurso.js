@@ -49,10 +49,10 @@ const FACTURACION = {
 const BOTTLENECK = {
   consultas: 'No me llegan consultas',
   'no-compran': 'Me escriben pero no me compran',
-  horas: 'Cambio horas por plata y no puedo crecer',
+  horas: 'Trabajo por hora',
   'pasar-online': 'No sé cómo pasar del presencial al online',
-  precio: 'No sé cuánto cobrar ni cómo venderlo',
-  solo: 'Tengo clientes pero hago todo solo',
+  precio: 'Cobro muy barato',
+  solo: 'Vendo bien, pero TODO depende de mí',
   // Opciones anteriores (¿En qué sentís que necesitás más ayuda?): las acepta por si alguien tenía la página vieja abierta
   captar: 'Saber conseguir clientes por redes sociales',
   estables: 'Tener ingresos más estables',

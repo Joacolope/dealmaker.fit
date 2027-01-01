@@ -17,7 +17,7 @@
     horas: { 'no-presencial': 'Sin presencial', 'menos-4': 'Menos de 4 h de presencial por día', '4-8': '4 a 8 h de presencial por día', '8-10': '8 a 10 h de presencial por día', 'mas-10': 'Más de 10 h de presencial por día' },
     asesorados: { ninguno: 'Sin asesorados online', '1-5': '1 a 5 asesorados online', '6-15': '6 a 15 asesorados online', '16-30': '16 a 30 asesorados online', 'mas-30': 'Más de 30 asesorados online' },
     contenido: { 'casi-nunca': 'Casi nunca publicás', 'a-veces': 'Publicás a veces', semanal: 'Publicás todas las semanas', diario: 'Publicás todos los días' },
-    freno: { consultas: 'No te llegan consultas', 'no-compran': 'Te escriben pero no te compran', horas: 'Cambiás horas por plata', 'pasar-online': 'No sabés cómo pasar al online', precio: 'No sabés cuánto cobrar', solo: 'Hacés todo solo' },
+    freno: { consultas: 'No te llegan consultas', 'no-compran': 'Te escriben pero no te compran', horas: 'Trabajás por hora', 'pasar-online': 'No sabés cómo pasar al online', precio: 'Cobrás muy barato', solo: 'Vendés bien, pero todo depende de vos' },
   };
 
   // Diagnóstico de cada freno: titulo, p (qué está pasando) y siSigue. r = respuestas, n = etapa (1 a 4)
@@ -70,18 +70,17 @@
           'Lo que suele frenar acá es pensar que primero van la web, la app, el logo y los miles de seguidores. Para arrancar te alcanza con una persona que te pague por un proceso online.'],
         siSigue: siSigue };
     },
-    precio: function (r, n) {
-      var siSigue = 'Mientras siga así, vas a terminar bajando el precio cada vez que alguien duda.';
-      if (n >= 3) return {
-        titulo: 'Das mucho más de lo que estás cobrando.',
-        p: ['Con lo que facturás ya sabés que la gente te paga. Muchas veces lo que pasa es que el precio quedó de cuando arrancabas, y el servicio creció pero el número no.',
-          'También suele faltar qué ofrecer después del primer programa, entonces cada mes empezás a vender otra vez desde cero.'],
-        siSigue: siSigue };
+    precio: function () {
       return {
-        titulo: 'No sabés cuánto cobrar porque todavía no está claro qué vendés.',
-        p: ['Ponerle precio a una clase es fácil, mirás cuánto cobra el de al lado. Con un proceso cuesta más, porque primero tenés que poder decir qué va a lograr esa persona, en cuánto tiempo y cómo.',
-          'Cuando eso no está claro, dudás al decir el número. Y el otro lo nota.'],
-        siSigue: siSigue };
+        titulo: 'Cobrás barato porque vendés mes a mes.',
+        p: ['Un ejemplo: cobrás 100.000 pesos por mes. Si un asesorado se queda en promedio 6 meses, ese asesorado vale 600.000 pesos.',
+          'Entonces podés armar un programa que valga directamente 600.000 pesos o más. Ni siquiera aumentaste el precio, solo cambiaste la forma de empaquetar tu asesoría.',
+          'Tu cliente se compromete más, y a vos te entra más plata junta por cada cliente nuevo. Con eso podés invertir más en marketing y crecer.'],
+        siSigue: 'Mientras sigas cobrando mes a mes, para ganar más vas a necesitar cada vez más clientes.',
+        como: { titulo: 'Cómo pasar de cobrar por mes a cobrar por programa',
+          pasos: ['Mirá cuántos meses se queda en promedio un asesorado.', 'Multiplicá lo que cobrás por mes por esos meses. Eso es lo que hoy vale cada cliente.',
+            'Armá un programa de esa duración, con un resultado claro al final.', 'Ponele ese precio o más, y vendelo como programa completo.'],
+          cierre: 'La clave es atraer a las personas que pueden pagar eso y están dispuestas a hacerlo. Eso se logra con contenido, historias y YouTube, y es lo que vas a ver en este plan.' } };
     },
     solo: function (r, n) {
       return {
@@ -103,7 +102,7 @@
       [2, 'Con el servicio escrito, atender a uno más te lleva mucho menos tiempo.'], [1, 'Cada tarea que soltás te devuelve horas todas las semanas.']],
     'pasar-online': [[1, 'Primero armás qué vas a vender online, después buscás a quién.'], [0, 'Son los seis pasos para que los asesorados online lleguen todos los meses.'],
       [0, 'Ahí calculás cuánto te falta para que el online te alcance.'], [0, 'Lo que hacés en persona tiene que quedar escrito para poder llevarlo al online.']],
-    precio: [[1, 'Con los cinco puntos de tu oferta escritos, el precio es mucho más fácil de poner y de decir.'], [4, 'En las llamadas te enterás de cuánto vale para el otro lo que vos hacés.'],
+    precio: [[1, 'Con los cinco puntos de tu oferta escritos, el precio es mucho más fácil de subir y de defender.'], [4, 'En las llamadas te enterás de cuánto vale para el otro lo que vos hacés.'],
       [1, 'Si el cliente se queda más tiempo, ganás más sin salir a buscar otro.'], [4, 'Ahí ves cuánto te deja cada cliente y qué le podés ofrecer después.']],
     solo: [[1, 'Con una sola oferta dejás de armar todo de cero para cada cliente.'], [5, 'Antes de sumar a alguien, con cinco números ves qué parte hay que arreglar.'],
       [4, 'Ahí está qué soltar primero y qué te conviene seguir haciendo vos.'], [1, 'Ahí está cómo saber si una tarea ya se la podés pasar a otro.']],
@@ -111,7 +110,30 @@
   // El que ya publica seguido en la etapa 1 empieza por el nicho: le falta a quién hablarle, no cuánto publicar
   var EMPEZAR_NICHO = [0, 'Constancia ya tenés. Ahora elegí a una sola persona a la que hablarle, y todo lo que publiques va a rendir más.'];
 
-  // ?d -> { datos: [frases], titulo, p: [], siSigue, parte, porque } o null si no hay respuestas válidas
+  // Cómo se suele notar en la semana: tres señales por freno. Son las típicas, no datos de la persona.
+  var SENALES = {
+    consultas: function () { return ['Pasan días sin que nadie te pregunte por tu servicio.', 'Los clientes nuevos te llegan por un conocido, casi nunca por Instagram.', 'Subís algo y no sabés si sirvió.']; },
+    'no-compran': function () { return ['Te preguntan el precio en el primer mensaje.', 'Contestás el número y te clavan el visto.', 'Te dicen “lo pienso y te aviso”, y no avisan.']; },
+    horas: function () { return ['Tu día está armado por turnos, de la mañana a la noche.', 'Si te enfermás o te vas de viaje, esa semana no cobrás.', 'Para ganar más, lo único que se te ocurre es sumar otra clase.']; },
+    'pasar-online': function (r) {
+      return r.asesorados && r.asesorados !== 'ninguno'
+        ? ['Cada asesorado online te llegó por un lado distinto.', 'Hay meses que entran dos y meses que no entra ninguno.', 'No sabés cuántos van a entrar el mes que viene.']
+        : ['Tenés la idea hace meses y siempre queda para después.', 'No sabés qué venderías online ni a cuánto.', 'Sentís que primero necesitás más seguidores.'];
+    },
+    precio: function () { return ['Cada mes el cliente decide si sigue o no.', 'Para ganar más necesitás sumar clientes todo el tiempo.', 'Te da miedo subir el precio porque pensás que se te van.']; },
+    solo: function () { return ['Contestás mensajes de clientes a cualquier hora.', 'Si parás una semana, se para todo.', 'Las ideas para crecer quedan siempre para cuando tengas tiempo.']; },
+  };
+  // Qué cambia cuando se resuelve
+  var RESUELTO = {
+    consultas: 'Cuando esto se destraba, te escriben personas que no te conocían, y ya no dependés de que alguien te recomiende.',
+    'no-compran': 'Cuando esto se destraba, de las mismas charlas que ya tenés salen más clientes, sin necesitar más seguidores.',
+    horas: 'Cuando esto se destraba, sumar un cliente ya no te cuesta una hora más de tu día.',
+    'pasar-online': 'Cuando esto se destraba, una parte de lo que ganás cada mes llega de gente que nunca te vio en persona.',
+    precio: 'Cuando esto se destraba, cada cliente nuevo te deja más plata desde el primer día, y la podés usar para crecer.',
+    solo: 'Cuando esto se destraba, podés sumar clientes sin que tu día se alargue.',
+  };
+
+  // ?d -> { datos: [frases], titulo, p: [], senales: [], siSigue, resuelto, parte, porque } o null si no hay respuestas válidas
   window.CUELLO = function (d, n) {
     if (!/^[0-9-]{6}$/.test(d || '')) return null;
     var r = {};
@@ -120,6 +142,7 @@
     var x = DIAGNOSTICO[r.freno](r, n), e = EMPEZAR[r.freno][n - 1];
     if (r.freno === 'consultas' && n === 1 && (r.contenido === 'semanal' || r.contenido === 'diario')) e = EMPEZAR_NICHO;
     x.datos = ['profesion', 'horas', 'asesorados', 'contenido', 'freno'].map(function (k) { return DICHO[k][r[k]]; }).filter(Boolean);
+    x.senales = SENALES[r.freno](r, n); x.resuelto = RESUELTO[r.freno];
     x.parte = e[0]; x.porque = e[1];
     return x;
   };
