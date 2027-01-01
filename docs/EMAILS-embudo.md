@@ -2,7 +2,8 @@
 
 Solo emails, el WhatsApp va aparte. Casual y corto, con comas en vez de puntos, sin guiones largos y con "PD:". Asuntos atrevidos.
 Cada email busca una epifanía, no dar un tip: la persona se da cuenta de algo sola. Lo que la frena se nombra como una creencia suya.
-Sin preguntas ni pedidos de respuesta: solo sube el nivel de conciencia.
+Sin preguntas: solo sube el nivel de conciencia.
+El primer email de cada secuencia pide que respondan con una sola palabra, eso ayuda a que los que siguen no caigan en Promociones. Los demás no piden respuesta.
 Tiene que sonar a Rama hablando: escenas concretas, sin frases del tipo "no es esto, es lo otro" ni cierres de póster.
 Todas las horas son las de la persona.
 Salen por Resend desde el sitio. Los recordatorios con día, hora y link de la llamada van en GoHighLevel, en `docs/EMAILS-recordatorios-ghl.md`.
@@ -54,13 +55,15 @@ Terminó el quiz y todavía no agendó. Se corta si agenda o si empieza la aplic
 
 **Asunto:** abrí esto antes de subir otro reel
 
-Hola {{nombre}}, acá está tu plan,
+Hola {{nombre}}, acá está tu plan personalizado:
 
 [LINK_PLAN]
 
 Me marcaste que hoy te frena esto, {{frena}}, así que leelo pensando en eso
 
 No te pongas a hacer todo junto que te vas a marear, andá a "Qué tenés que trabajar", en tu etapa, agarrá una sola cosa y dale esta semana
+
+Respondeme este mail con un "listo" cuando lo abras, así los que te mando después no se te van a promociones
 
 Rama
 
@@ -98,7 +101,7 @@ El pibe habla siempre del mismo problema, entonces el que lo tiene piensa "este 
 
 Vos un día hablás de fuerza, otro de nutrición, otro de movilidad, y quedás en la misma bolsa que el que promete bajar 5 kilos en un mes
 
-Joaco encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta
+JC encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta
 
 [LINK_CASOS]
 
@@ -188,7 +191,7 @@ Hola {{nombre}}, acá está tu plan,
 
 Está armado para donde estás hoy, hacé el primer paso nada más y bancalo dos semanas antes de pasar al otro
 
-Si te trabás, respondeme este mail
+Respondeme este mail con un "listo" así sé que te llegó, y si te trabás escribime por acá
 
 Rama
 
@@ -256,6 +259,8 @@ Se corta apenas lo termina.
 
 [LINK_QUIZ]
 
+Y respondeme este mail con un "dale", así el plan no se te va a promociones
+
 Rama
 
 ### 3.2 · Al día siguiente, a las 10:00
@@ -289,6 +294,8 @@ Se corta cuando agenda.
 {{nombre}}, te quedó sin elegir el día y la hora,
 
 es un minuto, [LINK_LLAMADA]
+
+Cuando lo elijas respondeme este mail con un "voy", así lo que te mando después no se te va a promociones
 
 Rama
 
@@ -340,9 +347,11 @@ Ninguno sale de noche ni en la última hora antes de la llamada. Si no entran to
 
 vamos a hablar de lo tuyo, dónde estás hoy y qué te está trabando
 
+Respondeme este mail con un "confirmo", así sé que venís y los que siguen no se te van a promociones
+
 Hasta ese día te voy a escribir bastante, son mails cortos, leelos aunque sea en el baño, te sirven igual si después no trabajamos juntos
 
-Lo único que te pido ahora es que aceptes la invitación en tu calendario, así no se te pasa
+Y aceptá la invitación en tu calendario, así no se te pasa
 
 Rama
 

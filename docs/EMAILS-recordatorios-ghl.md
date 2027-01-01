@@ -9,6 +9,9 @@ Campos de GHL que usan, revisá que se llamen así en tu cuenta: `{{contact.firs
 
 La firma dice Rama, cambiala si firma otra persona.
 
+El R1 pide que respondan "voy". Las respuestas tienen que llegar a una casilla que alguien lea, revisalo en GHL.
+El 5.1 sale casi al mismo tiempo desde otra dirección y pide "confirmo": la respuesta ayuda a la dirección que la recibe, por eso están en los dos.
+
 ---
 
 ## R1 · Al agendar
@@ -18,6 +21,8 @@ La firma dice Rama, cambiala si firma otra persona.
 {{contact.first_name}}, listo, tu llamada quedó agendada para el {{appointment.only_start_date}} a las {{appointment.only_start_time}},
 
 el link para conectarte es este, {{appointment.meeting_location}}
+
+Respondeme este mail con un "voy", así sé que venís y los que siguen no se te van a promociones
 
 Agendala ahora en tu calendario así no se te pasa, y estate atento al WhatsApp, te vamos a escribir para confirmar
 

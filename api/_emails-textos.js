@@ -3,10 +3,11 @@ module.exports = {
   "1.1": {
     "asunto": "abrí esto antes de subir otro reel",
     "cuerpo": [
-      "Hola {{nombre}}, acá está tu plan,",
+      "Hola {{nombre}}, acá está tu plan personalizado:",
       "[LINK_PLAN]",
       "Me marcaste que hoy te frena esto, {{frena}}, así que leelo pensando en eso",
       "No te pongas a hacer todo junto que te vas a marear, andá a \"Qué tenés que trabajar\", en tu etapa, agarrá una sola cosa y dale esta semana",
+      "Respondeme este mail con un \"listo\" cuando lo abras, así los que te mando después no se te van a promociones",
       "Rama"
     ]
   },
@@ -29,7 +30,7 @@ module.exports = {
       "sabe menos que vos, pero eso el cliente no lo puede ver, nadie te pide el título por Instagram",
       "El pibe habla siempre del mismo problema, entonces el que lo tiene piensa \"este me entiende\" y le escribe",
       "Vos un día hablás de fuerza, otro de nutrición, otro de movilidad, y quedás en la misma bolsa que el que promete bajar 5 kilos en un mes",
-      "Joaco encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta",
+      "JC encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta",
       "[LINK_CASOS]",
       "Rama",
       "PD: probá explicarle a un amigo en una frase a quién ayudás, si te trabás ahí, tu cliente también se pierde"
@@ -79,7 +80,7 @@ module.exports = {
       "Hola {{nombre}}, acá está tu plan,",
       "[LINK_PLAN]",
       "Está armado para donde estás hoy, hacé el primer paso nada más y bancalo dos semanas antes de pasar al otro",
-      "Si te trabás, respondeme este mail",
+      "Respondeme este mail con un \"listo\" así sé que te llegó, y si te trabás escribime por acá",
       "Rama"
     ]
   },
@@ -119,6 +120,7 @@ module.exports = {
     "cuerpo": [
       "{{nombre}}, te quedaron siete preguntas, son de un toque, y te mando tu plan,",
       "[LINK_QUIZ]",
+      "Y respondeme este mail con un \"dale\", así el plan no se te va a promociones",
       "Rama"
     ]
   },
@@ -138,6 +140,7 @@ module.exports = {
     "cuerpo": [
       "{{nombre}}, te quedó sin elegir el día y la hora,",
       "es un minuto, [LINK_LLAMADA]",
+      "Cuando lo elijas respondeme este mail con un \"voy\", así lo que te mando después no se te va a promociones",
       "Rama"
     ]
   },
@@ -166,8 +169,9 @@ module.exports = {
     "cuerpo": [
       "{{nombre}}, ya tenés tu llamada, en otro mail te llegan el día, la hora y el link,",
       "vamos a hablar de lo tuyo, dónde estás hoy y qué te está trabando",
+      "Respondeme este mail con un \"confirmo\", así sé que venís y los que siguen no se te van a promociones",
       "Hasta ese día te voy a escribir bastante, son mails cortos, leelos aunque sea en el baño, te sirven igual si después no trabajamos juntos",
-      "Lo único que te pido ahora es que aceptes la invitación en tu calendario, así no se te pasa",
+      "Y aceptá la invitación en tu calendario, así no se te pasa",
       "Rama",
       "PD: si no te llegó, fijate en spam o en promociones"
     ]
