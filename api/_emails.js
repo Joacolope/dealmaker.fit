@@ -229,7 +229,9 @@ async function programar(persona, secuencia, correos) {
     };
     if (process.env.EMAILS_RESPONDER_A) cuerpo.reply_to = process.env.EMAILS_RESPONDER_A;
     if (c.cuando.getTime() > Date.now() + 30e3) cuerpo.scheduled_at = c.cuando.toISOString();
-    const r = await resend('/emails', cuerpo, 'dm-' + id);
+    // La clave no puede ser solo el número de fila: otra base (una de prueba) repite números y Resend rechaza el envío (409)
+    const clave = 'dm-' + id + '-' + crypto.createHash('sha256').update([persona.email, c.id, c.cuando.toISOString()].join('|')).digest('hex').slice(0, 24);
+    const r = await resend('/emails', cuerpo, clave);
     if (!r.ok) {
       console.error('emails: Resend no aceptó', c.id, r.motivo);
       await consulta("update emails_programados set estado = 'error', detalle = $2 where id = $1", [id, r.motivo]);
