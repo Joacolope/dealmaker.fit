@@ -104,11 +104,11 @@ se da de baja. Los textos se editan en `docs/EMAILS-embudo.md` y se pasan al sit
 
 El email con el plan (1.1 o 2.1) sale una sola vez y no se corta aunque agende. Cada persona está en una sola secuencia a la vez.
 Los horarios son los de la persona y ninguno sale entre las 22 y las 8 (salvo el 5.1, que sale al agendar).
-Queda registro en Neon: `emails_contactos` y `emails_programados` (`docs/neon-emails.sql`).
+Queda registro en Neon: `emails_contactos` y `emails_programados` (`api/_emails-tablas.js`).
 
 **Para encenderlo, en orden:**
 1. Crear la cuenta de Resend y verificar un subdominio de envío (por ejemplo `mail.dealmakerconsulting.com`) con los registros DNS que da Resend.
-2. Crear las tablas: `node herramientas/crear-tabla.js` (con `DATABASE_URL`; no toca las que ya están).
+2. Las tablas de Neon se crean solas con el primer email (o a mano, con `node herramientas/crear-tabla.js`).
 3. Cargar en Vercel, Production: `RESEND_API_KEY`, `EMAILS_REMITENTE`, `EMAILS_SECRETO`, `EMAILS_CITA_CLAVE` y, si hace falta, `EMAILS_RESPONDER_A`.
 4. Publicar, con `EMAILS_SOLO_A` = tu email y `EMAILS_ACTIVOS` = `si`. Hacer el quiz y agendar una prueba.
 5. Conectar GoHighLevel (abajo) y borrar `EMAILS_SOLO_A` para que reciban todos. Cada cambio de variable necesita un deploy nuevo.
