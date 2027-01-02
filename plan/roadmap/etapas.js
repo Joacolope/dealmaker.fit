@@ -62,7 +62,7 @@ window.ETAPAS = [
         { medida: '4 o 5 piezas por semana e historias todos los días, todo para tu nicho.' },
       ] },
       { titulo: 'Conversaciones', bloques: [
-        { p: 'Contestá todos los comentarios y DMs el mismo día. Y escribile vos a la gente que interactúa: el que comentó, el que respondió una historia, el que guardó un post.' },
+        { p: 'Contestá todos los comentarios y DMs el mismo día. Y escribile vos a la gente que interactúa: el que comentó, el que respondió una historia, el que te empezó a seguir.' },
         { p: 'Hablando con ellos te enterás de cosas que no están en ningún curso:' },
         { lista: ['qué quieren de verdad', 'qué les molesta todos los días', 'qué probaron antes y no les funcionó', 'qué los hace dudar antes de pagar'] },
         { p: 'Más adelante, en “Estrategias de DM”, tenés cómo escribir esos mensajes.' },
@@ -146,7 +146,7 @@ window.ETAPAS = [
       { titulo: 'Generación de conversaciones', bloques: [
         { p: 'Si esperás a que te escriban, vendés cuando el otro tiene ganas. Poné una cantidad de DMs para iniciar por semana y cumplila.' },
         { p: 'Empezá por los que ya te dieron una señal:' },
-        { lista: ['el que comentó', 'el que respondió una historia', 'el que guardó un post'] },
+        { lista: ['el que comentó', 'el que respondió una historia', 'el que te empezó a seguir'] },
         { p: 'Usá las historias todos los días para abrir charlas, con preguntas, encuestas y cajitas.' },
         { p: 'Y contestá rápido, sobre todo en las primeras 2 horas, que es cuando la persona todavía está pensando en eso.' },
         { medida: 'Cuántos DMs iniciaste esta semana contra los que te habías propuesto, y que contestás en menos de 2 horas.' },
@@ -507,7 +507,7 @@ window.DM = [
     { p: 'En Instagram se vende por DM. Hay cuatro tipos de charla, y algunas rinden mucho más que otras:' },
     { dimensiones: [
       ['Reactivo', 'Te escriben ellos. Hacé tus preguntas rápido, que el interés se enfría.'],
-      ['Proactivo caliente', 'Le escribís a alguien que comentó, respondió una historia o guardó algo. Es el que más te contestan.'],
+      ['Proactivo caliente', 'Le escribís a alguien que comentó, respondió una historia o te empezó a seguir. Es el que más te contestan.'],
       ['Proactivo frío', 'Le escribís a alguien que nunca interactuó. Es el más difícil.'],
       ['Seguimiento', 'Retomás una charla que quedó colgada.'],
     ] },
