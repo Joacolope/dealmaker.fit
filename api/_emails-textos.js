@@ -30,7 +30,7 @@ module.exports = {
       "sabe menos que vos, pero eso el cliente no lo puede ver, nadie te pide el título por Instagram",
       "El pibe habla siempre del mismo problema, entonces el que lo tiene piensa \"este me entiende\" y le escribe",
       "Vos un día hablás de fuerza, otro de nutrición, otro de movilidad, y quedás en la misma bolsa que el que promete bajar 5 kilos en un mes",
-      "JC encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta",
+      "Juan Cruz se dedicó a la gente de más de 35, y duplicó sus clientes en el primer mes, mirá cómo lo cuenta",
       "[LINK_CASOS]",
       "Rama",
       "PD: probá explicarle a un amigo en una frase a quién ayudás, si te trabás ahí, tu cliente también se pierde"
@@ -44,6 +44,8 @@ module.exports = {
       "Plata tenía, la puso en algo que entendía",
       "Si le decís \"rutina y dieta por WhatsApp\" te compara con otros veinte que venden lo mismo y elige al más barato, yo haría igual",
       "Si le decís \"volver a entrenar sin que te duela la espalda\", y justo le duele la espalda, ya no está mirando a los otros veinte",
+      "Un cliente nuestro tenía 20 años y trabajaba con profesionales, una vida que él nunca había vivido",
+      "Hoy ayuda a gordiflacos a ganar músculo y confianza, él también era uno, y con eso sí le funcionó",
       "En la llamada vemos cómo se lee tu oferta desde afuera",
       "[LINK_LLAMADA]",
       "Rama"
@@ -68,7 +70,8 @@ module.exports = {
     "cuerpo": [
       "{{nombre}}, seguro conocés a alguno así, pone plata en anuncios y le escriben, la deja de poner y se queda sin mensajes,",
       "y un martes le bloquean la cuenta y ese mes no entra ningún asesorado",
-      "Es como el alumno que solo entrena si te tiene al lado, te vas una semana y no pisa el gimnasio",
+      "Kiara agendaba un montón de llamadas con anuncios y no vendía nada, la gente le llegaba muy fría",
+      "Pasó a hacer contenido, dejó los anuncios solo para sumar seguidores, y los que empezaron a escribirle ya venían mucho más convencidos",
       "Un reel que subiste hace meses todavía te puede traer un mensaje, un anuncio apagado ya no trae nada",
       "Primero que te escriban por lo que contás, y cuando eso funcione, ahí sí ponele plata para que lo vea más gente",
       "En la llamada vemos cómo armarlo con lo que ya tenés",
@@ -125,6 +128,7 @@ module.exports = {
       "pero fijate que información ya tenés, el plan, los cursos, los videos guardados, y seguís en el mismo lugar",
       "Los que ves que viven de esto también arrancaron sin sentirse listos, con videos que hoy les dan vergüenza",
       "Es como el alumno que espera tener ganas para ir a entrenar, las ganas le vienen cuando ya está ahí",
+      "Si querés seguir viendo cómo lo hacen otros, lo cuento acá, [LINK_INSTAGRAM]",
       "Rama"
     ]
   },
@@ -264,7 +268,7 @@ module.exports = {
       "pero el que te tendría que contratar la ve tirado en el sillón, después de laburar todo el día, y piensa \"yo nunca voy a llegar a eso\"",
       "Ni se le ocurre escribirte, sigue de largo",
       "A ese hablale de cómo está hoy, o mostrale a alguien que arrancó como él",
-      "JC primero encontró su nicho y después duplicó sus clientes, en ese orden",
+      "Juan Cruz primero eligió hablarle a la gente de más de 35, y en un mes duplicó sus clientes",
       "[LINK_CASOS]",
       "Rama"
     ]
@@ -276,6 +280,7 @@ module.exports = {
       "lanzar algo de $47 o $97 \"porque es más fácil\"",
       "poner plata en anuncios para que lleguen solos",
       "hacer una certificación más",
+      "La primera la hice yo, y no funcionó",
       "Con las tres te ahorrás sentarte a hablar con alguien y decirle cuánto sale",
       "Te entiendo, es incómodo, pero en esas charlas te enterás de por qué te compran y por qué no",
       "Si estabas por hacer alguna, aguantá hasta la llamada",
@@ -298,6 +303,7 @@ module.exports = {
       "{{nombre}}, \"si subo el precio se me van todos, acá nadie paga caro\",",
       "vamos a un caso bien malo, cobrás el doble y se te va la mitad, ganás la misma plata con la mitad de los alumnos",
       "O sea, el desastre que te imaginás es cobrar lo mismo y tener la tarde libre",
+      "Más de 200 clientes nuestros ya subieron el precio, y hoy en promedio cobran 500 dólares por su programa",
       "Lo que cuesta de verdad es decir el número en voz alta y que te digan que no, eso incomoda a cualquiera",
       "Después de varias veces ya no te tiembla la voz",
       "Rama"
@@ -342,7 +348,8 @@ module.exports = {
       "Juan Cruz pasó de la facultad a trabajar online",
       "Cris creció en vistas y ventas, y lanzó su mentoría",
       "Martín ordenó sus objetivos y empezó a vender más",
-      "Entre ellos no se parecen en nada, y capaz ninguno se parece a vos, igual mirá uno, alguna parte te va a sonar",
+      "La mayoría arrancó de cero",
+      "Ellos tres no se parecen en nada, y capaz ninguno se parece a vos, igual mirá uno, alguna parte te va a sonar",
       "[LINK_CASOS]",
       "Rama"
     ]
