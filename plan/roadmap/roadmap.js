@@ -26,11 +26,13 @@
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   // ===== Bloques =====
+  // Las frases escritas en mayúsculas van en la letra común: con serif quedan gritadas
+  function mayus(t) { return t === t.toUpperCase() ? ' mayus' : ''; }
   function bloque(b) {
     if (b.p != null) return '<p class="bloque">' + esc(b.p) + '</p>';
     if (b.lista) return '<ul class="lista">' + b.lista.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     if (b.lineas) return '<div class="lineas">' + b.lineas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
-    if (b.grande) return '<p class="grande"><span>' + esc(b.grande) + '</span></p>';
+    if (b.grande) return '<p class="grande' + mayus(b.grande) + '"><span>' + esc(b.grande) + '</span></p>';
     if (b.cita) return '<p class="cita">' + esc(b.cita) + '</p>';
     if (b.cadena) return '<div class="cadena">' + b.cadena.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<i aria-hidden="true">→</i>') + '</div>';
     if (b.preguntas) return '<ol class="preguntas">' + b.preguntas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
@@ -63,7 +65,7 @@
 
   // ===== Láminas =====
   // { id, kicker, titulo, partes[] (se reparten en las láminas que hagan falta), color }  o  { id, fija: html, clase, color }
-  // El fondo es siempre el mismo. color (rojo | azul | amarillo) pinta solo los detalles: la forma del rótulo, los números y las viñetas.
+  // El fondo lo elige fondo(). color (rojo | azul | amarillo) pinta solo los detalles: la forma del rótulo, los números y las viñetas.
   var D_ = window.DIBUJO, CICLO = ['azul', 'rojo', 'amarillo'];
   var S = [], nCap = 0, COLOR = 'amarillo';
   function lam(id, kicker, titulo, partes, color) { S.push({ id: id, kicker: kicker, titulo: titulo, partes: partes, color: color || COLOR }); }
@@ -243,7 +245,7 @@
     var k = (cual === 'hoy' ? 'Tu etapa' : 'La que sigue') + ' · 0' + e.n;
     lam(cual + '-como', k, 'Cómo se ve', bloques(e.comoSeVe));
     lam(cual + '-problema', k, cual === 'hoy' ? 'Tu problema principal' : 'El problema de esa etapa',
-      bloques(e.problema).concat(['<div class="foco"><small>' + (cual === 'hoy' ? 'Tu prioridad' : 'La prioridad') + '</small><b>' + esc(e.prioridad) + '</b></div>']).concat(bloques(e.prioridadBloques)));
+      bloques(e.problema).concat(['<div class="foco"><small>' + (cual === 'hoy' ? 'Tu prioridad' : 'La prioridad') + '</small><b class="' + mayus(e.prioridad) + '">' + esc(e.prioridad) + '</b></div>']).concat(bloques(e.prioridadBloques)));
   }
   function partesDe(e, cual) {
     var k = cual === 'hoy' ? 'Qué trabajar' : 'La que sigue · qué se trabaja';
@@ -275,9 +277,16 @@
   var agendar = document.querySelector('.agendar');
   if (agendar) agendar.href = window.AGENDA;
 
+  // Fondo de la lámina: negro (portada, capítulos, historias y cierre), miel (diagnóstico, mercado y lo que sigue) o papel
+  function fondo(sec) {
+    if (/lamina--(portada|cap|cierre)/.test(sec.clase || '') || /historia/.test(sec.clase || '') || /class="historia"/.test(sec.fija || '')) return 'negro';
+    return /^(cuello|aplicarlo|mercado.*)$/.test(sec.id) ? 'miel' : 'papel';
+  }
   function nueva(sec, cont) {
     var l = document.createElement('section');
     l.className = 'lamina' + (sec.clase ? ' ' + sec.clase : '');
+    l.className += ' lamina--' + fondo(sec);
+    l.setAttribute('data-fondo', fondo(sec));
     l.setAttribute('data-sec', sec.id);
     if (sec.color) l.setAttribute('data-color', sec.color);
     if (!cont) l.id = sec.id;
@@ -393,6 +402,7 @@
       actual = l.getAttribute('data-sec');
       if (cuenta) cuenta.textContent = (i + 1) + ' / ' + laminas.length;
       if (avance) avance.style.width = ((i + 1) / laminas.length * 100) + '%';
+      document.body.setAttribute('data-fondo', l.getAttribute('data-fondo'));
       document.body.classList.toggle('sin-agendar', i === 0 || l.getAttribute('data-sec') === 'cierre');
     };
     marcar(laminas[0]);
