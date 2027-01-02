@@ -179,6 +179,9 @@ window.PRACTICA = {
       { ejemplo: 'Una oferta escrita', filas: [['Problema', 'Entrena hace meses y se ve igual.'], ['Resultado', 'Ganar fuerza y notarlo en la ropa.'], ['Cuánto dura', '12 semanas.'], ['Cómo se trabaja', 'La rutina en el celular, y una revisión por semana por WhatsApp.'], ['Cuánto sale', 'Si hoy cobrás 100.000 por mes, tres meses son 300.000 pesos.']] },
       { traba: [['No sabés qué precio poner', 'Arrancá por la cuenta: lo que cobrás por mes, por los meses que dura.'], ['Sentís que das poco', 'Anotá todo lo que hacés por un cliente en una semana. Seguro hay cosas que nunca le contaste.']] },
     ],
+    [ // Perfil de Instagram
+      window.PERFIL_TRABA,
+    ],
     [ // Contenido
       { sub: 'Una semana de ejemplo' },
       { agenda: [['Lun', 'Dolor: “Entrenás hace seis meses y te ves igual.”'], ['Mar', 'Error: “Si cambiás la rutina cada semana, nunca sabés si funcionó.”'], ['Jue', 'Para vos si: “Tenés 40 minutos y dos mancuernas.”'], ['Vie', 'Dolor: “Arrancás el lunes y el jueves ya dejaste.”'], ['Sáb', 'Error: “Hacés una hora de cinta y te salteás las pesas.”']] },
@@ -197,6 +200,9 @@ window.PRACTICA = {
     ],
   ],
   crecimiento: [
+    [ // Nicho y perfil
+      { traba: [['Tus clientes son todos distintos', 'Elegí a los tres que te gustaría tener repetidos. Casi siempre algo comparten, la edad, el trabajo o lo que les pasaba.'], ['Te da miedo cambiar el perfil', 'Los que ya te siguen se quedan. Lo nuevo lo lee el que llega hoy.']] },
+    ],
     [ // Mini Brand Funnel
       { ejemplo: 'El recorrido de una persona', filas: [['Contenido', 'Ve tu reel sobre entrenar con poco tiempo.'], ['Atención', 'Piensa “esto me pasa a mí” y te sigue.'], ['Confianza', 'En tus historias ve cómo trabajás con alguien parecido.'], ['DM', 'Responde “RUTINA” en una historia.'], ['Calificación', 'Le preguntás qué busca y desde cuándo.'], ['Llamada', 'Hablan 30 minutos y le mostrás el programa.']] },
       { traba: [['No sabés en qué paso se te van', 'Contá cuántas personas llegan a cada uno esta semana. Empezá por donde más se cae el número.'], ['Tenés huecos en varios pasos', 'Arreglá primero el que está más cerca de la venta. Ahí recuperás clientes más rápido.']] },
@@ -296,11 +302,13 @@ window.PRACTICA_IDEA = {
   tecnico: [
     'Te duele la rodilla cuando corrés y ves dos carteles. Uno dice “kinesiología” y el otro “dolor de rodilla en corredores”. Capaz los dos saben lo mismo, pero ya elegiste a cuál entrar.',
     'Nadie se despierta con ganas de comprar doce clases. Quiere volver a ponerse esa ropa, o levantar a su hijo sin que le duela la espalda. Las clases son el camino, y el que paga está pensando en la llegada.',
+    window.PERFIL_IDEA,
     'Tu cliente ya sabe que tendría que entrenar y comer mejor. Lo que no entiende es por qué arranca y deja. El día que se lo explicás, siente que lo conocés.',
     'El que te comenta levantó la mano, entre cientos que pasaron de largo. Si le contestás con un emoji, la baja y sigue con su día.',
     'Antes del primer cliente adivinás qué quiere la gente. Después de diez ya lo escuchaste diez veces, y casi siempre es algo que no se te había ocurrido.',
   ],
   crecimiento: [
+    'Si cada mes te escribe gente distinta, con problemas distintos, tu contenido les está hablando a varios a la vez, y cada uno escucha solo un pedacito.',
     'Cuando un mes no vendés, casi siempre se cortó semanas antes, cuando dejaste de publicar o de contestar. Lo que pasa es que recién ahora lo notás.',
     'Poner me gusta no le cuesta nada. Para escribirte tiene que admitir que algo le pasa, y eso lo hace cuando siente que ya lo entendiste.',
     'En el gimnasio, si alguien te mira dos veces mientras hace un ejercicio, te acercás y le hablás. En Instagram esa persona votó tu encuesta, y la dejaste ahí parada.',
