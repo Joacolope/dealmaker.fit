@@ -434,7 +434,9 @@ Tu cliente siente algo parecido cuando te pregunta cómo trabajás y le mandás 
 
 Te escribió porque no sabe qué necesita, entonces mira el precio y agarra el más barato
 
-Nahue estructuró su servicio y pudo cobrar más, mirá cómo lo cuenta
+Nahue antes vendía autos y hoy vive de su pasión
+
+Estructuró su servicio y pudo cobrar más, mirá cómo lo cuenta
 
 [LINK_CASOS]
 
