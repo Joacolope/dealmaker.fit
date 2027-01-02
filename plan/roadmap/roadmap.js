@@ -164,6 +164,12 @@
       '<h3 class="sub">Ejemplos de clientes nuestros</h3>', '<div class="posts">' + v.ejemplos.map(post).join('') + '</div>',
       bloque({ medida: v.medida })], EMB_COLOR[i]);
   });
+  // Cómo hacer buen contenido (CONTENIDO en practica.js): reels, historias, ideas y anuncios, cada grupo en su lugar
+  var CONT = window.CONTENIDO(n, !!K && K.r.profesion === 'nutricionista');
+  var grupo = function (arr) { arr.forEach(function (x) { lam(x.id, x.k, x.t, bloques(x.b), x.c); }); };
+  var indice = function (filas) { return '<div class="indice">' + filas.map(function (x, i) { return '<a href="#' + x[0] + '" data-ir="' + x[0] + '"><i>' + (i + 1) + '</i><span><b>' + esc(x[1]) + '</b>' + esc(x[2]) + '</span><em aria-hidden="true">↓</em></a>'; }).join('') + '</div>'; };
+  lam('reels', 'Reels', 'De la idea al video publicado', [bloque({ p: EMB.reels.p }), indice(EMB.reels.indice)], 'amarillo');
+  grupo(CONT.arranque); grupo(CONT.reels); grupo(CONT.angulos);
   var REELS = window.PRACTICA_REELS;
   REELS.forEach(function (x, i) { lam('reel-' + (i + 1), x.kicker, x.titulo, [bloque({ ejemplo: 'Mientras lo mira', filas: x.filas }), bloque({ p: x.p })], x.color); });
   // Historias: un índice, y cada una en su lámina, grande, con lo que le pasa al que la mira
@@ -179,10 +185,10 @@
         '<figcaption><p class="kicker">Historia ' + (i + 1) + ' de ' + q.fotos.length + '</p><h2>' + esc(f[1]) + '</h2><p class="bloque">' + esc(f[2]) + '</p></figcaption></figure>', 'lamina--historia', ult ? 'rojo' : 'amarillo');
     });
   });
-  lam('reels', 'Reels', 'Cómo se arma un reel', [bloque({ p: EMB.reels.p }), bloque({ preguntas: EMB.reels.pasos }), '<p class="bloque nota">' + esc(EMB.reels.nota) + '</p>', bloque({ medida: EMB.reels.medida })]);
   lam('historias', 'Historias', 'Una semana de historias', [bloque({ p: EMB.historias.p }),
     '<div class="semana">' + EMB.historias.semana.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span><em data-n="' + esc(String(d[2]).split(/\W/)[0].toLowerCase()) + '">' + esc(d[2]) + '</em></div>'; }).join('') + '</div>',
     bloque({ lista: EMB.historias.reglas }), bloque({ medida: EMB.historias.medida })]);
+  grupo(CONT.historias);
   lam('mezcla', 'Tu mezcla', 'Cuánto de cada uno', [bloque({ p: EMB.mezcla.p }),
     '<div class="dimensiones">' + EMB.mezcla.casos.map(function (d, i) {
       var tuyo = K && K.mezcla === i;
@@ -199,6 +205,7 @@
 
   lam('anuncios', 'Anuncios · desde la etapa 3', n > 2 ? 'Anuncios, para escalar lo que ya te funciona' : 'Anuncios, todavía no',
     ['<ol class="preguntas">' + EMB.anuncios.pasos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'], 'azul');
+  grupo(CONT.anuncios);
 
   capitulo('cap-trabajar', 'Qué trabajar', 'Paso por paso, en este orden.', D_.bloques(hoy.partes.length, K ? K.parte : -1));
   partesDe(hoy, 'hoy');

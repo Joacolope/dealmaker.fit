@@ -184,8 +184,8 @@ window.PRACTICA = {
     ],
     [ // Contenido
       { sub: 'Una semana de ejemplo' },
-      { agenda: [['Lun', 'Dolor: “Entrenás hace seis meses y te ves igual.”'], ['Mar', 'Error: “Si cambiás la rutina cada semana, nunca sabés si funcionó.”'], ['Jue', 'Para vos si: “Tenés 40 minutos y dos mancuernas.”'], ['Vie', 'Dolor: “Arrancás el lunes y el jueves ya dejaste.”'], ['Sáb', 'Error: “Hacés una hora de cinta y te salteás las pesas.”']] },
-      { traba: [['Te da vergüenza grabarte', 'Empezá con carruseles, o con tu voz arriba de un video entrenando. Después pasás a hablarle a la cámara.'], ['No se te ocurre nada', 'Abrí tus DMs y copiá la última pregunta que te hicieron. Ahí tenés la pieza.']] },
+      { agenda: [['Lun', 'Dolor: “Entrenás hace seis meses y te ves igual.”'], ['Mar', 'Error: “Si cambiás la rutina cada semana, nunca sabés si funcionó.”'], ['Mié', 'Situación: “Son las nueve de la noche y todavía no entrenaste.”'], ['Jue', 'Situación: “Tenés 40 minutos y dos mancuernas.”'], ['Vie', 'Dolor: “Arrancás el lunes y el jueves ya dejaste.”'], ['Sáb', 'Error: “Hacés una hora de cinta y te salteás las pesas.”'], ['Dom', 'Dolor: “Te duele la espalda cada vez que levantás algo del piso.”']] },
+      { traba: [['Siete te parece mucho', 'Empezá con tres y sostenelos. Lo que más suma es no cortar.'], ['Te da vergüenza grabarte', 'Empezá con carruseles, o con tu voz arriba de un video entrenando. Después pasás a hablarle a la cámara.'], ['No se te ocurre nada', 'Abrí tus DMs y copiá la última pregunta que te hicieron. Ahí tenés la pieza.']] },
     ],
     [ // Conversaciones
       { sub: 'Alguien te comenta “qué buen video”' },
@@ -340,3 +340,183 @@ window.PRACTICA_REELS = [
   { kicker: 'MOFU · Un reel por dentro', titulo: 'Qué piensa el que ya te sigue', color: 'amarillo', filas: [['Frena', '“No tengo tiempo para entrenar.” Se lo dijo a alguien esta misma semana.'], ['Se queda', 'Contás que a tus alumnos les preguntás cuántos días pueden de verdad, y que armás el plan con eso.'], ['Entiende', 'Venía esperando a tener cinco días libres, y podía arrancar con los dos que ya tiene.'], ['Te escribe', 'Vio cómo pensás, y ya se imaginó cómo sería trabajar con vos.']],
     p: 'Le mostraste cómo trabajás sin hablar de tu programa.' },
 ];
+
+// ===== Cómo hacer buen contenido: las láminas que van adentro de "Tu contenido" (roadmap.js las ubica por grupo) =====
+// n = etapa, nutri = true si es nutricionista. Cada lámina: { id, k: rótulo, t: título, b: bloques, c: color }
+window.CONTENIDO = function (n, nutri) {
+  // Un video completo, parte por parte. En las etapas 1 y 2 va con los reels; desde la 3, con los anuncios. Los números y los casos los pone cada uno
+  var rotulo = n >= 3 ? 'Anuncios · Un video por dentro' : 'Reels · Un video por dentro', VIDEO = [
+    { id: 'video-1', k: rotulo, t: 'Un video entero, parte por parte', c: 'amarillo', b: [
+      { ejemplo: 'Primera mitad, que se quede', filas: [
+        ['1. Lo frena', nutri ? '“Si no tenés tiempo para cocinar, tenés una ventaja sobre casi todos los que hacen dieta.” Esperaba un reto y le dicen que tiene una ventaja. Necesita saber cuál.' : '“Si no tenés tiempo para ir al gimnasio, tenés una ventaja sobre casi todos los que van todos los días.” Esperaba un reto y le dicen que tiene una ventaja. Necesita saber cuál.'],
+        ['2. Lo nombra', nutri ? '“¿Trabajás en una oficina y querés un cambio como este, sin vivir a ensalada?” Ve la foto de alguien como él, y piensa “soy yo”.' : '“¿Trabajás en una oficina y querés un cambio como este, sin vivir en el gimnasio?” Ve la foto de alguien como él, y piensa “soy yo”.'],
+        ['3. Le cambia la idea', nutri ? '“No hace falta cocinar todos los días, con una hora el domingo bien pensada alcanza.” Venía sintiéndose culpable por no llegar, y afloja.' : '“No hacen falta dos horas, con 45 minutos tres veces por semana, bien armados, alcanza.” Venía sintiéndose culpable por no llegar, y afloja.'],
+        ['4. Por qué vos', 'Contás hace cuánto trabajás en esto y a cuántos como él ayudaste. Ya quería creerte, y ahora tiene con qué.'],
+        ['5. Primer pedido', '“Si hasta acá te sirvió, seguime.” Le cuesta poco, y ya se llevó algo.']] }] },
+    { id: 'video-2', k: rotulo, t: 'La segunda mitad, que te escriba', c: 'amarillo', b: [
+      { ejemplo: 'Qué le pasa al que siguió mirando', filas: [
+        ['6. Más pruebas', 'Capturas de otros clientes con su mismo trabajo. Uno solo podía ser suerte.'],
+        ['7. Qué es', nutri ? 'Le contás que hay un plan con pasos, sin dietas mágicas. Ya probó una de internet, y quiere ver qué tiene esto de distinto.' : 'Le contás que hay un plan con pasos, sin rutinas de internet. Ya probó una, y quiere ver qué tiene esto de distinto.'],
+        ['8. Una persona', 'Un cliente con nombre, cómo estaba y qué puede hacer hoy. Se pone en su lugar.'],
+        ['9. Le saca el miedo', '“Y no tenés que pesar la comida.” Estaba esperando la parte difícil, y no vino.'],
+        ['10. Segundo pedido', '“Comentá PDF y te mando lo que les doy a mis clientes cuando arrancan.” Quiere lo mismo que usaron los que acaba de ver.']] },
+      { p: 'Los casos y los números, tuyos y de verdad. Con uno bien contado ya podés empezar.' }] }];
+  var C = {
+    // --- Reels: de la idea al video ---
+    reels: [
+      { id: 'victoria', k: 'Reels · Qué resolver', t: 'Un problema chico por video', c: 'amarillo', b: [
+        { idea: ['Imaginate que alguien te frena en el pasillo y te pide que le expliques, en un minuto y medio, cómo bajar veinte kilos. Le vas a decir que coma menos, que sume proteína y que sea constante. Todo cierto, y ya lo escuchó mil veces.',
+          'Ahora te pregunta qué hacer con las ganas de algo dulce después de almorzar. Eso sí se lo resolvés ahí parado, y mañana se acuerda de vos.'] },
+        { compara: nutri
+          ? [['Demasiado grande', ['“Cómo bajar 20 kilos.”', '“5 claves para comer sano.”']], ['Se resuelve en un video', ['“Qué cenar cuando llegás a las diez y no querés cocinar.”', '“Qué pedir en un cumpleaños para no arrancar de cero el lunes.”']]]
+          : [['Demasiado grande', ['“Cómo cambiar tu cuerpo.”', '“5 claves para entrenar mejor.”']], ['Se resuelve en un video', ['“Qué hacer el día que tenés solo 20 minutos.”', '“Qué hacer si la máquina que te toca está ocupada.”']]] },
+        { p: 'Si le resolviste algo chico hoy mismo, te cree que podés con lo grande.' },
+        { medida: 'Podés decir en una frase qué va a poder hacer hoy el que mire tu video.' }] },
+      { id: 'mirar', k: 'Reels · De dónde salen las ideas', t: 'A quién mira tu cliente cuando no te mira a vos', c: 'azul', b: [
+        { p: 'Nadie sabe de antemano si un video va a funcionar. Lo que sí podés hacer es arrancar por temas que a tu cliente ya lo frenaron. Para eso hay que mirar otras cuentas, y son de dos tipos:' },
+        { dimensiones: [['Los que venden lo mismo que vos', nutri ? 'Otros nutricionistas. Muchos tienen clientes, y sus videos no los ve casi nadie.' : 'Otros entrenadores. Muchos tienen clientes, y sus videos no los ve casi nadie.'],
+          ['Los que se ganan la atención de tu cliente', 'Capaz venden otra cosa, o no venden nada, pero tu cliente los mira todas las noches.']] },
+        { p: nutri ? 'Si trabajás con gente de oficina, seguro miran cuentas de viandas, de organización y de recetas rápidas. De ahí salen mejores ideas que de otro nutricionista que habla para sus colegas.'
+          : 'Si trabajás con madres que no tienen tiempo, seguro miran cuentas de crianza, de organización y de humor sobre la casa. De ahí salen mejores ideas que de otro entrenador que habla para sus colegas.' },
+        { p: 'Si encontrás a alguien que es las dos cosas, vende lo mismo y lo miran mucho, empezá por esa cuenta.' }] },
+      { id: 'buscar', k: 'Reels · De dónde salen las ideas', t: 'Dónde encontrar esas cuentas', c: 'azul', b: [
+        { dimensiones: [['Las que ya conocés', 'Anotá las que te aparecen siempre, y preguntale a tus clientes a quién siguen.'],
+          ['El buscador de Instagram', nutri ? 'Desde el celular, escribí lo que buscaría tu cliente, como “cenas rápidas” o “hinchazón”.' : 'Desde el celular, escribí lo que buscaría tu cliente, como “rutina en casa” o “dolor de espalda”.'],
+          ['Los casos de otros mentores', 'En sus destacadas y en sus páginas muestran a sus clientes. Ahí hay gente de tu mismo rubro que está publicando bien.'],
+          ['Una cuenta aparte', 'Creá una solo para mirar tu nicho. Seguí de 10 a 15 cuentas y no mires otra cosa ahí, así Instagram te trae ideas todos los días.']], compacta: true },
+        { traba: [['Estuviste dos horas y no encontraste nada', 'Es normal, la primera vez lleva tiempo. Si en diez minutos ya tenés la lista, seguramente te conformaste con ideas del montón.']] },
+        { medida: 'Una lista de 10 a 15 cuentas, con sus mejores videos anotados.' }] },
+      { id: 'triple', k: 'Reels · De dónde salen las ideas', t: 'Cómo saber si la idea es buena', c: 'azul', b: [
+        { p: 'Que a vos te guste un video no dice nada. Buscá los que hicieron por lo menos tres veces más vistas de las que esa cuenta hace siempre. Mirá estas dos:' },
+        { tabla: { cab: ['', 'Cuenta grande', 'Cuenta chica'], filas: [['Seguidores', '200.000', '3.000'], ['Lo que hace siempre', '100.000 vistas', '1.000 vistas'], ['Este video', '120.000 vistas', '30.000 vistas'], ['Cuánto más', 'Casi lo mismo', '30 veces más']] } },
+        { p: 'El de la grande tiene más vistas, pero a esa persona ya la iban a mirar igual. En la chica nadie la conocía, así que lo que frenó a la gente fue la idea. Esa es la que te sirve.' },
+        { p: 'Mirá también cuentas en inglés. Las ideas en español ya las vieron muchos, las otras todavía no llegaron.' },
+        { p: 'Y buscá siempre adentro de tu nicho. Un viral de otro tema te trae seguidores que nunca te van a comprar.' }] },
+      { id: 'tuya', k: 'Reels · De dónde salen las ideas', t: 'Cómo hacer tuya una idea que ya funcionó', c: 'azul', b: [
+        { p: 'Copiar el video palabra por palabra se nota, y te trae gente que lo quería a él. Quedate con el tema, y contalo de una de estas dos formas:' },
+        { ejemplo: 'El tema que funcionó: ' + (nutri ? '“Qué desayunar para no tener hambre”' : '“El mejor ejercicio para glúteos”'), filas: nutri
+          ? [['Mejorarla', '“Qué desayunar si a las siete no te entra nada.” Es el mismo tema, para alguien que nadie tuvo en cuenta.'], ['Ir en contra', '“A algunos pacientes les digo que no desayunen tan temprano.” El que lo leyó al revés toda la vida se queda a ver por qué.']]
+          : [['Mejorarla', '“Cómo trabajar glúteos si en tu gimnasio siempre está ocupado el banco.” Es el mismo tema, para alguien que nadie tuvo en cuenta.'], ['Ir en contra', '“A algunas alumnas les saco el hip thrust.” La que lo hace tres veces por semana se queda a ver por qué.']] },
+        { p: 'Si vas en contra, que sea algo que de verdad pensás.' }] },
+      { id: 'repetir', k: 'Reels · De dónde salen las ideas', t: 'Cuánto repetir y cuánto probar', c: 'azul', b: [
+        { idea: [nutri ? 'A un paciente no le cambiás todo el plan cada semana. Dejás lo que le funciona y cada tanto probás algo nuevo. Con tus videos es igual.'
+          : 'A un alumno no le cambiás la rutina entera todas las semanas. Dejás lo que le funciona y cada tanto probás algo nuevo. Con tus videos es igual.'] },
+        { p: 'De cada 10 ideas que grabás:' },
+        { dimensiones: [['Siete que ya funcionaron', n === 1 ? 'Como recién arrancás, salen de otras cuentas de tu nicho.' : 'Tuyas, o de otras cuentas de tu nicho. Un tema que te anduvo bien se puede volver a contar de otra forma.'], ['Dos que funcionaron en otro rubro', 'Las traés al tuyo. Sirven los títulos de YouTube y los asuntos de los mails que abriste.'], ['Una totalmente nueva', 'La que tenés ganas de probar. Si no anda, perdiste una de diez.']] }] },
+      { id: 'gancho', k: 'Reels · El gancho', t: 'Casi todo se decide en la primera frase', c: 'rojo', b: [
+        { idea: ['Acordate de cómo mirás vos Instagram a la noche. El pulgar pasa solo, y un video tiene un segundo para que lo frenes. Nunca llegaste a saber si los demás eran buenos.'] },
+        { p: 'Con los tuyos pasa lo mismo. Si tenés una hora para preparar un video, usá 50 minutos en la primera frase y 10 en el resto.' },
+        { preguntas: ['Elegí un solo tema.', 'Escribí entre 5 y 10 primeras frases distintas.', 'Quedate con la mejor.', 'Volvé a escribirla hasta que no le sobre nada.', 'Recién ahí escribí el resto.'] },
+        { p: 'Antes de grabar, fijate que interese, que suene nueva y que desafíe un poco lo que la persona cree.' },
+        { medida: 'Por cada reel que grabás, entre 5 y 10 primeras frases escritas.' }] },
+      { id: 'ganchos', k: 'Reels · El gancho', t: 'Seis formas de que frenen, y por qué frenan', c: 'rojo', b: [
+        { ejemplo: 'Qué le pasa al que lo escucha', filas: nutri
+          ? [['Curiosidad', '“Hay una comida que le saco a casi todos mis pacientes el primer día.” Quiere saber si es la que comió hoy.'],
+            ['Error', '“Comí ensalada dos años y estaba haciendo todo mal.” Le da miedo estar en la misma.'],
+            ['Ir en contra', '“Dejá de cortar las harinas de noche.” Lo viene haciendo hace meses, necesita saber por qué.'],
+            ['Un culpable', '“La balanza es lo que te hace abandonar.” Siente alivio, creía que el problema era él.'],
+            ['Un cambio', '“Dejó de picotear a la noche, y lo que cambió fue el almuerzo.” Se pone a pensar en qué almorzó.'],
+            ['Una promesa', '“Con diez minutos el domingo te alcanza para toda la semana.” Le parece posible, por eso se queda.']]
+          : [['Curiosidad', '“Hay un ejercicio que le saco a casi todos mis alumnos nuevos.” Quiere saber si es el que hizo hoy.'],
+            ['Error', '“Entrené dos años copiando la rutina de otro.” Le da miedo estar en la misma.'],
+            ['Ir en contra', '“Dejá de hacer abdominales para bajar la panza.” Los hace todos los días, necesita saber por qué.'],
+            ['Un culpable', '“La balanza es lo que te hace abandonar.” Siente alivio, creía que el problema era él.'],
+            ['Un cambio', '“Dejó de faltar, y lo único que le cambié fue el horario.” Se pone a pensar en el suyo.'],
+            ['Una promesa', '“Con dos mancuernas y 40 minutos te alcanza.” Le parece posible, por eso se queda.']] },
+        { p: 'Todas dejan algo abierto, y la persona se queda para cerrarlo. Cuando contás un cambio o un error, que haya pasado de verdad.' }] },
+      { id: 'ganchos-no', k: 'Reels · El gancho', t: 'Por qué siguen de largo', c: 'rojo', b: [
+        { traba: [['Arrancás llamándolo', '“Si sos un profesional ocupado que quiere bajar de peso…” suena a aviso, y los avisos se pasan. Contá lo que le pasa y se reconoce solo.'],
+          ['Hablás de algo enorme', (nutri ? '“La mejor forma de comer sano”' : '“La mejor forma de entrenar”') + ' le sirve a todos, y nadie siente que es para él.'],
+          ['Tardás en llegar', 'Tenés menos de tres segundos. El saludo y tu nombre pueden ir después.'],
+          ['Prometés demasiado', 'Si no te lo cree, se va, y encima se queda con que vendés humo.']], rotulo: '' },
+        { p: 'Usá también las palabras que usa tu cliente. ' + (nutri ? 'El que pesa la comida sabe qué es “llegar a la proteína”,' : 'El que entrena hace rato sabe qué es “estancarse en banca”,') + ' se queda porque hablás como él, y el que no entiende sigue de largo, que está bien.' },
+        { p: 'Todo esto vale igual para la primera historia del día.' }] },
+      { id: 'armar', k: 'Reels · El video', t: 'Tres formas de armarlo', c: 'amarillo', b: [
+        { p: 'Lo que sigue depende de lo que prometiste en la primera frase:' },
+        { dimensiones: [['Paso a paso', 'La frase, tres o cuatro pasos, y el pedido. Va cuando prometiste enseñar a hacer algo.'],
+          ['Problema y solución', 'La frase, qué le está pasando, cómo se resuelve, y el pedido. Va cuando abriste con algo que le molesta.'],
+          ['Lo que hacen todos', 'La frase, lo que hace la mayoría, por qué no alcanza, la otra forma, y el pedido. Va cuando fuiste en contra de algo.']] },
+        { p: 'Hablá como le hablás a un ' + (nutri ? 'paciente' : 'alumno') + ' que recién empieza. Si un chico de diez años no lo entendería, decilo más fácil.' }] },
+      { id: 'pedido', k: 'Reels · El pedido', t: 'Qué hace que alguien comente', c: 'rojo', b: [
+        { compara: nutri
+          ? [['Lo lee y sigue', ['“Comentá GUÍA y te mando mi guía de nutrición.”']], ['Lo lee y comenta', ['“Comentá CENA y te mando tres cenas de 15 minutos para cuando llegás sin ganas de cocinar.”']]]
+          : [['Lo lee y sigue', ['“Comentá GUÍA y te mando mi guía de entrenamiento.”']], ['Lo lee y comenta', ['“Comentá CASA y te mando la rutina de 20 minutos que usan mis alumnos cuando no llegan al gimnasio.”']]] },
+        { p: 'Con el primero se imagina un PDF largo que no va a abrir. Con el segundo ya se ve usándolo esta noche. Antes de comentar, sin darse cuenta, se contesta cuatro cosas:' },
+        { preguntas: ['¿Qué me llevo?', '¿Me va a servir a mí?', '¿Cuánto tardo?', '¿Cuánto me cuesta hacerlo?'] },
+        { p: 'Un regalo chico que se usa hoy le gana a uno enorme que queda para después. Y tiene que ser la continuación del video, ' + (nutri ? 'si hablaste de cenas, regalá cenas.' : 'si hablaste de la espalda, regalá algo para la espalda.') }] },
+      { id: 'pedido-donde', k: 'Reels · El pedido', t: 'Decirlo en el video o escribirlo abajo', c: 'rojo', b: [
+        { compara: [['Lo decís', ['Cuando le estás hablando a la cámara.', 'Queda natural, como cerrar una charla.']], ['Lo escribís en la descripción', ['Cuando es una charla con otro, o querés que lo miren hasta el final.', 'Apenas pedís algo, mucha gente se va.']]] },
+        { p: 'Si lo escribís, que sea lo primero de la descripción. Antes de tocar “más” se lee un solo renglón, y ahí tienen que estar la palabra y lo que se lleva.' },
+        { p: 'La palabra, corta y fácil de escribir. El que está acostado con el celular en una mano no va a tipear una frase.' },
+        { p: n === 1 ? 'En tu etapa, pedí algo en 8 de cada 10 videos o más. Tenés miedo de cansar a tu audiencia, y la mayoría todavía no te vio nunca.' : 'La mayoría de tus reels puede terminar así. El pedido de venta dejalo para las historias.' },
+        { medida: 'Cuántos comentarios con la palabra te trajo cada reel.' }] },
+      { id: 'formato', k: 'Reels · El formato', t: 'Cómo grabarlo', c: 'amarillo', b: [
+        { p: 'El mejor formato cambia según el nicho y el momento. Arrancá por el que más se repite en los videos de tu lista:' },
+        { dimensiones: [['Hablando a cámara', 'Para explicar algo y que te conozcan la cara.'], ['Selfie, sin editar', 'Para contar algo como se lo contarías a un amigo.'], ['Pantalla dividida', nutri ? 'Vos arriba, y abajo el plato o la etiqueta que estás explicando.' : 'Vos arriba, y abajo el ejercicio que estás corrigiendo.'], ['Con una pizarra', 'Para mostrar cómo se relacionan dos o tres cosas.'], ['Charla con otra persona', 'De costado, sin mirar a cámara. El pedido va escrito abajo.']], compacta: true },
+        { p: 'Los carruseles son más fáciles, pero ahí no te ven la cara ni te escuchan. Usalos para repetir un tema que ya te funcionó en un reel.' }] },
+      { id: 'tanda', k: 'Reels · Hacerlo todas las semanas', t: 'Grabá todo junto', c: 'amarillo', b: [
+        { idea: [nutri ? 'Sabés lo que pasa con el que decide qué comer cuando ya tiene hambre. Con el que decide qué grabar a las nueve de la noche pasa lo mismo.' : 'Sabés lo que pasa con el que va al gimnasio sin saber qué le toca. Da vueltas, hace dos cosas y se va. Con el que se sienta a grabar sin nada escrito pasa lo mismo.'] },
+        { agenda: n === 1
+          ? [['Día 1', 'Elegí 7 temas de tu lista.'], ['Día 2', 'Escribí los 7, empezando por la primera frase.'], ['Día 3', 'Grabá los 7 de una sentada.'], ['Día 4', 'Editalos y dejalos programados, uno por día.'], ['Día 7', 'Mirá cuáles anduvieron, y de ahí salen los próximos.']]
+          : [['Día 1', 'Elegí de 3 a 7 temas de tu lista.'], ['Día 2', 'Escribilos, empezando por la primera frase.'], ['Día 3', 'Grabá todos de una sentada.'], ['Día 4', 'Editalos y dejalos programados.'], ['Día 7', 'Mirá cuáles anduvieron, y de ahí salen los próximos.']] },
+        { medida: 'El lunes ya está programado lo que sale en la semana.' }] },
+    ],
+    // --- Solo en la etapa 1: qué cambia cuando todavía te ve poca gente ---
+    arranque: n === 1 ? [
+      { id: 'arranque', k: 'Si arrancás de cero', t: 'Primero que te vean', c: 'azul', b: [
+        { idea: ['Con 200 seguidores, la mejor historia del mundo la ven 40 personas, y la mitad son familia. Un reel, en cambio, se lo muestran a gente que no te conoce.'] },
+        { p: 'Por eso en esta etapa el esfuerzo grande va en los reels. Las historias subilas igual, para charlar con los que van llegando.' },
+        { lista: ['Apuntá a 7 reels por semana. Con cada uno vas viendo qué le interesa a tu gente, y cuantos más hacés antes te enterás.', 'Que cada uno deje algo que se pueda usar. El que se lleva algo te empieza a ver como alguien que sabe, aunque no te conozca.', 'Tu historia contala más adelante. Hoy el que te ve pregunta qué le sirve a él.'] },
+        { medida: 'Reels publicados esta semana, y cuál trajo más gente nueva.' }] }] : [],
+    // --- Historias: cuánto es normal y cómo levantarlas ---
+    historias: [
+      { id: 'vistas', k: 'Historias · Tus vistas', t: '¿Son pocas las vistas que tenés?', c: 'azul', b: [
+        { p: 'Dividí las vistas de tu primera historia del día por tus seguidores. Como referencia, esto es lo normal:' },
+        { tabla: { cab: ['Seguidores', 'Te ven'], filas: [['Hasta 1.000', 'de 15 a 50 de cada 100'], ['Hasta 10.000', 'de 10 a 40 de cada 100'], ['Hasta 50.000', 'de 7 a 30 de cada 100'], ['Hasta 150.000', 'de 5 a 20 de cada 100'], ['Más de 150.000', 'de 3 a 10 de cada 100']] } },
+        { p: 'Por ejemplo, con 3.000 seguidores lo normal es que te vean entre 300 y 1.200 personas. Cuantos más seguidores, más baja la cuenta, le pasa a todos.' },
+        { p: n === 1 ? 'Si tenés pocos seguidores, no te preocupes por esto todavía, lo que te falta es gente nueva y eso lo traen los reels.' : 'Si estás por debajo, antes de vender hay que lograr que te vuelvan a mirar. Es lo que sigue.' }] },
+    ].concat(n === 1 ? [] : [
+      { id: 'revivir', k: 'Historias · Tus vistas', t: 'Cómo hacer que te vuelvan a mirar', c: 'azul', b: [
+        { idea: ['Pensá en ese conocido que solo te escribe cuando necesita algo. Ves su nombre en la pantalla y ya no abrís. Si tus historias venden todos los días, te están haciendo lo mismo a vos.'] },
+        { p: 'Durante dos semanas:' },
+        { lista: ['No vendas nada.', 'Regalá un recurso tres veces por semana, a cambio de una palabra.', 'Subí historias 6 días, en una secuencia de 3 a 5.', 'Más texto que video, y corto.', 'Esperá a que se vayan las de ayer antes de subir las de hoy, o archivalas. Así la primera que ven es la mejor.'] },
+        { p: 'Cada respuesta le muestra a Instagram que le interesás a esa persona. Por eso va primero el recurso, y la venta vuelve después.' },
+        { medida: 'Vistas de la primera historia de cada día, anotadas durante las dos semanas.' }] }], [
+      { id: 'regalo', k: 'Historias · Tus vistas', t: 'Tres maneras de regalar algo y que te lo pidan', c: 'rojo', b: [
+        { ejemplo: 'Por qué funcionan', filas: [['Mostrar que hay mucho adentro', 'Una captura de la carpeta llena, con los nombres a la vista. Ve siete cosas que le sirven, y le parece raro que sea gratis.'],
+          ['Mostrar la reacción de otro', nutri ? 'Le mandaste el recurso a un paciente y subís lo que te contestó. No lo estás recomendando vos.' : 'Le mandaste el recurso a un alumno y subís lo que te contestó. No lo estás recomendando vos.'],
+          ['Mostrar solo una parte', 'Se ve algo, pero no todo. Para saber qué es, tiene que pedirlo.']] },
+        { p: 'Las tres se arman en tres historias. La primera despierta curiosidad, la segunda muestra que existe, y la tercera dice qué palabra mandar.' },
+        { p: 'Si decís que es por 24 horas, sacalo a las 24 horas. Y si mostrás un mensaje, que sea real y con permiso. Te creen una sola vez.' }] }]),
+    // --- Desde la etapa 3: el contenido sale de las ventas ---
+    angulos: n >= 3 ? [
+      { id: 'angulos', k: 'Ideas que ya tenés', t: 'Tus próximos reels ya te los dijeron tus clientes', c: 'amarillo', b: [
+        { idea: ['Cuando grabás lo que se te ocurre, adivinás. Y mientras tanto tenés veinte llamadas donde la gente te contó, con sus palabras, qué le pasa y por qué te iba a pagar.'] },
+        { dimensiones: [['Tus charlas por DM', 'Releé las últimas 50 que terminaron en llamada. Anotá cómo cuentan lo que les pasa, tal cual lo escriben.'],
+          ['Tus llamadas de venta', 'Transcribí unas 20, hayan comprado o no, y buscá qué frases se repiten.'],
+          ['Los que recién entran', 'Preguntales qué los hizo decidirse, por qué con vos, y qué sería lo único que tendría que pasar para que haya valido la pena.']] },
+        { p: 'Lo que se repite en tres personas distintas es tu próximo reel, y la primera frase ya está escrita con sus palabras.' },
+        { medida: 'Una lista de temas que te dijeron clientes, con la frase textual al lado de cada uno.' }] }] : [],
+    // --- Desde la etapa 3: anuncios para sumar seguidores ---
+    anuncios: n >= 3 ? [
+      { id: 'anuncios-listo', k: 'Anuncios · Antes de poner plata', t: 'Cómo saber si ya estás listo', c: 'azul', b: [
+        { p: 'Un anuncio lleva gente a tu perfil, y lo primero que hace esa persona es mirar qué hay. Fijate que tengas:' },
+        { lista: ['Un perfil que deja claro a quién ayudás.', 'Entre 30 y 60 videos publicados. Si todavía no te salen los gratis, los pagos te van a salir caros.', 'Una oferta que ya le vendiste a gente que no te conocía.', 'Publicaciones fijadas que terminen pidiendo una palabra, y destacadas con resultados.'] },
+        { medida: 'Las cuatro cosas de la lista, antes del primer anuncio.' }] },
+      { id: 'anuncios-seguidores', k: 'Anuncios · Por dónde empezar', t: 'Anuncios para que te siga la gente correcta', c: 'azul', b: [
+        { p: 'El primer anuncio no tiene que vender. Le mostrás un buen video a alguien parecido a tu cliente, te sigue, y el resto lo hace tu contenido.' },
+        { dimensiones: [['Un dato que no sabía', 'Abrís con algo que hace mal, le explicás por qué, le mostrás qué hacer, y ofrecés la guía completa.'],
+          ['Lo que todos creen', 'Vas contra la costumbre, mostrás un resultado real, y das tantos pasos útiles que le conviene pedirte el resumen.'],
+          ['Alguien como él', 'Nombrás su situación, mostrás a un cliente que estaba igual, y lo invitás a seguirte.']] },
+        { p: 'Acá sí conviene nombrar a quién le hablás. En un reel común eso te frena, en un anuncio te ahorra plata, porque el que no es tu cliente sigue de largo.' }] },
+      { id: 'anuncios-armar', k: 'Anuncios · Por dónde empezar', t: 'La primera campaña, sin complicarla', c: 'azul', b: [
+        { preguntas: ['Subí el video primero a tu cuenta, y usá esa misma publicación en el anuncio.', 'Elegí los que te trajeron buenos clientes, aunque tengan menos vistas.', 'Hacé una campaña de tráfico solo en Instagram, con un conjunto de anuncios por video.', 'Arrancá con unos 5 dólares por día en cada uno.', 'Dejá afuera a los que ya te siguen.', 'Esperá tres días antes de apagar algo.'] },
+        { p: 'Cuando uno funcione, hacé variaciones. La misma primera frase con otro desarrollo, o el mismo desarrollo con otra primera frase. Así sabés qué parte era la buena.' },
+        { traba: [['Te siguen, pero no te escriben', 'Mirá qué video los trajo. Capaz le gusta a mucha gente que nunca te va a comprar.']] },
+        { medida: 'Cuánto te sale cada seguidor nuevo, y cuántos de ellos te escriben en el mes.' }] }] : [],
+  };
+  // El video por dentro va después de "Tres formas de armarlo" o de "Anuncios para que te siga la gente correcta"
+  var donde = n >= 3 ? C.anuncios : C.reels, tras = donde.map(function (x) { return x.id; }).indexOf(n >= 3 ? 'anuncios-seguidores' : 'armar');
+  [].splice.apply(donde, [tras + 1, 0].concat(VIDEO));
+  return C;
+};
