@@ -41,6 +41,8 @@
   ],
   "functions": {
     "api/recurso.js": { "maxDuration": 60 },
+    "api/cita.js": { "maxDuration": 60 },
+    "api/baja.js": { "maxDuration": 60 },
     "api/evento.js": { "maxDuration": 10 },
     "api/reintentar-meta.js": { "maxDuration": 60 }
   },

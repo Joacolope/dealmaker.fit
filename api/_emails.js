@@ -15,6 +15,7 @@ const crypto = require('crypto');
 const { neon } = require('@neondatabase/serverless');
 const { waitUntil } = require('@vercel/functions');
 const TEXTOS = require('./_emails-textos');
+const TABLAS = require('./_emails-tablas');
 
 const SITIO = 'https://dealmakerconsulting.com';
 const PLAN = 'https://plan.dealmakerconsulting.com';
@@ -53,7 +54,15 @@ function activo(email) {
   return !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production';
 }
 
-const consulta = (texto, valores) => neon(process.env.DATABASE_URL).query(texto, valores);
+// Si las tablas todavía no existen (42P01), las crea y repite. Dos pedidos juntos pueden crearlas a la vez: el segundo se ignora.
+async function consulta(texto, valores) {
+  const sql = neon(process.env.DATABASE_URL);
+  try { return await sql.query(texto, valores); } catch (e) {
+    if (e.code !== '42P01') throw e;
+    for (const t of TABLAS) await sql.query(t).catch(x => { if (!['23505', '42P07', '42710'].includes(x.code)) throw x; });
+    return sql.query(texto, valores);
+  }
+}
 
 // ---------- Horarios en la zona de la persona ----------
 function zonaValida(z) {
