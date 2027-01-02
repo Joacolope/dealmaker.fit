@@ -49,6 +49,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <!-- ===== Hero + VSL ===== -->
   <section class="hero">
+    <!-- Llega del quiz del plan en verde (califica del todo): aviso arriba del hero. Lo muestra assets/landing.js -->
+    <div class="de-plan" id="de-plan" hidden>
+      <p>Mirá el video y elegí tu horario acá abajo. <a class="de-plan-wa" target="_blank" rel="noopener">O pedí solo tu plan por WhatsApp</a></p>
+    </div>
     <p class="eyebrow">Para entrenadores y nutricionistas</p>
     <!-- Sin cifras de ingresos ni plazos: Meta rechaza anuncios que llevan a promesas de ganancias (ver "Promesas y Meta" en README) -->
     <h1>El sistema con el que +200 entrenadores y nutricionistas consiguen <mark>asesorados online</mark></h1>
@@ -69,7 +73,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="section-head">
       <p class="kicker">Casos de éxito</p>
       <h2>Mirá lo que lograron otros entrenadores y nutricionistas como vos</h2>
-      <p class="section-sub">Profesionales de la salud deportiva como vos</p>
       <p class="casos-nota">Son casos individuales. Los resultados varían según cada persona y no están garantizados.</p>
     </div>
     <!-- Los testimonios se cargan desde assets/casos.js -->
@@ -119,6 +122,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <iframe data-src="https://api.leadconnectorhq.com/widget/booking/pRFjQaIoSsOr8Kms5skX" src="about:blank" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="pRFjQaIoSsOr8Kms5skX_presentacion" title="Calendario"></iframe>
     </div>
     <p class="calendar-fallback">¿No ves el calendario? <a href="https://api.leadconnectorhq.com/widget/booking/pRFjQaIoSsOr8Kms5skX" target="_blank" rel="noopener">Abrilo acá</a></p>
+    <p class="de-plan-pie" id="de-plan-pie" hidden>¿Preferís ver primero tu plan? <a class="de-plan-wa" target="_blank" rel="noopener">Pedilo por WhatsApp</a></p>
   </section>
 
   <!-- ===== Preguntas frecuentes ===== -->
@@ -152,7 +156,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <details class="faq-item">
         <summary><span class="faq-num">04</span><span class="faq-q">¿Sirve si estoy arrancando de cero?</span><span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-answer">
-          <p>Si ya ejercés como profesional de la salud deportiva, sí: partimos de tu experiencia para definir a quién ayudás, qué problema resolvés y cómo ofrecerlo online.</p>
+          <p>Si ya trabajás como entrenador o nutricionista, sí: partimos de tu experiencia para definir a quién ayudás, qué problema resolvés y cómo ofrecerlo online.</p>
           <p>No necesitás tener clientes online ni una marca armada. Eso es justamente lo que construimos.</p>
         </div>
       </details>
@@ -164,7 +168,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <footer class="site-footer">
   <p class="pie-marca" aria-hidden="true">DealMaker <span>FIT</span></p>
   <ul class="pie-sellos"><li>+200 clientes</li></ul>
-  <p>Copyright 2024, Ramiro Previley All rights reserved.This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc</p>
+  <p>Copyright 2027, Ramiro Previley All rights reserved.This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc</p>
 </footer>
 
 <!-- ===== Barra fija con la promesa + botón (aparece al scrollear y se oculta al llegar a la agenda) ===== -->
@@ -174,6 +178,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <script src="/assets/casos.js"></script>
+<script src="/assets/mensaje-wa.js"></script>
 <script src="/assets/landing.js"></script>
 </body>
 </html>

@@ -1,6 +1,9 @@
-// Formulario del Roadmap DealMaker FIT: 4 pasos, valida solo el formato y la calificación la decide el servidor.
-// Orden: arranca con un toque, sin escribir nada. ¿A qué te dedicás? → ¿cuánto estás generando al mes? (USD)
-// → ¿en qué necesitás más ayuda? → nombre, email, WhatsApp e Instagram. "Recibir mi roadmap" envía todo.
+// Formulario del Roadmap DealMaker FIT: 8 pasos, valida solo el formato y la calificación la decide el servidor.
+// Orden: primero los datos de contacto (nombre, WhatsApp, email e Instagram) y después 7 preguntas de un toque:
+// a qué te dedicás → cómo trabajás → horas de presencial → cuánto generás (USD) → asesorados online → qué te frena
+// → si publicás contenido. El último toque envía todo.
+// Al pasar el paso 1 el contacto se guarda como registro parcial (api/recurso.js), por si la persona abandona.
+// También queda en la cookie dm_lead (30 días), para que la aplicación a la llamada (/aplicar) no vuelva a pedir lo mismo.
 // Nada personal viaja en la URL: nombre, Instagram y profesión van por sessionStorage.
 (function () {
   var form = document.getElementById('lm-form');
@@ -8,7 +11,9 @@
   var pasos = form.querySelectorAll('.paso');
   var respuestas = {};
   var actual = 1;
-  var ULTIMO = 4;
+  var ULTIMO = 8;
+  var contacto = null;       // datos del paso 1, ya validados
+  var parcialEnviado = '';   // último contacto que se guardó como parcial
   var barra = form.querySelector('.progreso .barra');
   var atras = form.querySelector('.progreso .atras');
 
@@ -34,7 +39,7 @@
         paso.querySelectorAll('.opcion').forEach(function (x) { x.classList.remove('elegida'); });
         b.classList.add('elegida');
         respuestas[paso.getAttribute('data-campo')] = b.getAttribute('data-valor');
-        setTimeout(function () { ir(siguiente(n)); }, 160);
+        setTimeout(function () { if (n < ULTIMO) ir(siguiente(n)); else enviar(paso); }, 160);
       });
     });
   });
@@ -68,10 +73,10 @@
     c.addEventListener(c.tagName === 'SELECT' ? 'change' : 'input', function () { c.classList.remove('invalido'); });
   });
 
-  // Último paso: Enter o "Recibir mi roadmap" valida el contacto y envía todo
+  // Paso 1: Enter o "Siguiente" valida el contacto, lo guarda como parcial y pasa a las preguntas
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (actual !== ULTIMO) return;
+    if (actual !== 1) return;
     var paso = form.querySelector('.paso[data-paso="' + actual + '"]');
     var f = form.elements;
     paso.querySelector('.error').hidden = true;
@@ -89,33 +94,71 @@
     if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) return mostrarError(paso, 'Escribí tu usuario de Instagram, por ejemplo @ramiro.previley.', f.instagram);
 
     if (document.activeElement) document.activeElement.blur();
-    enviar(paso, { nombre: nombre, email: email, ig: ig, telefono: pre[1] + ' ' + digitos, pais: pre[0], codigo_pais: pre[1] });
+    contacto = { nombre: nombre, email: email, ig: ig, telefono: pre[1] + ' ' + digitos, pais: pre[0], codigo_pais: pre[1] };
+    guardarParcial();
+    recordarLead();
+    ir(2);
   });
 
-  // Envío: el botón del último paso muestra "Un segundo…" mientras tanto
-  function enviar(paso, datos) {
-    if (!respuestas.profesion) return ir(1);
-    if (!respuestas.facturacion) return ir(2);
-    if (!respuestas.bottleneck) return ir(3);
-    var boton = paso.querySelector('.boton');
-    var controles = paso.querySelectorAll('button, input, select');
-    var texto = boton.textContent;
-    controles.forEach(function (x) { x.disabled = true; });
-    boton.textContent = 'Un segundo…';
+  // Cookie dm_lead: contacto, profesión e ingresos, compartida con dealmakerconsulting.com/aplicar (assets/aplicar.js)
+  function recordarLead() {
+    var l = { n: contacto.nombre, e: contacto.email, t: contacto.telefono, p: contacto.pais, cp: contacto.codigo_pais, ig: contacto.ig };
+    if (respuestas.profesion) l.pr = respuestas.profesion;
+    if (respuestas.facturacion) l.f = respuestas.facturacion;
+    var dominio = /(^|\.)dealmakerconsulting\.com$/.test(location.hostname) ? '; Domain=dealmakerconsulting.com' : '';
+    try { document.cookie = 'dm_lead=' + encodeURIComponent(JSON.stringify(l)) + '; Path=/; Max-Age=2592000; SameSite=Lax; Secure' + dominio; } catch (e) {}
+  }
 
+  // Lo que viaja en los dos envíos (parcial y completo): contacto y de dónde vino la visita
+  function base() {
     var q = new URLSearchParams(location.search);
-    var cuerpo = {
-      nombre: datos.nombre, email: datos.email, instagram: datos.ig,
-      telefono: datos.telefono, pais: datos.pais, codigo_pais: datos.codigo_pais, zona_horaria: zona,
-      ejerce: respuestas.facturacion === 'nada' ? 'no' : 'si', profesion: respuestas.profesion, facturacion: respuestas.facturacion,
-      bottleneck: respuestas.bottleneck,
+    return {
+      nombre: contacto.nombre, email: contacto.email, instagram: contacto.ig,
+      telefono: contacto.telefono, pais: contacto.pais, codigo_pais: contacto.codigo_pais, zona_horaria: zona,
       utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
       utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '',
       utm_term: q.get('utm_term') || '', utm_id: q.get('utm_id') || '',
-      fbclid: q.get('fbclid') || '', fbp: cookie('_fbp'), fbc: cookie('_fbc'),
-      pagina: location.href, website: form.elements.website.value,
+      fbclid: q.get('fbclid') || '', pagina: location.href, website: form.elements.website.value
+    };
+  }
+
+  // Registro parcial: sale una vez por contacto, sin esperar la respuesta. No va a Meta.
+  function guardarParcial() {
+    var huella = JSON.stringify(contacto);
+    if (huella === parcialEnviado) return;
+    parcialEnviado = huella;
+    var cuerpo = base();
+    cuerpo.parcial = true;
+    try {
+      fetch('/api/recurso', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo), keepalive: true })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  // Envío: mientras tanto el último paso muestra "Armando tu plan…" y no deja tocar otra opción
+  var CAMPOS = ['profesion', 'modalidad', 'horas', 'facturacion', 'asesorados', 'bottleneck', 'contenido'];
+  function enviar(paso) {
+    if (!contacto) return ir(1);
+    for (var k = 0; k < CAMPOS.length; k++) { if (!respuestas[CAMPOS[k]]) return ir(k + 2); }
+    var datos = contacto;
+    var controles = paso.querySelectorAll('button');
+    var aviso = paso.querySelector('.enviando');
+    controles.forEach(function (x) { x.disabled = true; });
+    atras.disabled = true;
+    paso.querySelector('.error').hidden = true;
+    aviso.hidden = false;
+    recordarLead();
+
+    var q = new URLSearchParams(location.search);
+    var cuerpo = base();
+    var extra = {
+      ejerce: respuestas.facturacion === 'nada' ? 'no' : 'si', profesion: respuestas.profesion, facturacion: respuestas.facturacion,
+      bottleneck: respuestas.bottleneck, modalidad: respuestas.modalidad, horas: respuestas.horas,
+      asesorados: respuestas.asesorados, contenido: respuestas.contenido,
+      fbp: cookie('_fbp'), fbc: cookie('_fbc'),
       test_event_code: q.get('test_event_code') || ''
     };
+    for (var x in extra) cuerpo[x] = extra[x];
 
     // Si falla una vez (red, servidor lento), se reintenta solo a los 1,5 s antes de avisar
     var pedir = function () {
@@ -125,16 +168,38 @@
     pedir()
       .catch(function () { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(pedir); })
       .then(function (j) {
-        var c = encodeURIComponent(respuestas.facturacion);
-        // No califica (empleado, estudiante o menos de USD 1.000): va directo a su roadmap.
-        // Solo el que califica pasa a WhatsApp. La etapa (qué documento recibe) sale siempre de la facturación.
-        if (!j.califica) {
-          location.href = '/confirmacion-1?e=' + (j.etapa || 1) + '&c=' + c;
+        // Semáforo (lo decide el servidor):
+        //   rojo     no califica: pide el plan por WhatsApp y queda en el seguimiento por email.
+        //   amarillo califica: pide el plan por WhatsApp y el setter busca agendarle la llamada.
+        //   verde    califica del todo: va directo a la landing (video + calendario), con la opción de pedir el plan por WhatsApp.
+        // La etapa (qué documento recibe) sale siempre de la facturación. Nada de esto es un dato personal.
+        var semaforo = j.semaforo || (j.califica ? 'amarillo' : 'rojo');
+        var datosLink = 'e=' + (j.etapa || 1) + '&c=' + encodeURIComponent(respuestas.facturacion) +
+          '&v=' + encodeURIComponent(respuestas.profesion) + '&b=' + encodeURIComponent(respuestas.bottleneck);
+        // Las respuestas en 6 dígitos (las arma el servidor): con eso el plan abre con su cuello de botella
+        var dPlan = (String(j.url || '').match(/[?&]d=([0-9-]{6})(?:&|$)/) || [])[1];
+        if (dPlan) datosLink += '&d=' + dPlan;
+        try { sessionStorage.setItem('lm', JSON.stringify({ n: datos.nombre.split(/\s+/)[0], ig: datos.ig, pr: respuestas.profesion, cb: respuestas.bottleneck })); } catch (err) {}
+
+        if (semaforo === 'verde') {
+          // Lead: el servidor ya lo mandó a Meta; el píxel manda el mismo acá, antes de salir a la landing (mismo event_id)
+          if (j.evento && j.evento.id && window.dmMeta && window.dmMeta.pixel) window.dmMeta.pixel(j.evento.nombre, j.evento.id, j.evento.custom);
+          var destino = 'de=plan&' + datosLink;
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'].forEach(function (k) {
+            if (q.get(k)) destino += '&' + k + '=' + encodeURIComponent(q.get(k));
+          });
+          try { sessionStorage.setItem('dm_de_plan', datosLink); } catch (err) {}
+          // En plan.dealmakerconsulting.com la landing es el dominio principal. En la vista previa de Vercel se sale del
+          // "modo plan" (/?plan=0) y los datos del link viajan en sessionStorage.
+          var landing = /^plan\./.test(location.hostname)
+            ? location.protocol + '//' + location.host.replace(/^plan\./, '') + '/?' + destino
+            : '/?plan=0';
+          setTimeout(function () { location.href = landing; }, 350);
           return;
         }
+
         try {
-          sessionStorage.setItem('lm', JSON.stringify({ n: datos.nombre.split(/\s+/)[0], ig: datos.ig, pr: respuestas.profesion, cb: respuestas.bottleneck }));
-          // Lead: el servidor ya lo mandó a Meta; la página que sigue lo manda por el píxel con el mismo event_id (api/medicion.js).
+          // Lead (solo amarillo): la página que sigue lo manda por el píxel con el mismo event_id (api/medicion.js).
           // Los datos de la persona quedan en esta pestaña solo hasta que carga esa página, para la coincidencia del píxel.
           if (j.evento && j.evento.id) {
             var partes = datos.nombre.toLowerCase().split(/\s+/);
@@ -143,13 +208,14 @@
             sessionStorage.setItem('dm_meta_pendiente', JSON.stringify({ n: j.evento.nombre, id: j.evento.id, c: j.evento.custom, ud: ud }));
           }
         } catch (err) {}
-        // b = opción del principal desafío (no es un dato personal)
-        location.href = '/confirmacion-2?e=' + j.etapa + '&c=' + c + '&v=' + encodeURIComponent(respuestas.profesion) + '&b=' + encodeURIComponent(respuestas.bottleneck);
+        location.href = '/confirmacion-2?' + datosLink + '&s=' + semaforo;
       })
       .catch(function () {
         controles.forEach(function (x) { x.disabled = false; });
-        boton.textContent = texto;
-        mostrarError(paso, 'No se pudo enviar. Probá de nuevo.');
+        atras.disabled = false;
+        aviso.hidden = true;
+        paso.querySelectorAll('.opcion').forEach(function (x) { x.classList.remove('elegida'); });
+        mostrarError(paso, 'No se pudo enviar. Tocá tu respuesta de nuevo.');
       });
   }
 })();

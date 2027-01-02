@@ -33,68 +33,28 @@
       <div class="burbuja" id="mensaje"></div>
       <p>Solamente hacé clic en enviar en WhatsApp</p>
     </div>
-    <p class="privacidad">🔒 Privacidad de datos: tus datos solo se usan para contactarte por tu plan.</p>
+    <p class="privacidad">🔒 Usamos tus datos para contactarte por tu plan. No los vendemos.</p>
   </section>
 </main>
 <footer class="pie">
   <p>Los resultados individuales pueden variar. Lo que logra cada profesional depende de su punto de partida, su dedicación y su implementación.</p>
-  <p>© 2026 DealMaker</p>
+  <p>© 2027 DealMaker</p>
 </footer>
+<script src="/assets/mensaje-wa.js"></script>
 <script>
 (function () {
-  // Número de WhatsApp (formato wa.me: código de país + número, sin + ni espacios)
-  var WHATSAPP = '5492235910559';   // +54 9 2235 91-0559
-  // Rango declarado (c) -> texto del mensaje ("hoy genero … USD al mes")
-  var RANGO = {
-    '1000-2000': 'entre 1.000 y 2.000', '2000-3000': 'entre 2.000 y 3.000', '3000-4000': 'entre 3.000 y 4.000',
-    '4000-5000': 'entre 4.000 y 5.000', 'mas-5000': 'más de 5.000',
-    '1000-3000': 'entre 1.000 y 3.000', '3000-5000': 'entre 3.000 y 5.000', 'menos-1000': 'menos de 1.000'
-  };
-  // En qué necesita más ayuda (paso 3, b) -> "donde más ayuda necesito es …"
-  var AYUDA = {
-    captar: 'conseguir clientes por redes sociales',
-    estables: 'tener ingresos más estables',
-    presencial: 'dejar de depender de lo presencial y generar nuevas fuentes de ingresos',
-    organico: 'mejorar mi contenido orgánico',
-    publicidad: 'optimizar mis campañas de publicidad',
-    equipo: 'armar equipo y saber delegar',
-    // Opciones anteriores del formulario
-    clientes: 'conseguir más clientes',
-    contenido: 'saber qué contenido subir para atraer clientes',
-    convertir: 'convertir en clientes a mis seguidores',
-    precios: 'cobrar más por lo que hago',
-    tiempo: 'que no todo dependa de mí',
-    diferenciacion: 'diferenciarme en mi mercado',
-    leads: 'conseguir más leads',
-    calificados: 'conseguir leads más calificados',
-    conversion: 'convertir mejor a los leads que ya genero',
-    escalar: 'escalar sin depender de mí'
-  };
-  var PROFESION = {
-    online: 'entrenador online', entrenador: 'entrenador personal', nutricionista: 'nutricionista', kinesiologo: 'kinesiólogo',
-    osteopata: 'osteópata'
-  };
-
+  // El mensaje sale de /assets/mensaje-wa.js (el mismo que usa la landing). La profesión y qué lo frena vienen en el link (v, b);
+  // si no, de lo que guardó el formulario. Acá llegan el rojo y el amarillo del semáforo (s); el verde va a la landing.
   var q = new URLSearchParams(location.search);
   var lm = {};
   try { lm = JSON.parse(sessionStorage.getItem('lm') || '{}'); } catch (e) {}
-  // La profesión viene en el link (v); si no, de lo que guardó el formulario
-  var profesion = PROFESION[q.get('v')] || PROFESION[lm.pr];
-  var rango = RANGO[q.get('c')];
-  var ayuda = AYUDA[q.get('b')] || AYUDA[lm.cb];
-  // "Hola! Quiero recibir mi plan para conseguir asesorados online con mi contenido. Soy {profesión}, hoy genero {rango} USD al mes
-  //  y donde más ayuda necesito es en {ayuda}." Si falta un dato, esa parte no va.
-  var partes = [];
-  if (profesion) partes.push('Soy ' + profesion);
-  if (rango) partes.push((partes.length ? 'hoy genero ' : 'Hoy genero ') + rango + ' USD al mes');
-  var frase = partes.join(', ');
-  if (ayuda) frase += (frase ? ' y donde' : 'Donde') + ' más ayuda necesito es en ' + ayuda;
-  var mensaje = 'Hola! Quiero recibir mi plan para conseguir asesorados online con mi contenido.' + (frase ? ' ' + frase + '.' : '');
+  var wa = window.dmWhatsApp({ v: q.get('v') || lm.pr, c: q.get('c'), b: q.get('b') || lm.cb });
+  var mensaje = wa.mensaje;
   document.getElementById('mensaje').textContent = mensaje;
 
   var boton = document.getElementById('wa');
-  if (!/^[0-9]{8,15}$/.test(WHATSAPP)) return;   // sin número válido: el botón se ve, sin link ni cuenta regresiva
-  var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensaje);
+  var url = wa.url;
+  if (!url) return;   // sin número válido: el botón se ve, sin link ni cuenta regresiva
   boton.href = url;
 
   var abierto = false, cuenta = document.getElementById('cuenta'), seg = document.getElementById('seg'), quedan = 10;

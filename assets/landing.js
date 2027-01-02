@@ -69,15 +69,51 @@
   window.addEventListener('scroll', revealPassed, { passive: true });
 })();
 
+// Llega del quiz del plan en verde (plan/app.js): aviso arriba del hero y, bajo el calendario, la opción de pedir solo el plan.
+// Los datos llegan en el link (?de=plan&c=…&v=…&b=…, ninguno personal) o, en la vista previa de Vercel, en sessionStorage.
+(function () {
+  var aviso = document.getElementById('de-plan');
+  if (!aviso || !window.dmWhatsApp) return;
+  var q = new URLSearchParams(location.search);
+  var guardado = '';
+  try {
+    if (q.get('de') === 'plan') sessionStorage.setItem('dm_de_plan', q.toString());
+    guardado = sessionStorage.getItem('dm_de_plan') || '';
+  } catch (e) {}
+  if (q.get('de') !== 'plan' && !guardado) return;
+  var d = q.get('de') === 'plan' ? q : new URLSearchParams(guardado);
+  var wa = window.dmWhatsApp({ v: d.get('v'), c: d.get('c'), b: d.get('b') });
+  if (!wa.url) return;
+  document.querySelectorAll('.de-plan-wa').forEach(function (a) { a.href = wa.url; });
+  aviso.hidden = false;
+  var pie = document.getElementById('de-plan-pie');
+  if (pie) pie.hidden = false;
+})();
+
 // Calendario diferido: el iframe de GHL (y su script) se cargan cuando la agenda está cerca o al tocar "Agendar"
 (function () {
   var cal = document.querySelector('iframe[data-src]');
   if (!cal) return;
   var listo = false;
+  // Si la persona ya dejó sus datos en el quiz o en la aplicación (cookie dm_lead), el calendario abre con nombre, email y WhatsApp cargados
+  function precarga() {
+    try {
+      var m = document.cookie.match(/(?:^|;\s*)dm_lead=([^;]*)/);
+      var l = m ? JSON.parse(decodeURIComponent(m[1])) : null;
+      if (!l || !l.n || !l.e) return '';
+      var partes = String(l.n).trim().split(/\s+/);
+      var p = new URLSearchParams();
+      p.set('first_name', partes[0]);
+      if (partes.length > 1) p.set('last_name', partes.slice(1).join(' '));
+      p.set('email', l.e);
+      if (l.t) p.set('phone', '+' + String(l.t).replace(/\D/g, ''));
+      return '?' + p.toString();
+    } catch (e) { return ''; }
+  }
   function cargar() {
     if (listo) return;
     listo = true;
-    cal.src = cal.getAttribute('data-src');
+    cal.src = cal.getAttribute('data-src') + precarga();
     var s = document.createElement('script');
     s.src = 'https://link.msgsndr.com/js/form_embed.js';
     document.body.appendChild(s);

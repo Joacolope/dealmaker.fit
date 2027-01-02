@@ -74,7 +74,8 @@ function navegador() {
     sesion.poner('dm_meta_hecho_' + propio, '1');
     evento(propio);
   }
-  window.dmMeta = { evento: evento };
+  // pixel: para un evento que el servidor ya mandó por su cuenta, con el mismo event_id (hoy: el Lead del plan, plan/app.js)
+  window.dmMeta = { evento: evento, pixel: alPixel };
 }
 
 module.exports = (req, res) => {

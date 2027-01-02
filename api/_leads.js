@@ -40,10 +40,17 @@ async function guardarNeon(registro) {
   }
 }
 
-async function guardarBlob(registro) {
+// Registros que no van a la tabla de Neon (parciales del plan, aplicaciones a la llamada): solo a Blob, cada uno en su carpeta
+async function guardarEnCarpeta(registro, carpeta) {
+  const r = await guardarBlob(registro, carpeta);
+  if (!r.ok) console.error(carpeta + ': Blob no guardó el registro', r.motivo, registro.email);
+  return r;
+}
+
+async function guardarBlob(registro, carpeta = 'roadmap') {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return { ok: false, motivo: 'falta BLOB_READ_WRITE_TOKEN' };
   const fecha = registro.fecha || new Date().toISOString();
-  const ruta = 'roadmap/' + fecha.slice(0, 10) + '/' + fecha.replace(/[:.]/g, '-') + '-' + crypto.randomBytes(4).toString('hex') + '.json';
+  const ruta = carpeta + '/' + fecha.slice(0, 10) + '/' + fecha.replace(/[:.]/g, '-') + '-' + crypto.randomBytes(4).toString('hex') + '.json';
   try {
     await put(ruta, JSON.stringify(registro), {
       access: 'private', contentType: 'application/json', addRandomSuffix: false, abortSignal: AbortSignal.timeout(4000),
@@ -54,4 +61,4 @@ async function guardarBlob(registro) {
   }
 }
 
-module.exports = { guardarRegistro };
+module.exports = { guardarRegistro, guardarEnCarpeta };

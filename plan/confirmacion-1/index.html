@@ -31,16 +31,20 @@
 </main>
 <footer class="pie">
   <p>Los resultados individuales pueden variar. Lo que logra cada profesional depende de su punto de partida, su dedicación y su implementación.</p>
-  <p>© 2026 DealMaker</p>
+  <p>© 2027 DealMaker</p>
 </footer>
 <script>
-// Lleva al documento de la etapa (e) con el rango declarado (c). Si e no es válido, va a la etapa 1.
+// Lleva al documento de la etapa (e) con el rango declarado (c) y las respuestas (d). Si e no es válido, va a la etapa 1.
 (function () {
   var SLUG = [null, 'tecnico', 'crecimiento', 'emprendedor', 'empresario'];
   var q = new URLSearchParams(location.search);
   var slug = SLUG[parseInt(q.get('e'), 10)] || SLUG[1];
-  var c = q.get('c');
-  document.getElementById('ver').href = '/roadmap/' + slug + (c ? '?c=' + encodeURIComponent(c) : '');
+  var c = q.get('c'), d = q.get('d');
+  var datos = [];
+  if (c) datos.push('c=' + encodeURIComponent(c));
+  // d: las respuestas del cuestionario en 6 dígitos, para que el plan abra con su cuello de botella
+  if (/^[0-9-]{6}$/.test(d || '')) datos.push('d=' + d);
+  document.getElementById('ver').href = '/roadmap/' + slug + (datos.length ? '?' + datos.join('&') : '');
 })();
 </script>
 </body>

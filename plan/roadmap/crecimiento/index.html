@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="facebook-domain-verification" content="3a58917ajgk7uywy97hcur3i28gxau" />
 <meta name="facebook-domain-verification" content="n3rhjipv2jvl8m8x0s4is2ioccusjl" />
-<title>Etapa 02 · Coach en Crecimiento · Roadmap DealMaker FIT</title>
+<title>Etapa 02 · Coach online · Roadmap DealMaker FIT</title>
 <meta name="description" content="Tu etapa de hoy y la que sigue: qué trabajar, la trampa de cada etapa y la señal de que ya la pasaste.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
@@ -13,19 +13,24 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/roadmap/humo.jpg" as="image" type="image/jpeg">
 <link rel="stylesheet" href="/roadmap/roadmap.css">
+<!-- El nombre llega en el link (?n=): se guarda en este navegador y se saca de la dirección antes de medir, para que no viaje a Meta ni a las estadísticas -->
+<script>(function(){try{var u=new URL(location.href),n=u.searchParams.get('n');if(n){sessionStorage.setItem('plan_n',n.slice(0,30));u.searchParams.delete('n');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();</script>
 <!-- Meta: píxel + API de conversiones (un solo lugar: api/medicion.js; el ID sale de META_PIXEL_ID) -->
 <script async src="/api/medicion"></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body data-etapa="2">
-<div class="doc">
-  <nav class="indice" aria-label="Índice"></nav>
-  <main class="visor"></main>
-</div>
-<div class="contador"><span class="contador-n"></span><span class="contador-pista">Deslizá →</span></div>
+<div class="avance" aria-hidden="true"><i></i></div>
+<header class="barra"><span class="marca"><img src="/logo.svg" alt="">DealMaker</span><span class="cuenta" aria-hidden="true"></span></header>
+<main class="visor"></main>
+<a class="agendar" href="https://dealmakerconsulting.com/agenda"><span>¿Querés que lo armemos con vos?</span><b>Agendar llamada →</b></a>
 <script src="/roadmap/etapas.js"></script>
+<script src="/roadmap/cuello.js"></script>
+<script src="/roadmap/practica.js"></script>
+<script src="/roadmap/dibujos.js"></script>
 <script src="/roadmap/roadmap.js"></script>
 </body>
 </html>
