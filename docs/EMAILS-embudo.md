@@ -11,12 +11,12 @@ Salen por Resend desde el sitio. Los recordatorios con día, hora y link de la l
 **Cómo cambiar un copy:** se edita acá y se corre `node herramientas/armar-emails.js`, que arma lo que manda el sitio.
 Cada email es el título con su número, la línea de asunto y el texto. Lo que está en cursiva es nota interna, no se manda.
 
-Campos: `{{nombre}}` es el primer nombre. `[LINK_PLAN]`, `[LINK_LLAMADA]`, `[LINK_QUIZ]` y `[LINK_CASOS]` se convierten en un link
-con su texto ("Abrir mi plan", "Elegir día y horario", "Terminar mi plan" y "Ver los casos").
+Campos: `{{nombre}}` es el primer nombre. `[LINK_PLAN]`, `[LINK_LLAMADA]`, `[LINK_QUIZ]`, `[LINK_CASOS]` y `[LINK_INSTAGRAM]` se convierten en un link
+con su texto ("Abrir mi plan", "Elegir día y horario", "Terminar mi plan", "Ver los casos" y "mi Instagram").
 `{{frena}}` es lo que marcó en el quiz que hoy lo frena, solo existe en la secuencia 1 (si falta, ese párrafo no sale).
 Si la persona no dejó un nombre válido, el email sale sin nombre. El pie con el link de baja se agrega solo.
 
-Los casos son los que ya están en la landing, con la misma frase. No hay cifras de ingresos.
+Los casos son los de la landing más lo que contó el equipo de cada uno. No hay cifras de ingresos.
 
 ## Dónde está cada ángulo
 
@@ -102,7 +102,7 @@ El pibe habla siempre del mismo problema, entonces el que lo tiene piensa "este 
 
 Vos un día hablás de fuerza, otro de nutrición, otro de movilidad, y quedás en la misma bolsa que el que promete bajar 5 kilos en un mes
 
-JC encontró su nicho y duplicó sus clientes, mirá cómo lo cuenta
+Juan Cruz se dedicó a la gente de más de 35, y duplicó sus clientes en el primer mes, mirá cómo lo cuenta
 
 [LINK_CASOS]
 
@@ -125,6 +125,10 @@ Plata tenía, la puso en algo que entendía
 Si le decís "rutina y dieta por WhatsApp" te compara con otros veinte que venden lo mismo y elige al más barato, yo haría igual
 
 Si le decís "volver a entrenar sin que te duela la espalda", y justo le duele la espalda, ya no está mirando a los otros veinte
+
+Un cliente nuestro tenía 20 años y trabajaba con profesionales, una vida que él nunca había vivido
+
+Hoy ayuda a gordiflacos a ganar músculo y confianza, él también era uno, y con eso sí le funcionó
 
 En la llamada vemos cómo se lee tu oferta desde afuera
 
@@ -166,7 +170,9 @@ PD: vení así como estás, no hace falta que tengas todo ordenado
 
 y un martes le bloquean la cuenta y ese mes no entra ningún asesorado
 
-Es como el alumno que solo entrena si te tiene al lado, te vas una semana y no pisa el gimnasio
+Kiara agendaba un montón de llamadas con anuncios y no vendía nada, la gente le llegaba muy fría
+
+Pasó a hacer contenido, dejó los anuncios solo para sumar seguidores, y los que empezaron a escribirle ya venían mucho más convencidos
 
 Un reel que subiste hace meses todavía te puede traer un mensaje, un anuncio apagado ya no trae nada
 
@@ -265,6 +271,8 @@ pero fijate que información ya tenés, el plan, los cursos, los videos guardado
 Los que ves que viven de esto también arrancaron sin sentirse listos, con videos que hoy les dan vergüenza
 
 Es como el alumno que espera tener ganas para ir a entrenar, las ganas le vienen cuando ya está ahí
+
+Si querés seguir viendo cómo lo hacen otros, lo cuento acá, [LINK_INSTAGRAM]
 
 Rama
 
@@ -506,7 +514,7 @@ Ni se le ocurre escribirte, sigue de largo
 
 A ese hablale de cómo está hoy, o mostrale a alguien que arrancó como él
 
-JC primero encontró su nicho y después duplicó sus clientes, en ese orden
+Juan Cruz primero eligió hablarle a la gente de más de 35, y en un mes duplicó sus clientes
 
 [LINK_CASOS]
 
@@ -525,6 +533,8 @@ lanzar algo de $47 o $97 "porque es más fácil"
 poner plata en anuncios para que lleguen solos
 
 hacer una certificación más
+
+La primera la hice yo, y no funcionó
 
 Con las tres te ahorrás sentarte a hablar con alguien y decirle cuánto sale
 
@@ -561,6 +571,8 @@ Rama
 vamos a un caso bien malo, cobrás el doble y se te va la mitad, ganás la misma plata con la mitad de los alumnos
 
 O sea, el desastre que te imaginás es cobrar lo mismo y tener la tarde libre
+
+Más de 200 clientes nuestros ya subieron el precio, y hoy en promedio cobran 500 dólares por su programa
 
 Lo que cuesta de verdad es decir el número en voz alta y que te digan que no, eso incomoda a cualquiera
 
@@ -634,7 +646,9 @@ Cris creció en vistas y ventas, y lanzó su mentoría
 
 Martín ordenó sus objetivos y empezó a vender más
 
-Entre ellos no se parecen en nada, y capaz ninguno se parece a vos, igual mirá uno, alguna parte te va a sonar
+La mayoría arrancó de cero
+
+Ellos tres no se parecen en nada, y capaz ninguno se parece a vos, igual mirá uno, alguna parte te va a sonar
 
 [LINK_CASOS]
 

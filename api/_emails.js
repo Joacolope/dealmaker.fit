@@ -133,6 +133,7 @@ function armar(id, persona) {
     LINK_LLAMADA: [persona.llamada || SITIO + '/agenda', 'Elegir día y horario'],
     LINK_QUIZ: [PLAN, 'Terminar mi plan'],
     LINK_CASOS: [SITIO + '/#casos', 'Ver los casos'],
+    LINK_INSTAGRAM: ['https://www.instagram.com/ramiro.previley', 'mi Instagram'],
   };
   const baja = linkBaja(persona.email);
   const frena = Object.prototype.hasOwnProperty.call(FRENA, persona.frena || '') ? FRENA[persona.frena] : '';
