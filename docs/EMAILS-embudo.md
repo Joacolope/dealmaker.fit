@@ -504,7 +504,7 @@ Ni se le ocurre escribirte, sigue de largo
 
 A ese hablale de cómo está hoy, o mostrale a alguien que arrancó como él
 
-Joaco primero encontró su nicho y después duplicó sus clientes, en ese orden
+JC primero encontró su nicho y después duplicó sus clientes, en ese orden
 
 [LINK_CASOS]
 

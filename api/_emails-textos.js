@@ -263,7 +263,7 @@ module.exports = {
       "pero el que te tendría que contratar la ve tirado en el sillón, después de laburar todo el día, y piensa \"yo nunca voy a llegar a eso\"",
       "Ni se le ocurre escribirte, sigue de largo",
       "A ese hablale de cómo está hoy, o mostrale a alguien que arrancó como él",
-      "Joaco primero encontró su nicho y después duplicó sus clientes, en ese orden",
+      "JC primero encontró su nicho y después duplicó sus clientes, en ese orden",
       "[LINK_CASOS]",
       "Rama"
     ]
