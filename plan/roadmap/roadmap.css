@@ -464,7 +464,7 @@ body[data-fondo="miel"] .barra { background: #fffa77; color: #17191c; }
 
 /* Portada y cierre: la nube de triángulos. En el celular arriba del texto, en la compu al costado */
 .formas { display: none; }
-.lamina--portada { justify-content: flex-end; background: #000; }
+.lamina--portada { justify-content: flex-end; background: #000; overflow: hidden; }
 .nube { position: absolute; --lado-nube: min(92vw, 42vh); width: var(--lado-nube); height: var(--lado-nube); left: calc(50% - var(--lado-nube) / 2); top: 44px; background: url("/roadmap/nube.svg") center / contain no-repeat; }
 .nube-viva { position: absolute; left: 0; top: 0; pointer-events: none; }
 /* En el celular la nube se apaga antes de llegar al título */
