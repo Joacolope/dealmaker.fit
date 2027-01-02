@@ -464,10 +464,16 @@ body[data-fondo="miel"] .barra { background: #fffa77; color: #17191c; }
 
 /* Portada y cierre: la nube de triángulos. En el celular arriba del texto, en la compu al costado */
 .formas { display: none; }
-.lamina--portada { justify-content: flex-end; background: linear-gradient(transparent 26%, #000 44%), url("/roadmap/nube.svg") 50% 44px / min(92vw, 42vh) no-repeat, #000; }
+.lamina--portada { justify-content: flex-end; background: #000; }
+.nube { position: absolute; --lado-nube: min(92vw, 42vh); width: var(--lado-nube); height: var(--lado-nube); left: calc(50% - var(--lado-nube) / 2); top: 44px; background: url("/roadmap/nube.svg") center / contain no-repeat; }
+.nube-viva { position: absolute; left: 0; top: 0; pointer-events: none; }
+/* En el celular la nube se apaga antes de llegar al título */
+.lamina--portada::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 26%, #000 44%); pointer-events: none; }
 @media (min-width: 900px) {
   .lamina--negro { --velo: linear-gradient(90deg, transparent, #000 24% 76%, transparent); }
-  .lamina--portada { justify-content: center; background: url("/roadmap/nube.svg") calc(50% + 300px) 50% / min(52vw, 86vh) no-repeat, #000; }
+  .lamina--portada { justify-content: center; }
+  .lamina--portada::before { display: none; }
+  .nube { --lado-nube: min(52vw, 86vh); left: calc(50% + 300px - var(--lado-nube) / 2); top: calc(50% - var(--lado-nube) / 2); }
   .lamina--portada .cuerpo { max-width: 1120px; }
   .lamina--portada .cuerpo > * { max-width: 540px; }
   .lamina--portada h1 { font-size: 80px; }
@@ -477,15 +483,29 @@ body[data-fondo="miel"] .barra { background: #fffa77; color: #17191c; }
   .cita { font-size: 27px; }
 }
 @media (max-height: 500px) and (min-width: 500px) {
-  .lamina--portada { justify-content: center; background: url("/roadmap/nube.svg") right -20px center / 92vh no-repeat, #000; }
+  .lamina--portada { justify-content: center; }
+  .lamina--portada::before { display: none; }
+  .nube { --lado-nube: 92vh; left: auto; right: -20px; top: 4vh; }
   .lamina--portada .cuerpo > * { max-width: 62%; }
   .lamina--portada h1, .lamina--cap h2, .cuello-x h2 { font-size: 40px; }
   .agendar { padding: 0; } .agendar b { padding: 9px 20px; }
 }
 @media (max-width: 374px) { .agendar { padding: 5px; } .agendar b { flex: 1; text-align: center; } }
-body.pdf .lamina--portada { justify-content: flex-end; background: linear-gradient(transparent 26%, #000 44%), url("/roadmap/nube.svg") 50% 40px / 350px no-repeat, #000; }
+body.pdf .lamina--portada { justify-content: flex-end; }
+body.pdf .nube { --lado-nube: 350px; top: 40px; }
 /* Lo que todavía no toca va más suave, pero se lee */
 .mapa-fila, .canal--no { opacity: 1; }
 .mapa-fila:not(.activa), .canal--no { background: none; box-shadow: inset 0 0 0 1px var(--linea); }
 .mapa-n, .mapa-fila small { opacity: 1; }
 .canal--no .canal-n { background: #e4e7ea; color: #17191c; }
+
+/* Entrada de la portada: el texto sube de a renglón mientras se arma la nube */
+@media (prefers-reduced-motion: no-preference) {
+  body.entrada .lamina--portada .cuerpo > * { animation: sube .8s cubic-bezier(.2, .7, .2, 1) both; }
+  body.entrada .lamina--portada .cuerpo > h1 { animation-delay: .1s; }
+  body.entrada .lamina--portada .cuerpo > .portada-rango { animation-delay: .28s; }
+  body.entrada .lamina--portada .cuerpo > .portada-corto { animation-delay: .38s; }
+  body.entrada .lamina--portada .cuerpo > .portada-en { animation-delay: .48s; }
+  body.entrada .lamina--portada .cuerpo > .baja { animation-delay: .8s; }
+}
+@keyframes sube { from { opacity: 0; transform: translateY(18px); } }

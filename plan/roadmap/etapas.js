@@ -372,11 +372,8 @@ window.FUNNEL = {
   ],
 };
 
-// Cómo viene creciendo el nicho en España y Latinoamérica. Cada número lleva su fuente: si se cambia un dato, se cambia la fuente.
+// Cómo viene creciendo el nicho en Latinoamérica. Cada número lleva su fuente: si se cambia un dato, se cambia la fuente.
 window.MERCADO = [
-  { kicker: 'España', dato: '7,1 millones', titulo: 'de personas van al gimnasio en España.',
-    p: 'Un 8,3% más que el año anterior. De los tres mercados más grandes de Europa, es el que más creció.',
-    fuente: 'Fuente: EuropeActive y Deloitte, datos al cierre de 2025.' },
   { kicker: 'Latinoamérica', dato: '735 millones', titulo: 'de dólares movieron las apps de fitness en Latinoamérica en 2025.',
     p: 'Para 2033 se estima que van a ser unos 1.900 millones. Es gente que ya paga por entrenar desde el celular.',
     barras: [['2025', 735, '735 millones'], ['2033, estimado', 1900, '1.900 millones']],

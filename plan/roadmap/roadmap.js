@@ -387,6 +387,7 @@
       mover.forEach(function (m) { aca.insertBefore(m, cab.nextSibling); });
       if (!entra(aca)) mover.reverse().forEach(function (m) { de.appendChild(m); });
     });
+    if (window.NUBE) window.NUBE(visor.querySelector('.lamina--portada'));
     var laminas = visor.querySelectorAll('.lamina');
     laminas.forEach(function (l, i) { l.querySelector('.pag').textContent = dos(i + 1) + ' / ' + dos(laminas.length); });
     visor.querySelectorAll('[data-ir]').forEach(function (a) {
@@ -427,6 +428,11 @@
 
   // Si la fuente ya cargó, una sola pasada; si no, se rearma cuando llega (cambia el largo de las líneas)
   var fuenteLista = !document.fonts || document.fonts.status === 'loaded';
+  // La entrada se ve una sola vez, al abrir el plan arriba de todo
+  if (!PDF && !q.get('solo') && !location.hash && window.scrollY < 10) {
+    document.body.classList.add('entrada');
+    setTimeout(function () { document.body.classList.remove('entrada'); }, 2600);
+  }
   armar();
   if (!fuenteLista) document.fonts.ready.then(armar);
   // El celular cambia el alto al esconder la barra del navegador: ahí solo se rearma si cambia el ancho. En la compu, también con el alto
