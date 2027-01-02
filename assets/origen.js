@@ -13,8 +13,11 @@
   }
   var o = cookie('dm_origen'), nuevo = false;
   if (UTM.some(function (k) { return q.get(k); })) {
-    o = {};
-    UTM.forEach(function (k) { if (q.get(k)) o[k] = q.get(k).slice(0, 200); });
+    var n = {};
+    UTM.forEach(function (k) { if (q.get(k)) n[k] = q.get(k).slice(0, 200); });
+    // El mismo anuncio (por ejemplo, del cuestionario a la web): se conserva su fbclid. Otro anuncio: se empieza de cero
+    if (UTM.every(function (k) { return n[k] === o[k]; })) { n.fbclid = o.fbclid; n.t = o.t; }
+    o = n;
     nuevo = true;
   }
   if (q.get('fbclid') && q.get('fbclid') !== o.fbclid) { o.fbclid = q.get('fbclid').slice(0, 300); o.t = Date.now(); nuevo = true; }
