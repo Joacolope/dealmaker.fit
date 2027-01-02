@@ -1,5 +1,5 @@
 // Roadmap DealMaker FIT: arma el plan de una etapa (la de hoy + la que sigue) en láminas a pantalla completa que se scrollean.
-// El contenido vive en etapas.js, cuello.js (diagnóstico) y practica.js (ejemplos, cuentas y mensajes); acá solo se dibuja. Nunca tocar el HTML para cambiar texto.
+// El contenido vive en etapas.js, cuello.js (diagnóstico) y practica.js (ideas, ejemplos y cuentas); acá solo se dibuja. Nunca tocar el HTML para cambiar texto.
 // ?pdf=1 arma láminas de 450×800 para exportar a PDF (herramientas/armar-roadmap-pdf.sh). ?solo=<id> muestra una sola lámina.
 (function () {
   var ETAPAS = window.ETAPAS, RANGO = window.RANGO, EMB = window.EMBUDO;
@@ -35,11 +35,11 @@
     if (b.cadena) return '<div class="cadena">' + b.cadena.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<i aria-hidden="true">→</i>') + '</div>';
     if (b.preguntas) return '<ol class="preguntas">' + b.preguntas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
     if (b.medida) return '<div class="medida"><small>' + esc(b.rotulo || 'Cómo se mide') + '</small><span>' + esc(b.medida) + '</span></div>';
-    if (b.guion) return '<p class="cita guion">' + b.guion.map(esc).join('<br>') + '</p>';
     if (b.sub) return '<h3 class="sub">' + esc(b.sub) + '</h3>';
     if (b.sub2) return '<h4 class="sub2">' + esc(b.sub2) + '</h4>';
     if (b.dimensiones) return '<div class="dimensiones' + (b.compacta ? ' compacta' : '') + '">' + b.dimensiones.map(function (d, i) {
       return '<div><b>' + (i + 1) + '. ' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join('') + '</div>';
+    if (b.idea) return '<div class="idea"><small>Miralo así</small>' + b.idea.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>';
     if (b.ejemplo) return '<div class="ej"><small>' + esc(b.ejemplo) + '</small><dl class="ficha">' + b.filas.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl></div>';
     if (b.compara) return '<div class="compara">' + b.compara.map(function (x) { return '<div><small>' + esc(x[0]) + '</small>' + x[1].map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }).join('') + '</div>';
     if (b.tabla) return '<table class="tabla' + (b.tabla.cab ? '' : ' tabla--dos') + '">' + (b.tabla.cab ? '<thead><tr>' + b.tabla.cab.map(function (x) { return x ? '<th scope="col">' + esc(x) + '</th>' : '<td></td>'; }).join('') + '</tr></thead>' : '') +
@@ -94,11 +94,12 @@
       '<div class="contaste"><small>Sale de lo que nos contaste</small>' + K.datos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'], 'rojo');
     lam('cuello-porque', 'Tu cuello de botella', 'Por qué te pasa', K.p.map(function (x) { return bloque({ p: x }); })
       .concat(['<p class="bloque si-sigue">' + esc(K.siSigue) + '</p>', '<h3 class="sub">Cómo se suele notar</h3>', bloque({ lista: K.senales }), '<p class="bloque nota">' + esc(K.resuelto) + '</p>']), 'rojo');
-    // La parte práctica de su problema (practica.js): cómo se hace, la cuenta, un ejemplo, la primera semana y cómo saber si se resuelve
+    // La parte práctica de su problema (practica.js): una idea para verlo distinto, cómo se hace, la cuenta, un ejemplo, la primera semana y cómo saber si se resuelve
     var X = window.PRACTICA_FRENO[K.freno](K.r, n), como = K.como || X.como;
+    lam('cuello-idea', 'Miralo así', X.idea.titulo, X.idea.p.map(function (x) { return bloque({ p: x }); }), 'amarillo');
     lam('cuello-como', 'Cómo resolverlo', como.titulo, [bloque({ preguntas: como.pasos }), bloque({ p: como.cierre })], 'amarillo');
     lam('cuello-cuenta', 'En números', X.cuenta.titulo, bloques(X.cuenta.bloques), 'azul');
-    lam('cuello-ejemplo', 'Un ejemplo', X.ejemplo.titulo, bloques(X.ejemplo.bloques), 'rojo');
+    lam('cuello-ejemplo', 'Fijate la diferencia', X.ejemplo.titulo, bloques(X.ejemplo.bloques), 'rojo');
     lam('cuello-semana', 'Por dónde arrancar', X.semana.titulo, (X.semana.p ? [bloque({ p: X.semana.p })] : []).concat([bloque({ agenda: X.semana.dias })]), 'amarillo');
     lam('cuello-mide', 'Cómo sabés que va bien', 'Un solo número por semana', [bloque({ medida: X.mide.anota, rotulo: 'Anotá esto' }), bloque({ traba: X.mide.si, rotulo: 'Qué revisar si no se mueve' })], 'azul');
     lam('cuello-plan', 'Tu plan', 'Este plan es para que lo resuelvas', [
@@ -155,7 +156,7 @@
       bloque({ medida: v.medida })], EMB_COLOR[i]);
   });
   var REELS = window.PRACTICA_REELS;
-  REELS.forEach(function (x, i) { lam('reel-' + (i + 1), x.kicker, x.titulo, [bloque({ ejemplo: 'Guion', filas: x.filas }), bloque({ p: x.p })], x.color); });
+  REELS.forEach(function (x, i) { lam('reel-' + (i + 1), x.kicker, x.titulo, [bloque({ ejemplo: 'Mientras lo mira', filas: x.filas }), bloque({ p: x.p })], x.color); });
   // Las once historias juntas, cada una lleva a su secuencia
   lam('historias-todas', 'Historias de clientes nuestros', EMB.todas.titulo, [bloque({ p: EMB.todas.p }),
     '<div class="grilla">' + EMB.secuencias.map(function (q, k) { return q.fotos.map(function (f, i) {
@@ -164,7 +165,7 @@
   EMB.secuencias.forEach(function (q, k) {
     lam('secuencia-' + (k + 1), 'MOFU · Historias de un cliente nuestro', q.titulo, [bloque({ p: q.p }), tira(q)]);
     var m = window.PRACTICA_HISTORIAS[k];
-    lam('secuencia-' + (k + 1) + '-copiar', 'Para usarla vos', m.titulo, [bloque({ ejemplo: 'Cambiá lo que está entre corchetes', filas: m.filas }), bloque({ p: m.p })]);
+    lam('secuencia-' + (k + 1) + '-porque', 'La misma secuencia, por dentro', 'Por qué funciona', [bloque({ ejemplo: 'Qué le pasa al que la mira', filas: m.filas }), bloque({ p: m.p })]);
   });
   lam('piden', 'BOFU · Historias de clientes nuestros', EMB.piden.titulo, [bloque({ p: EMB.piden.p }), tira(EMB.piden)], 'rojo');
   function tira(q) {
@@ -256,10 +257,11 @@
     });
     (e.extra || []).forEach(function (x, i) { lam(cual + '-x' + i, 'Etapa 0' + e.n, x.titulo, bloques(x.bloques)); });
   }
-  // Suma el ejemplo y el "si te trabás" de practica.js, y deja "Cómo se mide" al final
+  // Abre con la idea, suma el ejemplo y el "si te trabás" de practica.js, y deja "Cómo se mide" al final
   function practico(arr, slug, i) {
     var mas = (window.PRACTICA[slug] || [])[i] || [], fin = arr.length && arr[arr.length - 1].medida ? arr.length - 1 : arr.length;
-    return arr.slice(0, fin).concat(mas, arr.slice(fin));
+    var idea = (window.PRACTICA_IDEA[slug] || [])[i];
+    return (idea ? [{ idea: [idea] }] : []).concat(arr.slice(0, fin), mas, arr.slice(fin));
   }
   function trampasYSenal(e, cual) {
     var k = (cual === 'hoy' ? 'Tu etapa' : 'La que sigue') + ' · 0' + e.n;

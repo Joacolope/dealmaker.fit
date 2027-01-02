@@ -1,5 +1,5 @@
 // Contenido del Roadmap DealMaker FIT (fuente: ETAPAS.pdf). Para cambiar texto se toca solo este archivo.
-// Bloques: {p}, {lista:[]}, {lineas:[]}, {grande}, {cita}, {cadena:[]}, {preguntas:[]}, {medida} (cómo se mide), {guion:[]} (mensaje modelo)
+// Bloques: {p}, {lista:[]}, {lineas:[]}, {grande}, {cita}, {cadena:[]}, {preguntas:[]}, {medida} (cómo se mide)
 window.RECURSO_NOMBRE = 'Roadmap DealMaker FIT';
 window.AGENDA = 'https://dealmakerconsulting.com/agenda';
 
@@ -429,11 +429,11 @@ window.EMBUDO = {
       medida: 'Cuántos te responden, y cuántas de esas charlas terminan en llamada.',
       ejemplos: [{ f: 'Reel', t: 'Ejemplo 1', url: 'https://www.instagram.com/rex_coach/reel/DVuQcd-kbSj/' },
         { f: 'Publicación', t: 'Ejemplo 2', url: 'https://www.instagram.com/p/DaI_K6tRzOU/' },
-        { f: 'Historias', t: 'Así piden la palabra al final', corto: 'Cómo piden la palabra', ir: 'piden' }] },
+        { f: 'Historias', t: 'Qué piden al final de cada secuencia', corto: 'Qué piden al final', ir: 'piden' }] },
   ],
   // Secuencias reales de historias de clientes, en orden. Las capturas están en /roadmap/ejemplos
   todas: { titulo: 'Once historias, tres secuencias', p: 'Son de clientes nuestros, en el orden en que se subieron. Tocá una para ir a su secuencia.' },
-  piden: { titulo: 'Cómo piden la palabra', p: 'La última historia de cada secuencia. Muestra qué se lleva la persona y le pide una sola palabra.',
+  piden: { titulo: 'Por qué piden una sola palabra', p: 'No lo compromete a nada, por eso la manda. Y con eso ya se abrió la charla.',
     fotos: [['historia-5', 'ENERO', 'Una carpeta con su paso a paso.'], ['padres-3', 'SEMANA', 'Cómo acomodar tres entrenamientos.'], ['rutina-3', 'RUTINA', 'La guía para mujeres de más de 35.']] },
   secuencias: [
     {
@@ -514,7 +514,7 @@ window.DM = [
     { sub2: 'Cuando te escriben a vos' },
     { preguntas: ['Agradecé corto y mostrale que lo entendés.', 'Preguntale por su situación.', 'Preguntale algo para saber si lo podés ayudar.', 'Decidí: seguís, cortás o agendás.'] },
     { sub2: 'Cuando escribís vos (recomendado)' },
-    { guion: ['“Hola [nombre], vi que [comentaste / respondiste / guardaste] lo de [tema].', 'Justo estos días estoy hablando con gente que está en una parecida.', '¿Te está pasando algo de eso ahora o fue más de curiosidad?”'] },
+    { preguntas: ['Nombrá lo que hizo, así ve que le estás escribiendo a él y no a cien más.', 'Contale que estás hablando con gente que está en una parecida. Deja de sentirse el único.', 'Preguntale si le está pasando ahora o si fue curiosidad. Como puede decir que no sin quedar mal, contesta.'] },
   ] },
   { titulo: 'Reglas de oro de los DMs', bloques: [
     { preguntas: ['No des la clase gratis por DM.', 'Hacé tus preguntas antes de ofrecer la llamada.', 'Si en 3 o 4 mensajes no hay un problema real y ganas de resolverlo, cortá con buena onda.', 'Contestá rápido, sobre todo en las primeras 2 horas.', 'Anotá tres números: conversaciones, llamadas y cierres.'] },
