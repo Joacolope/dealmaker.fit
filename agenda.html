@@ -19,6 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://api.leadconnectorhq.com">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/base.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -119,9 +120,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- ===== Calendario GHL "Sesión de Diagnóstico Profesional" (pRFjQaIoSsOr8Kms5skX) ===== -->
 <div class="calendar-wrap">
-  <iframe src="https://api.leadconnectorhq.com/widget/booking/pRFjQaIoSsOr8Kms5skX" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="pRFjQaIoSsOr8Kms5skX_agenda" title="Agenda"></iframe>
+  <iframe data-src="https://api.leadconnectorhq.com/widget/booking/pRFjQaIoSsOr8Kms5skX" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="pRFjQaIoSsOr8Kms5skX_agenda" title="Agenda"></iframe>
   <p class="calendar-fallback">¿No ves el calendario? <a href="https://api.leadconnectorhq.com/widget/booking/pRFjQaIoSsOr8Kms5skX" target="_blank" rel="noopener">Abrilo acá</a></p>
 </div>
+<!-- El calendario se abre con el anuncio de origen y, si ya llenó el cuestionario, con sus datos cargados -->
+<script src="/assets/origen.js"></script>
+<script>(function(){var f=document.querySelector('iframe[data-src]'),a=document.querySelector('.calendar-fallback a'),c=function(u){return window.dmOrigen?window.dmOrigen.calendario(u):u};f.src=c(f.getAttribute('data-src'));a.href=c(a.href);})();</script>
 
 <footer class="site-footer">
   <p class="pie-marca" aria-hidden="true">DealMaker <span>FIT</span></p>

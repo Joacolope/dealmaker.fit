@@ -10,6 +10,8 @@
   // Cuello de botella según sus respuestas (cuello.js). null si el link no las trae: el plan sale sin esas láminas
   var K = window.CUELLO ? window.CUELLO(q.get('d'), n) : null;
   var PDF = q.get('pdf') === '1';
+  // La agenda, con el anuncio del que vino la persona (assets/origen.js)
+  var AGENDA = window.dmOrigen ? window.dmOrigen.sumar(window.AGENDA) : window.AGENDA;
   // Primer nombre: viene en el link (?n=, lo guarda el index.html) o de lo que guardó el cuestionario en este navegador. Solo letras.
   var NOMBRE = '';
   try {
@@ -244,7 +246,7 @@
     '<div class="lineas">' + C.lineas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
     '<p class="bloque">Ese es el trabajo dentro de DealMaker FIT.</p>' +
     '<div class="cierre-pasos">' + C.pasos.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-    '<a class="boton" href="' + esc(window.AGENDA) + '">Agendar mi sesión →</a><p class="cierre-remate">Es un clic. Sin vueltas.</p>', 'lamina--cierre', 'amarillo');
+    '<a class="boton" href="' + esc(AGENDA) + '">Agendar mi sesión →</a><p class="cierre-remate">Es un clic. Sin vueltas.</p>', 'lamina--cierre', 'amarillo');
 
   function comoYProblema(e, cual) {
     var k = (cual === 'hoy' ? 'Tu etapa' : 'La que sigue') + ' · 0' + e.n;
@@ -281,7 +283,7 @@
   var cuenta = document.querySelector('.cuenta');
   var avance = document.querySelector('.avance i');
   var agendar = document.querySelector('.agendar');
-  if (agendar) agendar.href = window.AGENDA;
+  if (agendar) agendar.href = AGENDA;
 
   // Fondo de la lámina: negro (portada, capítulos, historias y cierre), miel (diagnóstico, mercado y lo que sigue) o papel
   function fondo(sec) {
@@ -322,7 +324,11 @@
     return resto;
   }
   var ancho = 0, altoVentana = 0, observador, actual = '', volver = '';
-  function armar() {
+  // Con deAPoco (al abrir), arma de a tramos cortos para que el celular no se trabe: la portada ya está a la vista mientras se
+  // arma el resto. Al girar o cambiar el tamaño, y en el PDF, arma todo junto.
+  var turno = 0;
+  function armar(deAPoco) {
+    var este = ++turno;
     ancho = window.innerWidth;
     altoVentana = window.innerHeight;
     // Si ya venía leyendo (giró el celular, o la letra cargó tarde), después de rearmar vuelve a la misma sección
@@ -351,7 +357,7 @@
       if (antes) cuerpo.style.setProperty('--escala', antes); else cuerpo.style.removeProperty('--escala');
       return false;
     };
-    S.forEach(function (sec) {
+    var poner = function (sec) {
       var cuerpo = nueva(sec);
       if (sec.fija) { if (!entra(cuerpo) && !achicar(cuerpo, 0.7)) escalar(cuerpo, 0.7); return; }
       var puestos = 0;
@@ -382,7 +388,24 @@
         }
         puestos++;
       });
-    });
+    };
+    var i = 0;
+    (function tramo() {
+      if (este !== turno) return; // ya empezó otro armado
+      var hasta = Date.now() + 12;
+      while (i < S.length) {
+        poner(S[i++]);
+        if (i === 1 && window.NUBE) window.NUBE(visor.querySelector('.lamina--portada'));
+        if (deAPoco && i < S.length && (i === 1 || Date.now() > hasta)) return setTimeout(tramo, 0);
+      }
+      terminar(leyendo, entra);
+    })();
+  }
+  function soloPortada() {
+    nueva(S[0]);
+    if (window.NUBE) window.NUBE(visor.querySelector('.lamina--portada'));
+  }
+  function terminar(leyendo, entra) {
     // Una frase o una medida sola en su lámina queda perdida: se trae de la anterior el bloque de arriba (con su título), si entra
     visor.querySelectorAll('.titulo--sigue').forEach(function (cab) {
       var aca = cab.parentNode, antes = aca.parentNode.previousElementSibling, de = antes && antes.firstChild;
@@ -393,7 +416,6 @@
       mover.forEach(function (m) { aca.insertBefore(m, cab.nextSibling); });
       if (!entra(aca)) mover.reverse().forEach(function (m) { de.appendChild(m); });
     });
-    if (window.NUBE) window.NUBE(visor.querySelector('.lamina--portada'));
     var laminas = visor.querySelectorAll('.lamina');
     laminas.forEach(function (l, i) { l.querySelector('.pag').textContent = dos(i + 1) + ' / ' + dos(laminas.length); });
     visor.querySelectorAll('[data-ir]').forEach(function (a) {
@@ -439,14 +461,15 @@
     document.body.classList.add('entrada');
     setTimeout(function () { document.body.classList.remove('entrada'); }, 2600);
   }
-  armar();
-  if (!fuenteLista) document.fonts.ready.then(armar);
+  // Si la letra todavía no llegó, primero va sola la portada y el resto se arma una sola vez, cuando llega
+  if (fuenteLista || PDF) armar(!PDF); else soloPortada();
+  if (!fuenteLista) document.fonts.ready.then(function () { armar(!PDF); });
   // El celular cambia el alto al esconder la barra del navegador: ahí solo se rearma si cambia el ancho. En la compu, también con el alto
   var espera;
   window.addEventListener('resize', function () {
     if (window.innerWidth === ancho && (ancho < 900 || Math.abs(window.innerHeight - altoVentana) < 40)) return;
     if (!volver && window.scrollY > 10) volver = actual; // antes de que el cambio de tamaño mueva todo
     clearTimeout(espera);
-    espera = setTimeout(armar, 150);
+    espera = setTimeout(function () { armar(); }, 150);
   });
 })();
