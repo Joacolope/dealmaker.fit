@@ -326,9 +326,10 @@
   var ancho = 0, altoVentana = 0, observador, actual = '', volver = '';
   // Con deAPoco (al abrir), arma de a tramos cortos para que el celular no se trabe: la portada ya está a la vista mientras se
   // arma el resto. Al girar o cambiar el tamaño, y en el PDF, arma todo junto.
-  var turno = 0;
+  var turno = 0, armado = false;
   function armar(deAPoco) {
     var este = ++turno;
+    armado = false;
     ancho = window.innerWidth;
     altoVentana = window.innerHeight;
     // Si ya venía leyendo (giró el celular, o la letra cargó tarde), después de rearmar vuelve a la misma sección
@@ -401,6 +402,20 @@
       terminar(leyendo, entra);
     })();
   }
+  // Índice: salta a la sección. Si la tocan antes de que esté armada, salta apenas termina
+  var pedida = '';
+  function irA(id, modo) {
+    var meta = document.getElementById(id);
+    if (meta) meta.scrollIntoView({ behavior: modo, block: 'start' });
+    return !!meta;
+  }
+  visor.addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-ir]');
+    if (!a) return;
+    ev.preventDefault();
+    pedida = '';
+    if (!armado || !irA(a.getAttribute('data-ir'), 'smooth')) pedida = a.getAttribute('data-ir');
+  });
   function soloPortada() {
     nueva(S[0]);
     if (window.NUBE) window.NUBE(visor.querySelector('.lamina--portada'));
@@ -418,12 +433,6 @@
     });
     var laminas = visor.querySelectorAll('.lamina');
     laminas.forEach(function (l, i) { l.querySelector('.pag').textContent = dos(i + 1) + ' / ' + dos(laminas.length); });
-    visor.querySelectorAll('[data-ir]').forEach(function (a) {
-      a.addEventListener('click', function (ev) {
-        var meta = document.getElementById(a.getAttribute('data-ir'));
-        if (meta) { ev.preventDefault(); meta.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      });
-    });
     // Lámina a la vista: contador y barra de avance
     if (observador) observador.disconnect();
     var marcar = function (l) {
@@ -452,6 +461,8 @@
       var ir = document.getElementById(location.hash.slice(1));
       if (ir) ir.scrollIntoView();
     }
+    armado = true;
+    if (pedida) { irA(pedida, 'instant'); pedida = ''; }
   }
 
   // Si la fuente ya cargó, una sola pasada; si no, se rearma cuando llega (cambia el largo de las líneas)
