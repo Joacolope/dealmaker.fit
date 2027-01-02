@@ -145,7 +145,7 @@
     '<div class="embudo" role="img" aria-label="Embudo de contenido: arriba TOFU, en el medio MOFU y abajo BOFU">' + EMB.niveles.map(function (v, i) {
       return '<div class="emb emb--' + (i + 1) + '"><p class="emb-cab"><b>' + esc(v.sigla) + '</b> ' + esc(v.meta) + '<small>' + esc(v.donde) + '</small></p>' +
         '<div class="emb-ej">' + v.ejemplos.map(corto).join('') + '</div></div>';
-    }).join('') + '</div>', '<p class="emb-pie">' + esc(EMB.clientes) + '</p>']);
+    }).join('') + '<p class="emb-pie">' + esc(EMB.clientes) + '</p></div>']);
   // Un color por parte del embudo, el mismo en el dibujo, en su lámina y en la semana de historias
   var EMB_COLOR = ['azul', 'amarillo', 'rojo'];
   EMB.niveles.forEach(function (v, i) {
@@ -288,36 +288,82 @@
     else cuerpo.innerHTML = '<header class="titulo' + (cont ? ' titulo--sigue' : '') + '"><p class="kicker">' + esc(cont ? (sec.titulo || sec.kicker) + ' · sigue' : sec.kicker) + '</p>' + (cont || !sec.titulo ? '' : '<h2>' + esc(sec.titulo) + '</h2>') + '</header>';
     return cuerpo;
   }
-  var ancho = 0, observador, actual = '', volver = '';
+  function abre(x) { return /^H\d$/.test(x.tagName) || (x.tagName === 'P' && /:$/.test(x.textContent.trim())); }
+  // Pasa los últimos renglones de una lista, tabla o ficha a una copia, hasta que lo que queda entra. Devuelve la copia
+  var CON_RENGLONES = '.lista, .preguntas, .plan, .semana, .lineas, .dimensiones, .mapa, .compara, .ficha, .posts, .indice, .traba, .bloque--trampa, tbody';
+  function partir(el, entra) {
+    var de = el.matches(CON_RENGLONES) ? el : el.querySelector(CON_RENGLONES);
+    if (!de) return null;
+    var paso = de.classList.contains('ficha') ? 2 : 1;
+    var renglones = function (x) { return [].filter.call(x.children, function (h) { return h.tagName !== 'SMALL' && !(h.tagName === 'B' && x === de); }); };
+    var todos = renglones(de), n = todos.length / paso;
+    if (n < 2) return null;
+    var resto = el.cloneNode(true), a = de === el ? resto : resto.querySelector(CON_RENGLONES);
+    [].filter.call(a.children, function (h) { return h.tagName !== 'SMALL' && h.tagName !== 'B'; }).forEach(function (h) { a.removeChild(h); });
+    var quedan = n, sacar = function () { quedan--; for (var i = paso - 1; i >= 0; i--) a.insertBefore(todos[quedan * paso + i], [].filter.call(a.children, function (h) { return h.tagName !== 'SMALL' && h.tagName !== 'B'; })[0] || null); };
+    do { sacar(); } while (quedan > 1 && !entra());
+    if (n - quedan === 1 && quedan > 2) sacar(); // que no pase uno solo
+    if (/^OL$/.test(de.tagName)) a.style.counterReset = 'p ' + (quedan + (parseInt((de.style.counterReset || '').split(' ')[1], 10) || 0));
+    return resto;
+  }
+  var ancho = 0, altoVentana = 0, observador, actual = '', volver = '';
   function armar() {
     ancho = window.innerWidth;
+    altoVentana = window.innerHeight;
     // Si ya venía leyendo (giró el celular, o la letra cargó tarde), después de rearmar vuelve a la misma sección
     var leyendo = volver || (window.scrollY > 10 ? actual : '');
     volver = '';
     visor.innerHTML = '';
-    // Alto útil de una lámina: la pantalla menos el logo de arriba y el botón de abajo
+    // Una lámina vacía mide justo la pantalla: si una con contenido mide más, no entró
     var prueba = nueva({ id: 'x', fija: '' });
-    var cs = getComputedStyle(prueba.parentNode);
-    var tope = prueba.parentNode.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var alto = prueba.parentNode.offsetHeight, base = parseFloat(getComputedStyle(prueba).getPropertyValue('--escala')) || 1;
+    // En píxeles, para que la foto de cada historia mida igual en todos los navegadores
+    document.documentElement.style.setProperty('--alto-px', alto + 'px');
     visor.innerHTML = '';
+    var entra = function (cuerpo) {
+      var lamina = cuerpo.parentNode;
+      if (lamina.offsetHeight > alto + 1) return false;
+      // En el PDF la página tiene alto fijo y no crece: ahí se mide el contenido
+      if (!PDF) return true;
+      var e = getComputedStyle(lamina);
+      return cuerpo.getBoundingClientRect().height + parseFloat(e.paddingTop) + parseFloat(e.paddingBottom) <= alto + 1;
+    };
+    var escalar = function (cuerpo, k) { cuerpo.style.setProperty('--escala', (base * k).toFixed(3)); };
+    // Achica un poco el contenido hasta que entre. Si ni con el mínimo entra, lo deja como estaba
+    var achicar = function (cuerpo, min) {
+      var antes = cuerpo.style.getPropertyValue('--escala');
+      for (var k = 0.97; k >= min; k -= 0.03) { escalar(cuerpo, k); if (entra(cuerpo)) return true; }
+      if (antes) cuerpo.style.setProperty('--escala', antes); else cuerpo.style.removeProperty('--escala');
+      return false;
+    };
     S.forEach(function (sec) {
       var cuerpo = nueva(sec);
-      if (sec.fija) return;
+      if (sec.fija) { if (!entra(cuerpo) && !achicar(cuerpo, 0.7)) escalar(cuerpo, 0.7); return; }
       var puestos = 0;
-      sec.partes.forEach(function (html) {
+      sec.partes.forEach(function (html, i) {
         var t = document.createElement('template');
         t.innerHTML = html;
         var el = t.content.firstElementChild;
         cuerpo.appendChild(el);
-        if (cuerpo.offsetHeight > tope && puestos > 0) {
+        // Si lo que falta es una última frase corta, mejor achicar apenas que dejarla sola en otra lámina
+        var frase = i === sec.partes.length - 1 && el.tagName === 'P' && el.offsetHeight < 110;
+        if (!entra(cuerpo) && puestos > 0 && !(frase && achicar(cuerpo, 0.8))) {
           cuerpo.removeChild(el);
           // un título o una frase que abre ("Pero:") no queda sola al final: pasa a la lámina siguiente con lo que presenta
           var lleva = [], ant;
-          while (puestos > 1 && (ant = cuerpo.lastElementChild) && (/^H\d$/.test(ant.tagName) || (ant.tagName === 'P' && /:$/.test(ant.textContent.trim())))) { cuerpo.removeChild(ant); lleva.unshift(ant); puestos--; }
+          while (puestos > 1 && (ant = cuerpo.lastElementChild) && abre(ant)) { cuerpo.removeChild(ant); lleva.unshift(ant); puestos--; }
           cuerpo = nueva(sec, true);
           puestos = 0;
           lleva.forEach(function (x) { cuerpo.appendChild(x); puestos++; });
           cuerpo.appendChild(el);
+        }
+        // Un solo bloque más alto que la pantalla (celulares chicos): se achica apenas, o se reparte en dos
+        while (!entra(cuerpo) && !achicar(cuerpo, 0.9)) {
+          var resto = partir(el, function () { return entra(cuerpo); });
+          if (!resto) { if (!achicar(cuerpo, 0.7)) escalar(cuerpo, 0.7); break; }
+          cuerpo = nueva(sec, true);
+          puestos = 0;
+          cuerpo.appendChild(el = resto);
         }
         puestos++;
       });
@@ -327,11 +373,10 @@
       var aca = cab.parentNode, antes = aca.parentNode.previousElementSibling, de = antes && antes.firstChild;
       if (aca.children.length !== 2 || aca.lastElementChild.offsetHeight > 200 || !de) return;
       var mover = [], x = de.lastElementChild;
-      if (x) { mover.push(x); while ((x = x.previousElementSibling) && (/^H\d$/.test(x.tagName) || (x.tagName === 'P' && /:$/.test(x.textContent.trim())))) mover.push(x); }
+      if (x) { mover.push(x); while ((x = x.previousElementSibling) && abre(x)) mover.push(x); }
       if (de.children.length - mover.length < 2 || mover.some(function (m) { return m.tagName === 'HEADER'; })) return;
-      var suma = mover.reduce(function (t, m) { return t + m.offsetHeight + 20; }, 0);
-      if (aca.offsetHeight + suma > tope) return;
       mover.forEach(function (m) { aca.insertBefore(m, cab.nextSibling); });
+      if (!entra(aca)) mover.reverse().forEach(function (m) { de.appendChild(m); });
     });
     var laminas = visor.querySelectorAll('.lamina');
     laminas.forEach(function (l, i) { l.querySelector('.pag').textContent = dos(i + 1) + ' / ' + dos(laminas.length); });
@@ -374,10 +419,10 @@
   var fuenteLista = !document.fonts || document.fonts.status === 'loaded';
   armar();
   if (!fuenteLista) document.fonts.ready.then(armar);
-  // El celular cambia el alto al esconder la barra del navegador: solo se rearma si cambia el ancho
+  // El celular cambia el alto al esconder la barra del navegador: ahí solo se rearma si cambia el ancho. En la compu, también con el alto
   var espera;
   window.addEventListener('resize', function () {
-    if (window.innerWidth === ancho) return;
+    if (window.innerWidth === ancho && (ancho < 900 || Math.abs(window.innerHeight - altoVentana) < 40)) return;
     if (!volver && window.scrollY > 10) volver = actual; // antes de que el cambio de tamaño mueva todo
     clearTimeout(espera);
     espera = setTimeout(armar, 150);

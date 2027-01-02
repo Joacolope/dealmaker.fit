@@ -19,7 +19,9 @@
   --alto: 100vh;
   --arriba: 64px;
   --abajo: 88px;
-  --lado: 24px;
+  --lado: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  /* tamaño del contenido según la pantalla; roadmap.js lo baja un poco en la lámina que no entra */
+  --escala: 1;
 }
 @supports (height: 100svh) { :root { --alto: 100svh; } }
 * { box-sizing: border-box; }
@@ -55,7 +57,7 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 [data-color="azul"] { --marca: var(--azul); }
 [data-color="amarillo"] { --marca: var(--acento); }
 .lamina[hidden] { display: none; }
-.cuerpo { position: relative; flex: none; width: 100%; max-width: 700px; margin: 0 auto; }
+.cuerpo { zoom: var(--escala); position: relative; flex: none; width: 100%; max-width: 700px; margin: 0 auto; }
 .lam-pie { position: absolute; left: var(--lado); right: var(--lado); bottom: 8px; display: none; justify-content: space-between; font-size: 10px; letter-spacing: .04em; color: var(--sec); }
 
 .kicker { margin: 0 0 12px; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: var(--sec); }
@@ -144,7 +146,7 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 
 /* Historias: una por lámina, lo más grande que entra */
 .historia { margin: 0; display: grid; justify-items: center; gap: 12px; }
-.historia img { display: block; width: auto; height: calc(var(--alto) - var(--arriba) - var(--abajo) - 136px); max-width: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 0 0 1px var(--linea); }
+.historia img { display: block; width: auto; height: calc((var(--alto-px, var(--alto)) - var(--arriba) - var(--abajo)) / var(--escala) - 136px); max-width: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 0 0 1px var(--linea); }
 .historia figcaption { width: 100%; min-height: 124px; }
 .historia .kicker { margin: 0 0 4px; }
 .historia h2 { margin: 0; font-size: 23px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
@@ -318,7 +320,7 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
   .emb-cab b { font-size: 22px; }
   .posts { grid-template-columns: 1fr 1fr; }
   .historia { grid-template-columns: auto 1fr; align-items: center; justify-items: start; gap: 44px; }
-  .historia img { height: calc(var(--alto) - var(--arriba) - var(--abajo) - 8px); max-height: 860px; }
+  .historia img { height: calc((var(--alto-px, var(--alto)) - var(--arriba) - var(--abajo)) / var(--escala) - 8px); }
   .historia figcaption { min-height: 0; }
   .historia h2 { font-size: 44px; }
   .historia .kicker { margin-bottom: 12px; }
@@ -329,7 +331,7 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 @media (max-height: 700px) {
   :root { --arriba: 58px; --abajo: 78px; }
   .barra { height: 52px; }
-    .titulo h2, .cuerpo > h2 { font-size: 27px; }
+  .titulo h2, .cuerpo > h2 { font-size: 27px; }
   .bloque { font-size: 16.5px; }
   .lamina .cuerpo > * + * { margin-top: 11px; }
   .lamina .cuerpo > .sub { margin-top: 16px; }
@@ -339,13 +341,46 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
   .lista li::before { top: 16px; }
   .preguntas li::before { top: 9px; }
 }
+@media (max-width: 899px) and (max-height: 700px) {
+  .dibujo { height: 120px; margin-bottom: 20px; }
+  .dibujo--cuello { height: 74px; margin-bottom: 14px; }
+  .lamina--portada { padding-bottom: 28px; }
+}
+/* Celulares angostos: el botón de agendar en un solo renglón */
+@media (max-width: 374px) {
+  .agendar { justify-content: center; }
+  .agendar span { display: none; }
+}
+/* Tablet parada y monitores grandes: todo más grande, para que no quede perdido en el medio */
+@media (min-width: 600px) and (min-height: 860px) { :root { --escala: 1.2; } }
+@media (min-width: 740px) and (max-width: 1199px) and (min-height: 980px) { :root { --escala: 1.35; } .cuerpo { max-width: 620px; } }
+@media (min-width: 1600px) and (min-height: 820px) { :root { --escala: 1.25; } }
+@media (min-width: 2200px) and (min-height: 1100px) { :root { --escala: 1.6; } }
+@media (min-width: 600px) and (min-height: 860px) { .agendar b, .agendar span { font-size: 17px; } }
+/* Celular acostado: el botón se achica y las historias van con el texto al lado */
+@media (max-height: 500px) and (min-width: 500px) {
+  :root { --arriba: 48px; --abajo: 56px; --escala: .86; }
+  .barra { height: 44px; }
+  .cuerpo { max-width: 800px; }
+  .agendar { width: auto; min-height: 38px; padding: 0 16px; bottom: 8px; }
+  .agendar span { display: none; }
+  .titulo { margin-bottom: 10px; }
+  .titulo h2, .cuerpo > h2 { font-size: 25px; }
+  .lamina--portada h1 { font-size: 38px; }
+  .lamina--portada, .lamina--cierre { padding-bottom: 20px; }
+  .dibujo { height: 96px; margin-bottom: 14px; }
+  .dimensiones, .mapa { grid-template-columns: 1fr 1fr; }
+  .historia { grid-template-columns: auto 1fr; align-items: center; justify-items: start; gap: 28px; }
+  .historia img { height: calc((var(--alto-px, var(--alto)) - var(--arriba) - var(--abajo)) / var(--escala) - 4px); }
+  .historia figcaption { min-height: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .baja span { animation: none; } }
 
 /* ?solo=<id>: una lámina sola, para capturas */
 body.solo .agendar { display: none; }
 
 /* ===== PDF (?pdf=1): láminas de 450×800, una por página ===== */
-body.pdf { --alto: 800px; --arriba: 64px; --abajo: 44px; }
+body.pdf { --escala: 1; --alto: 800px; --arriba: 64px; --abajo: 44px; }
 body.pdf .visor { width: 450px; }
 body.pdf .agendar, body.pdf .avance, body.pdf .cuenta, body.pdf .baja { display: none; }
 body.pdf .barra { position: absolute; }
