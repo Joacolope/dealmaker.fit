@@ -317,4 +317,4 @@ function enSegundoPlano(promesa) {
     e => console.error('emails: falló', e.message)));
 }
 
-module.exports = { SECUENCIAS, SITIO, activo, iniciar, citaAgendada, citaCancelada, darDeBaja, emailDeBaja, linkBaja, enSegundoPlano, armar, turnosCita, cuando, deLocal, zonaValida };
+module.exports = { SECUENCIAS, SITIO, resend, activo, iniciar, citaAgendada, citaCancelada, darDeBaja, emailDeBaja, linkBaja, enSegundoPlano, armar, turnosCita, cuando, deLocal, zonaValida };
