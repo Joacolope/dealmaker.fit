@@ -1,7 +1,7 @@
-// Dibujos del plan: grises sobre el fondo oscuro, con uno o dos detalles en rojo, azul o amarillo. SVG armado acá, sin imágenes.
+// Dibujos del plan: grises sobre el fondo oscuro, con uno o dos detalles en violeta, ámbar o amarillo. SVG armado acá, sin imágenes.
 // Son parte de la explicación: la escalera marca la etapa, el cuello de botella se ve trabado y los bloques son los pasos a trabajar.
 (function () {
-  var R = '#FF5242', A = '#5B8CFF', Y = '#FFEE07', G = '#2c2c32', G2 = '#3b3b42', G3 = '#6a6a74', T = '#0b0b0c';
+  var R = '#ffb829', A = '#8052ff', Y = '#fffa77', G = '#2c2c32', G2 = '#3b3b42', G3 = '#6a6a74', T = '#0b0b0c';
   var svg = function (w, h, dentro, clase) { return '<svg class="' + (clase || 'dibujo') + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true" focusable="false">' + dentro + '</svg>'; };
   var r = function (x, y, w, h, f) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="' + f + '"/>'; };
   var c = function (x, y, rad, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + f + '"/>'; };
