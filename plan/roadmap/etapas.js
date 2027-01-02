@@ -96,12 +96,12 @@ window.ETAPAS = [
         { medida: 'Le mostrás tu perfil a alguien que no te conoce, y en cinco segundos te dice a quién ayudás.' },
       ], laminas: [window.PERFIL_EJEMPLO] },
       { titulo: 'Contenido en Instagram', bloques: [
-        { p: 'Publicá 4 o 5 piezas por semana, todas para ese nicho, y subí historias todos los días.' },
+        { p: 'Apuntá a 7 reels por semana, todos para ese nicho, y subí historias todos los días. Si los grabás juntos, te ocupan un día.' },
         { p: 'Con estos tres tipos de pieza te alcanza:' },
-        { lista: ['dolores: lo que le pasa hoy a tu cliente', 'errores: lo que está haciendo mal sin darse cuenta', '“esto es para vos si…”: para que se reconozca'] },
+        { lista: ['dolores: lo que le pasa hoy a tu cliente', 'errores: lo que está haciendo mal sin darse cuenta', 'situaciones: un momento de su día, para que se reconozca'] },
         { p: 'No te hace falta ser viral ni llegar a 100.000 seguidores. Con que la persona indicada frene, piense “me está hablando a mí” y te escriba, el contenido ya hizo su trabajo.' },
         { p: 'En las historias es donde más te van a responder, así que mostrá cómo trabajás y hacé preguntas.' },
-        { medida: '4 o 5 piezas por semana e historias todos los días, todo para tu nicho.' },
+        { medida: '7 reels por semana e historias todos los días, todo para tu nicho.' },
       ] },
       { titulo: 'Conversaciones', bloques: [
         { p: 'Contestá todos los comentarios y DMs el mismo día. Y escribile vos a la gente que interactúa: el que comentó, el que respondió una historia, el que te empezó a seguir.' },
@@ -519,10 +519,10 @@ window.EMBUDO = {
     },
   ],
   reels: {
-    p: 'El reel tiene dos trabajos: traerte gente nueva y hacer que confíe. La venta pasa después, en las historias y en el DM, porque el que te conoció hace un minuto todavía no está para agendar.',
-    pasos: ['Gancho: los primeros 3 segundos deciden si se queda.', 'Lo que prometiste en el gancho, sin vueltas.', 'Un regalo a cambio de un comentario: “comentá RUTINA y te la mando”.'],
-    nota: 'Los carruseles sirven de complemento, por ejemplo para repetir una idea que ya te funcionó en un reel.',
-    medida: 'Cada reel termina con un regalo, y anotás cuántos comentarios trajo.',
+    p: 'El reel te trae gente nueva y hace que confíe. La venta pasa después, en las historias y en el DM.',
+    // id de la lámina, qué es, qué se ve ahí
+    indice: [['victoria', 'Qué resolver', 'Un problema chico por video'], ['mirar', 'De dónde salen las ideas', 'Lo que a tu cliente ya lo frenó'], ['gancho', 'El gancho', 'La primera frase decide casi todo'],
+      ['armar', 'El video', 'Tres formas de armarlo'], ['pedido', 'El pedido', 'Qué hace que alguien comente'], ['tanda', 'Todas las semanas', 'Grabar todo junto']],
   },
   historias: {
     p: 'En las historias es donde te responden, y del que responde sale la charla por DM. Una semana completa se ve así:',
