@@ -1,5 +1,5 @@
 // POST /api/respuesta — aviso de Resend (webhook email.received): alguien respondió un email.
-// Se lo reenvía a la casilla de EMAILS_REENVIAR_A, con "Responder" apuntando a la persona.
+// Se lo reenvía a EMAILS_REENVIAR_A (separados por coma: el primero recibe, el resto va en copia), con "Responder" apuntando a la persona.
 // Del aviso solo se usa el número de email: el contenido se lee de Resend con nuestra clave, así un aviso inventado no manda nada.
 // Si algo falla contesta 500 y Resend vuelve a avisar. La clave de idempotencia evita que llegue dos veces.
 const { resend } = require('./_emails');
@@ -25,7 +25,8 @@ module.exports = async (req, res) => {
   const id = String((b.data && b.data.email_id) || '');
   if (b.type !== 'email.received' || !/^[0-9a-f-]{36}$/i.test(id)) return res.status(200).json({ ok: true, reenviado: false });
 
-  const { EMAILS_REENVIAR_A: destino, EMAILS_REMITENTE: remitente, RESEND_API_KEY } = process.env;
+  const { EMAILS_REMITENTE: remitente, RESEND_API_KEY } = process.env;
+  const [destino, ...copia] = String(process.env.EMAILS_REENVIAR_A || '').split(',').map(s => s.trim()).filter(Boolean);
   if (!destino || !remitente || !RESEND_API_KEY) { console.error('respuesta: falta EMAILS_REENVIAR_A, EMAILS_REMITENTE o RESEND_API_KEY'); return res.status(500).json({ ok: false }); }
 
   try {
@@ -43,6 +44,7 @@ module.exports = async (req, res) => {
     const cuerpo = {
       from: remitente,
       to: [destino],
+      ...(copia.length ? { cc: copia } : {}),
       reply_to: responder,
       subject: linea(m.subject, 200) || 'Respuesta sin asunto',
       text: 'De: ' + linea(m.from, 200) + '\n\n' + (m.text || (m.html ? 'Abrí este mail con formato para leerlo.' : '(sin texto)')) + pie,
