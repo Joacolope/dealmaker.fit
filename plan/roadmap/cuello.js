@@ -105,17 +105,17 @@
 
   // Por dónde empezar: [número de "Qué trabajar" en etapas.js (desde 0), por qué]. Una fila por etapa, de la 1 a la 4.
   var EMPEZAR = {
-    consultas: [[2, 'Ahí tenés cuántas piezas subir por semana y de qué hablar en cada una.'], [1, 'Ahí ves qué publicar para que la gente te escriba.'],
+    consultas: [[3, 'Ahí tenés cuántas piezas subir por semana y de qué hablar en cada una.'], [2, 'Ahí ves qué publicar para que la gente te escriba.'],
       [0, 'Ahí calculás cuántas conversaciones te hacen falta por mes.'], [2, 'Ahí ves qué revisar antes de traer más gente.']],
-    'no-compran': [[1, 'Cuando la persona entiende a dónde va a llegar con vos, el precio deja de ser lo primero que mira.'], [3, 'Con 4 o 5 preguntas antes de hablar de precio, la charla cambia.'],
+    'no-compran': [[1, 'Cuando la persona entiende a dónde va a llegar con vos, el precio deja de ser lo primero que mira.'], [4, 'Con 4 o 5 preguntas antes de hablar de precio, la charla cambia.'],
       [0, 'Ahí ves en qué paso se te está cortando la venta.'], [0, 'Con la venta escrita paso a paso, ves dónde se corta y lo podés corregir.']],
-    horas: [[1, 'Es el paso que te saca de cobrar por hora.'], [0, 'Es el camino para que entren asesorados online sin tener que vender otra hora tuya.'],
+    horas: [[1, 'Es el paso que te saca de cobrar por hora.'], [1, 'Es el camino para que entren asesorados online sin tener que vender otra hora tuya.'],
       [2, 'Con el servicio escrito, atender a uno más te lleva mucho menos tiempo.'], [1, 'Cada tarea que soltás te devuelve horas todas las semanas.']],
-    'pasar-online': [[1, 'Primero armás qué vas a vender online, después buscás a quién.'], [0, 'Son los seis pasos para que los asesorados online lleguen todos los meses.'],
+    'pasar-online': [[1, 'Primero armás qué vas a vender online, después buscás a quién.'], [1, 'Son los seis pasos para que los asesorados online lleguen todos los meses.'],
       [0, 'Ahí calculás cuánto te falta para que el online te alcance.'], [0, 'Lo que hacés en persona tiene que quedar escrito para poder llevarlo al online.']],
-    precio: [[1, 'Con los cinco puntos de tu oferta escritos, el precio es mucho más fácil de subir y de defender.'], [4, 'En las llamadas te enterás de cuánto vale para el otro lo que vos hacés.'],
+    precio: [[1, 'Con los cinco puntos de tu oferta escritos, el precio es mucho más fácil de subir y de defender.'], [5, 'En las llamadas te enterás de cuánto vale para el otro lo que vos hacés.'],
       [1, 'Si el cliente se queda más tiempo, ganás más sin salir a buscar otro.'], [4, 'Ahí ves cuánto te deja cada cliente y qué le podés ofrecer después.']],
-    solo: [[1, 'Con una sola oferta dejás de armar todo de cero para cada cliente.'], [5, 'Antes de sumar a alguien, con cinco números ves qué parte hay que arreglar.'],
+    solo: [[1, 'Con una sola oferta dejás de armar todo de cero para cada cliente.'], [6, 'Antes de sumar a alguien, con cinco números ves qué parte hay que arreglar.'],
       [4, 'Ahí está qué soltar primero y qué te conviene seguir haciendo vos.'], [1, 'Ahí está cómo saber si una tarea ya se la podés pasar a otro.']],
   };
   // El que ya publica seguido en la etapa 1 empieza por el nicho: le falta a quién hablarle, no cuánto publicar

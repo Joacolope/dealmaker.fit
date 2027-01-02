@@ -16,6 +16,43 @@ window.RANGO = {
   'mas-5000': 'más de $5k',
 };
 
+// Perfiles de Instagram de clientes, tal como se ven en su cuenta. El link va sin el número de teléfono.
+window.PERFILES = {
+  juan: { foto: '/roadmap/ejemplos/perfil-juan-cruz.jpg', cuenta: 'juancruz_fitness', nombre: 'Juan Cruz Echegoyen | Experto en recomposición corporal', numeros: [['469', 'publicaciones'], ['48,9 mil', 'seguidores']],
+    bio: ['📖 Lic. en Nutrición MN 13848 y Entrenador', '🏋️ Acompaño a mujeres profesionales +40 a recuperar fuerza, energía y...'], link: 'Link directo a WhatsApp' },
+  ezequiel: { foto: '/roadmap/ejemplos/perfil-ezequiel.jpg', cuenta: 'lic.ezequielbruzzo', nombre: 'Ezequiel Bruzzo | Recomposición corporal para mujeres', numeros: [['125', 'publicaciones'], ['3.491', 'seguidores']],
+    bio: ['Ayudo a mujeres sin tiempo a sentirse cómodas con la ropa mediante hábitos sostenibles.', 'Hablame 👇 comenzá acá 👇'], link: 'Link directo a WhatsApp' },
+};
+// El nicho tiene que coincidir con la persona que lo cuenta. Va en las etapas 1 y 2, después del paso de nicho.
+window.NICHO_VOS = [
+  { titulo: 'Tu nicho tiene que tener que ver con vos', bloques: [
+    { p: 'Imaginate que tenés dos hijos chicos y querés volver a entrenar. Un entrenador te dice que sabe cómo organizarte. Otro te cuenta que anoche entrenó a las once, cuando por fin se durmió el más chico.' },
+    { p: 'Al segundo le creés antes de que te explique nada, porque vive lo mismo que vos.' },
+    { p: 'Tu cliente hace lo mismo cuando te mira. Tu personaje de marca, el que se ve en tus videos, tiene que coincidir con la persona a la que le hablás.' },
+  ] },
+  { titulo: 'Que tenga sentido con tu historia', bloques: [
+    { compara: [
+      ['Cuesta creerte', ['Querés ayudar a padres y no tenés hijos.', 'Querés trabajar con profesionales y nunca viviste ese ritmo.']],
+      ['Te creen enseguida', ['Sos papá y entrenás con el rato que te queda.', 'Trabajaste años como profesional, con la agenda llena.', 'Casi toda la gente que entrenaste son mujeres, y les hablás a mujeres de más de 30.']],
+    ] },
+    { p: 'Hay dos lugares de donde sacarlo, lo que viviste vos y la gente con la que ya trabajaste. Si pasaron muchas mujeres por tus manos, ya sabés qué les pasa y cómo lo dicen, y eso se nota cuando hablás.' },
+  ] },
+  { titulo: 'Así lo hacen Juan Cruz y Ezequiel', bloques: [
+    { p: 'Son clientes nuestros y los dos eligieron trabajar con mujeres. Se entiende en los primeros renglones.' },
+    { perfil: 'juan' }, { perfil: 'ezequiel' },
+  ] },
+];
+window.PERFIL_PARTES = [['Foto', 'Tu cara, con buena luz, para que te reconozcan del video.'], ['Nombre', 'Tu nombre y a qué te dedicás. Ese renglón también ayuda a que te encuentren cuando buscan.'],
+  ['Bio', 'A quién ayudás y qué va a lograr. Si tenés un título, va acá.'], ['Link', 'Uno solo, directo a hablar con vos.'],
+  ['Destacadas', 'Quién sos, cómo trabajás y resultados de tus clientes.'], ['Fijados', 'Tres publicaciones que le sirvan al que te ve por primera vez.']];
+window.PERFIL_IDEA = 'Alguien ve un reel tuyo, le gusta y entra a tu perfil. Mira la foto, lee dos renglones y decide si se queda. Hasta ahí, todo lo que sabe de vos es eso.';
+window.PERFIL_TRABA = { traba: [['Te ven, pero no te siguen', 'Leé tu perfil como si fueras tu cliente. Si no dice a quién ayudás, se fue sin saber que era para él.'], ['Querés poner todo lo que hacés', 'Dejá lo que le importa a esa persona. El resto se lo contás cuando te escriba.']] };
+window.PERFIL_EJEMPLO = { titulo: 'Un perfil, renglón por renglón', bloques: [
+  { perfil: 'ezequiel' },
+  { ejemplo: 'Qué lee una mujer que entra', filas: [['“Recomposición corporal para mujeres”', 'Está al lado del nombre, así que ya sabe que es para ella.'], ['“Mujeres sin tiempo”', 'Corre todo el día, y siente que le están hablando.'],
+    ['“Sentirse cómodas con la ropa”', 'Es lo que ella quiere, dicho como lo diría ella.'], ['El link', 'Abre WhatsApp, sin pasos en el medio.']] },
+] };
+
 window.ETAPAS = [
   {
     n: 1, slug: 'tecnico', nombre: 'Coach Técnico', rango: '$0 – $1k / mes', c: 'menos-1000',
@@ -45,7 +82,7 @@ window.ETAPAS = [
         { p: 'Así sí:' }, { cita: '“Ayudo a corredores amateurs que quieren correr mejor y recuperarse más rápido.”' },
         { p: 'Si no te entra en una frase, todavía le falta. Y quedate tranquilo que no te casás con ese nicho para siempre, lo elegís para empezar y lo vas ajustando con lo que te dice la gente.' },
         { medida: 'Tenés tu frase escrita: a quién ayudás y qué quiere lograr esa persona.' },
-      ] },
+      ], laminas: window.NICHO_VOS },
       { titulo: 'Oferta', bloques: [
         { p: 'Convertí tus sesiones sueltas en un proceso de 8 a 12 semanas, con un resultado claro al final.' },
         { p: 'Cuando vendés clases o consultas, te comparan por precio con el de la otra cuadra. Cuando vendés un proceso, la persona entiende a dónde va a llegar con vos.' },
@@ -53,6 +90,11 @@ window.ETAPAS = [
         { preguntas: ['Qué problema resolvés.', 'Qué resultado se lleva.', 'Cuánto dura.', 'Cómo lo van a trabajar.', 'Cuánto sale.'] },
         { medida: 'Podés explicar tu oferta en un DM, con esos cinco puntos y sin mandar un testamento.' },
       ] },
+      { titulo: 'Perfil de Instagram', bloques: [
+        { p: 'Tu contenido trae gente al perfil, y el perfil decide si se queda. Arreglalo antes de publicar más, así no perdés a los que ya te costó traer.' },
+        { dimensiones: window.PERFIL_PARTES, compacta: true },
+        { medida: 'Le mostrás tu perfil a alguien que no te conoce, y en cinco segundos te dice a quién ayudás.' },
+      ], laminas: [window.PERFIL_EJEMPLO] },
       { titulo: 'Contenido en Instagram', bloques: [
         { p: 'Publicá 4 o 5 piezas por semana, todas para ese nicho, y subí historias todos los días.' },
         { p: 'Con estos tres tipos de pieza te alcanza:' },
@@ -91,7 +133,7 @@ window.ETAPAS = [
     ],
     senal: [
       { p: 'Estás saliendo de Coach Técnico cuando:' },
-      { lista: ['decís tu nicho en una frase', 'tenés una oferta de 8 a 12 semanas', 'publicás piezas e historias todas las semanas para ese nicho', 'ya vendiste online', 'trabajaste con tus primeros 10 clientes'] },
+      { lista: ['decís tu nicho en una frase', 'tu perfil deja claro a quién ayudás', 'tenés una oferta de 8 a 12 semanas', 'publicás piezas e historias todas las semanas para ese nicho', 'ya vendiste online', 'trabajaste con tus primeros 10 clientes'] },
       { p: 'Y ya no te preguntás si alguien pagaría por esto, porque ya te pagaron.' },
     ],
     siguiente: [
@@ -128,6 +170,17 @@ window.ETAPAS = [
       { p: 'Un sistema son pasos que repetís cada semana, y que te dejan saber de dónde va a salir el próximo cliente.' },
     ],
     partes: [
+      { titulo: 'Nicho y perfil', bloques: [
+        { p: 'Ya vendiste online, así que tenés algo mejor que una idea de nicho, tenés clientes. Mirá a los que mejor les fue y fijate qué tienen en común, entre ellos y con vos.' },
+        { p: 'Con eso ajustás tu frase, a quién ayudás y qué va a lograr, y la ponés en tu perfil. Es lo primero que lee el que llega desde un reel.' },
+        { medida: 'Los que te escriben esta semana se parecen a tus mejores clientes.' },
+      ], laminas: window.NICHO_VOS.concat([
+        { titulo: 'Qué tiene que tener tu perfil', bloques: [
+          { idea: [window.PERFIL_IDEA] },
+          { p: 'Tu contenido trae gente al perfil, y el perfil decide si se queda. Por eso conviene arreglarlo antes de publicar más.' },
+          { dimensiones: window.PERFIL_PARTES, compacta: true }, window.PERFIL_TRABA,
+          { medida: 'Le mostrás tu perfil a alguien que no te conoce, y en cinco segundos te dice a quién ayudás.' },
+        ] }, window.PERFIL_EJEMPLO]) },
       { titulo: 'Mini Brand Funnel', bloques: [
         { p: 'Es el camino que hace una persona en tu Instagram, desde que ve tu primer video hasta que te compra:' },
         { cadena: ['Contenido', 'Atención', 'Confianza', 'DM', 'Calificación', 'Llamada'] },

@@ -42,6 +42,11 @@
     if (b.dimensiones) return '<div class="dimensiones' + (b.compacta ? ' compacta' : '') + '">' + b.dimensiones.map(function (d, i) {
       return '<div><b>' + (i + 1) + '. ' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join('') + '</div>';
     if (b.idea) return '<div class="idea"><small>Miralo así</small>' + b.idea.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>';
+    // Un perfil de Instagram de un cliente, armado con texto para que se lea bien en el celular
+    if (b.perfil) { var f = window.PERFILES[b.perfil]; return '<figure class="perfil"><img src="' + esc(f.foto) + '" width="220" height="220" alt=""><figcaption><p class="perfil-cuenta">' + esc(f.cuenta) +
+      '<svg viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="cuenta verificada"><path fill="#0095f6" d="M12 1l2.7 2 3.3-.3 1 3.2 2.8 1.8-1 3.2 1 3.2-2.8 1.8-1 3.2-3.3-.3-2.7 2-2.7-2-3.3.3-1-3.2-2.8-1.8 1-3.2-1-3.2L5 5.900l1-3.200 3.300.3z"/><path fill="none" stroke="#fff" stroke-width="2.200" d="M7.700 11.200l2.900 2.900 5.400-5.600"/></svg></p>' +
+      '<p class="perfil-nombre">' + esc(f.nombre) + '</p><p class="perfil-numeros">' + f.numeros.map(function (x) { return '<span><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</span>'; }).join('') + '</p></figcaption><div>' +
+      f.bio.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '<p class="perfil-link">' + esc(f.link) + '</p></div></figure>'; }
     if (b.ejemplo) return '<div class="ej"><small>' + esc(b.ejemplo) + '</small><dl class="ficha">' + b.filas.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl></div>';
     if (b.compara) return '<div class="compara">' + b.compara.map(function (x) { return '<div><small>' + esc(x[0]) + '</small>' + x[1].map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }).join('') + '</div>';
     if (b.tabla) return '<table class="tabla' + (b.tabla.cab ? '' : ' tabla--dos') + '">' + (b.tabla.cab ? '<thead><tr>' + b.tabla.cab.map(function (x) { return x ? '<th scope="col">' + esc(x) + '</th>' : '<td></td>'; }).join('') + '</tr></thead>' : '') +
@@ -251,6 +256,7 @@
     var k = cual === 'hoy' ? 'Qué trabajar' : 'La que sigue · qué se trabaja';
     e.partes.forEach(function (p, i) {
       lam(cual + '-p' + i, k + ' · 0' + (i + 1) + (K && cual === 'hoy' && i === K.parte ? ' · Empezá por acá' : ''), p.titulo, bloques(practico(p.bloques, e.slug, i)), CICLO[i % 3]);
+      (p.laminas || []).forEach(function (x, j) { lam(cual + '-p' + i + '-' + (j + 1), k + ' · 0' + (i + 1) + ' · ' + p.titulo, x.titulo, bloques(x.bloques), CICLO[i % 3]); });
     });
     (e.extra || []).forEach(function (x, i) { lam(cual + '-x' + i, 'Etapa 0' + e.n, x.titulo, bloques(x.bloques)); });
   }
