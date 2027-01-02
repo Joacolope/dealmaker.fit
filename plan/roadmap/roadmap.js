@@ -157,24 +157,19 @@
   });
   var REELS = window.PRACTICA_REELS;
   REELS.forEach(function (x, i) { lam('reel-' + (i + 1), x.kicker, x.titulo, [bloque({ ejemplo: 'Mientras lo mira', filas: x.filas }), bloque({ p: x.p })], x.color); });
-  // Las once historias juntas, cada una lleva a su secuencia
+  // Historias: un índice, y cada una en su lámina, grande, con lo que le pasa al que la mira
   lam('historias-todas', 'Historias de clientes nuestros', EMB.todas.titulo, [bloque({ p: EMB.todas.p }),
-    '<div class="grilla">' + EMB.secuencias.map(function (q, k) { return q.fotos.map(function (f, i) {
-      return '<a href="#secuencia-' + (k + 1) + '" data-ir="secuencia-' + (k + 1) + '"><img src="/roadmap/ejemplos/' + f[0] + '.jpg" width="620" height="1103" alt="Secuencia ' + (k + 1) + ', historia ' + (i + 1) + ': ' + esc(f[1]) + '"' + (PDF ? '' : ' loading="lazy"') + '></a>'; }).join(''); }).join('') + '</div>']);
-  // Secuencias de historias: una tira que en el celular se desliza de costado y en la compu entra entera
+    '<div class="indice">' + EMB.secuencias.map(function (q, k) {
+      return '<a href="#secuencia-' + (k + 1) + '" data-ir="secuencia-' + (k + 1) + '"><i>' + (k + 1) + '</i><span><b>' + esc(q.titulo) + '</b>' + q.fotos.length + ' historias</span><em aria-hidden="true">↓</em></a>'; }).join('') + '</div>']);
   EMB.secuencias.forEach(function (q, k) {
-    lam('secuencia-' + (k + 1), 'MOFU · Historias de un cliente nuestro', q.titulo, [bloque({ p: q.p }), tira(q)]);
-    var m = window.PRACTICA_HISTORIAS[k];
-    lam('secuencia-' + (k + 1) + '-porque', 'La misma secuencia, por dentro', 'Por qué funciona', [bloque({ ejemplo: 'Qué le pasa al que la mira', filas: m.filas }), bloque({ p: m.p })]);
+    var id = 'secuencia-' + (k + 1);
+    lam(id, 'MOFU · Secuencia ' + (k + 1) + ' de ' + EMB.secuencias.length, q.titulo, [bloque({ p: q.p }), bloque({ cadena: q.fotos.map(function (f) { return f[1]; }) }), bloque({ idea: [q.mira] })]);
+    q.fotos.forEach(function (f, i) {
+      var src = '/roadmap/ejemplos/' + f[0] + '.jpg', ult = i === q.fotos.length - 1;
+      fija(id + '-' + (i + 1), '<figure class="historia"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" width="620" height="1103" alt="Historia ' + (i + 1) + ' de ' + q.fotos.length + ': ' + esc(f[1]) + '"' + (PDF ? '' : ' loading="lazy"') + '></a>' +
+        '<figcaption><p class="kicker">Historia ' + (i + 1) + ' de ' + q.fotos.length + '</p><h2>' + esc(f[1]) + '</h2><p class="bloque">' + esc(f[2]) + '</p></figcaption></figure>', 'lamina--historia', ult ? 'rojo' : 'amarillo');
+    });
   });
-  lam('piden', 'BOFU · Historias de clientes nuestros', EMB.piden.titulo, [bloque({ p: EMB.piden.p }), tira(EMB.piden)], 'rojo');
-  function tira(q) {
-    return '<div class="tira' + (q.fotos.length < 4 ? ' tira--corta' : '') + '" tabindex="0" role="group" aria-label="' + esc(q.titulo) + '">' + q.fotos.map(function (f, i) {
-        var src = '/roadmap/ejemplos/' + f[0] + '.jpg';
-        return '<figure><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" width="620" height="1103" alt="Historia ' + (i + 1) + ': ' + esc(f[1]) + '"' + (PDF ? '' : ' loading="lazy"') + '></a>' +
-          '<figcaption><b>' + (i + 1) + '. ' + esc(f[1]) + '</b>' + esc(f[2]) + '</figcaption></figure>';
-      }).join('') + '</div>';
-  }
   lam('reels', 'Reels', 'Cómo se arma un reel', [bloque({ p: EMB.reels.p }), bloque({ preguntas: EMB.reels.pasos }), '<p class="bloque nota">' + esc(EMB.reels.nota) + '</p>', bloque({ medida: EMB.reels.medida })]);
   lam('historias', 'Historias', 'Una semana de historias', [bloque({ p: EMB.historias.p }),
     '<div class="semana">' + EMB.historias.semana.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span><em data-n="' + esc(String(d[2]).split(/\W/)[0].toLowerCase()) + '">' + esc(d[2]) + '</em></div>'; }).join('') + '</div>',
@@ -330,7 +325,7 @@
     // Una frase o una medida sola en su lámina queda perdida: se trae de la anterior el bloque de arriba (con su título), si entra
     visor.querySelectorAll('.titulo--sigue').forEach(function (cab) {
       var aca = cab.parentNode, antes = aca.parentNode.previousElementSibling, de = antes && antes.firstChild;
-      if (aca.children.length !== 2 || aca.lastElementChild.offsetHeight > 150 || !de) return;
+      if (aca.children.length !== 2 || aca.lastElementChild.offsetHeight > 200 || !de) return;
       var mover = [], x = de.lastElementChild;
       if (x) { mover.push(x); while ((x = x.previousElementSibling) && (/^H\d$/.test(x.tagName) || (x.tagName === 'P' && /:$/.test(x.textContent.trim())))) mover.push(x); }
       if (de.children.length - mover.length < 2 || mover.some(function (m) { return m.tagName === 'HEADER'; })) return;

@@ -325,19 +325,10 @@ window.PRACTICA_IDEA = {
   ],
 };
 
-// ===== Reels e historias: qué le pasa por la cabeza al que los mira =====
+// ===== Reels: qué le pasa por la cabeza al que los mira (las historias están en EMBUDO.secuencias, etapas.js) =====
 window.PRACTICA_REELS = [
   { kicker: 'TOFU · Un reel por dentro', titulo: 'Qué piensa el que recién te ve', color: 'azul', filas: [['Frena', '“Entrenás hace seis meses y te ves igual.” Es lo que pensó ayer frente al espejo.'], ['Se queda', 'Le preguntás cuánto peso usaba cuando arrancó y cuánto usa hoy. Hace la cuenta en su cabeza, y es el mismo.'], ['Entiende', 'Venía pensando que le faltaban ganas, y era que su cuerpo ya se había acostumbrado.'], ['Te escribe', 'En treinta segundos le explicaste algo que en seis meses no le había dicho nadie.']],
     p: 'Nunca le dijiste que sos bueno. Llegó solo a esa conclusión, y por eso se la cree.' },
   { kicker: 'MOFU · Un reel por dentro', titulo: 'Qué piensa el que ya te sigue', color: 'amarillo', filas: [['Frena', '“No tengo tiempo para entrenar.” Se lo dijo a alguien esta misma semana.'], ['Se queda', 'Contás que a tus alumnos les preguntás cuántos días pueden de verdad, y que armás el plan con eso.'], ['Entiende', 'Venía esperando a tener cinco días libres, y podía arrancar con los dos que ya tiene.'], ['Te escribe', 'Vio cómo pensás, y ya se imaginó cómo sería trabajar con vos.']],
     p: 'Le mostraste cómo trabajás sin hablar de tu programa.' },
-];
-// Uno por secuencia de EMBUDO.secuencias, en el mismo orden
-window.PRACTICA_HISTORIAS = [
-  { filas: [['1. Pregunta', 'Contestar es tocar un botón. Pero al elegir “lo postergué”, ya lo admitió.'], ['2. Problema', 'Ve que le pasa a la mayoría, y deja de pensar que es la única.'], ['3. Prueba', 'Son mujeres que estaban como ella. Por primera vez se imagina ahí.'], ['4. Invitación', 'Recién ahora le hablan de empezar. Si era la primera historia, la pasaba.'], ['5. Pedido', 'Le piden una sola palabra, y a esta altura ya tiene ganas de mandarla.']],
-    p: 'Imaginate la quinta sola, sin las otras cuatro. Sería un aviso más.' },
-  { filas: [['1. La frase', 'La lee con su propia voz, porque la dijo esta semana.'], ['2. La prueba', 'Otros padres, con la misma vida que él, entrenan menos de tres horas y progresan. Ya no puede decir que es por el tiempo.'], ['3. El recurso', 'No hace falta convencerlo de nada, quiere ver cómo lo hacen.']],
-    p: 'Nadie le discutió que no tiene tiempo. Le mostraron a alguien igual que él, y cambió de idea solo.' },
-  { filas: [['1. Intriga', 'No entiende de qué estás hablando, y por eso toca para ver la que sigue.'], ['2. Contexto', 'Otras ya lo están haciendo, y siente que se está perdiendo algo.'], ['3. El recurso', 'Lo pide porque venía con ganas desde la primera.']],
-    p: 'Con la guía en la primera historia, hubiera sido un PDF más. Las ganas las puso el orden.' },
 ];

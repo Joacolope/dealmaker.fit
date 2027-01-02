@@ -141,8 +141,20 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 .traba div + div { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); }
 .traba b { display: block; font-size: 15.5px; }
 .traba span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--sec); }
-.grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: calc((var(--alto) - 380px) * .75); }
-.grilla img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linea); }
+
+/* Historias: una por lámina, lo más grande que entra */
+.historia { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.historia img { display: block; width: auto; height: calc(var(--alto) - var(--arriba) - var(--abajo) - 136px); max-width: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 0 0 1px var(--linea); }
+.historia figcaption { width: 100%; min-height: 124px; }
+.historia .kicker { margin: 0 0 4px; }
+.historia h2 { margin: 0; font-size: 23px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.historia .bloque { margin: 5px 0 0; font-size: 16.5px; line-height: 1.38; }
+.indice { display: grid; gap: 8px; }
+.indice a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 13px; padding: 13px 15px; border-radius: 12px; background: var(--caja); color: inherit; text-decoration: none; }
+.indice i { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--acento); color: var(--oscuro); font-style: normal; font-size: 14px; font-weight: 800; }
+.indice span { font-size: 14px; color: var(--sec); }
+.indice b { display: block; font-size: 17px; line-height: 1.25; color: var(--tx); }
+.indice em { font-style: normal; color: var(--acento); }
 
 /* Aire entre bloques: va después de los bloques para ganarle a su margin: 0 */
 .lamina .cuerpo > * + * { margin-top: 14px; }
@@ -264,13 +276,6 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 .posts { display: grid; gap: 8px; }
 .posts:has(.post--img) { grid-template-columns: 1fr 1fr; }
 /* Tira de historias */
-.tira { display: flex; gap: 12px; margin-left: calc(var(--lado) * -1); margin-right: calc(var(--lado) * -1); padding: 2px var(--lado) 6px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.tira::-webkit-scrollbar { display: none; }
-.tira figure { flex: none; width: calc((var(--alto) - 400px) * .5625); min-width: 148px; max-width: 220px; margin: 0; }
-.tira img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linea); }
-.tira figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.35; color: var(--sec); }
-.tira figcaption b { display: block; color: var(--tx); }
-.tira--corta figure { min-width: 158px; }
 .caminos { display: grid; gap: 8px; }
 .camino { padding: 14px 16px; border-radius: 12px; background: var(--caja); }
 .camino b { display: block; margin-bottom: 3px; }
@@ -312,10 +317,13 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
   .emb-cab { font-size: 16px; }
   .emb-cab b { font-size: 22px; }
   .posts { grid-template-columns: 1fr 1fr; }
-  .grilla { grid-template-columns: repeat(6, 1fr); gap: 12px; max-width: calc((var(--alto) - 470px) * 1.69); }
+  .historia { grid-template-columns: auto 1fr; align-items: center; justify-items: start; gap: 44px; }
+  .historia img { height: calc(var(--alto) - var(--arriba) - var(--abajo) - 8px); max-height: 860px; }
+  .historia figcaption { min-height: 0; }
+  .historia h2 { font-size: 44px; }
+  .historia .kicker { margin-bottom: 12px; }
+  .historia .bloque { margin-top: 14px; font-size: 20px; }
   .agendar span { font-size: 15px; }
-  .tira { width: calc(50vw + 310px); max-width: 1100px; margin: 0; padding: 0; gap: 16px; }
-  .tira figure { width: calc((var(--alto) - 480px) * .5625); min-width: 160px; }
 }
 /* Pantallas bajas (celulares chicos, o el celular acostado): todo un punto más chico para que entre */
 @media (max-height: 700px) {
@@ -344,10 +352,6 @@ body.pdf .barra { position: absolute; }
 body.pdf::before { display: none; }
 body.pdf .lamina { background: var(--oscuro) url("/roadmap/humo.jpg") center / cover; overflow: hidden; height: 800px; min-height: 0; break-after: page; }
 body.pdf .lam-pie { display: flex; }
-body.pdf .tira { width: auto; flex-wrap: wrap; overflow: visible; gap: 10px; }
-body.pdf .tira figure { width: 127px; min-width: 0; }
-body.pdf .tira:not(.tira--corta) figure { width: 104px; }
-body.pdf .tira figcaption { font-size: 11.5px; }
 body.pdf .lamina::after { content: ""; position: absolute; top: 18px; left: var(--lado); width: 24px; height: 24px; border-radius: 6px; background: url("/logo.svg") center / cover; }
 body.pdf .barra { display: none; }
 @media print {
