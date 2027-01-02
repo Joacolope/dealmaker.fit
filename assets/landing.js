@@ -95,25 +95,13 @@
   var cal = document.querySelector('iframe[data-src]');
   if (!cal) return;
   var listo = false;
-  // Si la persona ya dejó sus datos en el quiz o en la aplicación (cookie dm_lead), el calendario abre con nombre, email y WhatsApp cargados
-  function precarga() {
-    try {
-      var m = document.cookie.match(/(?:^|;\s*)dm_lead=([^;]*)/);
-      var l = m ? JSON.parse(decodeURIComponent(m[1])) : null;
-      if (!l || !l.n || !l.e) return '';
-      var partes = String(l.n).trim().split(/\s+/);
-      var p = new URLSearchParams();
-      p.set('first_name', partes[0]);
-      if (partes.length > 1) p.set('last_name', partes.slice(1).join(' '));
-      p.set('email', l.e);
-      if (l.t) p.set('phone', '+' + String(l.t).replace(/\D/g, ''));
-      return '?' + p.toString();
-    } catch (e) { return ''; }
-  }
+  // Con el anuncio de origen y, si ya dejó sus datos en el quiz, con nombre, email y WhatsApp cargados (assets/origen.js)
+  var conOrigen = function (u) { return window.dmOrigen ? window.dmOrigen.calendario(u) : u; };
+  document.querySelectorAll('.calendar-fallback a').forEach(function (a) { a.href = conOrigen(a.href); });
   function cargar() {
     if (listo) return;
     listo = true;
-    cal.src = cal.getAttribute('data-src') + precarga();
+    cal.src = conOrigen(cal.getAttribute('data-src'));
     var s = document.createElement('script');
     s.src = 'https://link.msgsndr.com/js/form_embed.js';
     document.body.appendChild(s);

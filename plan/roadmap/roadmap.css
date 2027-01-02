@@ -54,6 +54,8 @@ body.sin-agendar .agendar { opacity: 0; pointer-events: none; transform: transla
 [data-color="rojo"] { --marca: var(--rojo); }
 [data-color="azul"] { --marca: var(--azul); }
 [data-color="amarillo"] { --marca: var(--acento); }
+/* Cada lámina se acomoda sola: medir una no obliga a recalcular las otras */
+.lamina { contain: layout style; }
 .lamina[hidden] { display: none; }
 .cuerpo { zoom: var(--escala); position: relative; flex: none; width: 100%; max-width: 700px; margin: 0 auto; }
 .lam-pie { position: absolute; left: var(--lado); right: var(--lado); bottom: 8px; display: none; justify-content: space-between; font-size: 10px; letter-spacing: .04em; color: var(--sec); }
@@ -511,11 +513,12 @@ body.pdf .nube { --lado-nube: 350px; top: 40px; }
 
 /* Entrada de la portada: el texto sube de a renglón mientras se arma la nube */
 @media (prefers-reduced-motion: no-preference) {
-  body.entrada .lamina--portada .cuerpo > * { animation: sube .8s cubic-bezier(.2, .7, .2, 1) both; }
-  body.entrada .lamina--portada .cuerpo > h1 { animation-delay: .1s; }
-  body.entrada .lamina--portada .cuerpo > .portada-rango { animation-delay: .28s; }
-  body.entrada .lamina--portada .cuerpo > .portada-corto { animation-delay: .38s; }
-  body.entrada .lamina--portada .cuerpo > .portada-en { animation-delay: .48s; }
-  body.entrada .lamina--portada .cuerpo > .baja { animation-delay: .8s; }
+  body.entrada .lamina--portada .cuerpo > * { animation: sube .7s cubic-bezier(.2, .7, .2, 1) both; }
+  /* El título y el texto se leen desde el primer momento: suben, sin aparecer de a poco */
+  body.entrada .lamina--portada .cuerpo > :is(h1, .portada-corto, .portada-en) { animation-name: sube-visible; }
+  body.entrada .lamina--portada .cuerpo > :is(.portada-rango, .portada-corto) { animation-delay: .08s; }
+  body.entrada .lamina--portada .cuerpo > .portada-en { animation-delay: .14s; }
+  body.entrada .lamina--portada .cuerpo > .baja { animation-delay: .5s; }
 }
+@keyframes sube-visible { from { transform: translateY(18px); } }
 @keyframes sube { from { opacity: 0; transform: translateY(18px); } }

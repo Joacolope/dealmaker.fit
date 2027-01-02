@@ -109,16 +109,19 @@
     try { document.cookie = 'dm_lead=' + encodeURIComponent(JSON.stringify(l)) + '; Path=/; Max-Age=2592000; SameSite=Lax; Secure' + dominio; } catch (e) {}
   }
 
+  // Anuncio de origen: el de la dirección o, si llegó antes y volvió, el guardado (assets/origen.js)
+  function origen() { return (window.dmOrigen && window.dmOrigen.leer()) || {}; }
+
   // Lo que viaja en los dos envíos (parcial y completo): contacto y de dónde vino la visita
   function base() {
-    var q = new URLSearchParams(location.search);
+    var o = origen();
     return {
       nombre: contacto.nombre, email: contacto.email, instagram: contacto.ig,
       telefono: contacto.telefono, pais: contacto.pais, codigo_pais: contacto.codigo_pais, zona_horaria: zona,
-      utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
-      utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '',
-      utm_term: q.get('utm_term') || '', utm_id: q.get('utm_id') || '',
-      fbclid: q.get('fbclid') || '', pagina: location.href, website: form.elements.website.value
+      utm_source: o.utm_source || '', utm_medium: o.utm_medium || '',
+      utm_campaign: o.utm_campaign || '', utm_content: o.utm_content || '',
+      utm_term: o.utm_term || '', utm_id: o.utm_id || '',
+      fbclid: o.fbclid || '', pagina: location.href, website: form.elements.website.value
     };
   }
 
@@ -155,7 +158,7 @@
       ejerce: respuestas.facturacion === 'nada' ? 'no' : 'si', profesion: respuestas.profesion, facturacion: respuestas.facturacion,
       bottleneck: respuestas.bottleneck, modalidad: respuestas.modalidad, horas: respuestas.horas,
       asesorados: respuestas.asesorados, contenido: respuestas.contenido,
-      fbp: cookie('_fbp'), fbc: cookie('_fbc'),
+      fbp: cookie('_fbp'), fbc: cookie('_fbc') || (origen().fbclid ? 'fb.1.' + origen().t + '.' + origen().fbclid : ''),
       test_event_code: q.get('test_event_code') || '',
       // Permiso de cookies (assets/aviso.js): con 'no' o 'pendiente' el servidor no manda el Lead a Meta
       cookies: (window.dmCookies && window.dmCookies.estado) || cookie('dm_cookies') || (/^Europe\//.test(zona) ? 'pendiente' : '')
@@ -188,7 +191,7 @@
           if (j.evento && j.evento.id && window.dmMeta && window.dmMeta.pixel) window.dmMeta.pixel(j.evento.nombre, j.evento.id, j.evento.custom);
           var destino = 'de=plan&' + datosLink;
           ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'].forEach(function (k) {
-            if (q.get(k)) destino += '&' + k + '=' + encodeURIComponent(q.get(k));
+            if (origen()[k]) destino += '&' + k + '=' + encodeURIComponent(origen()[k]);
           });
           try { sessionStorage.setItem('dm_de_plan', datosLink); } catch (err) {}
           // En plan.dealmakerconsulting.com la landing es el dominio principal. En la vista previa de Vercel se sale del
