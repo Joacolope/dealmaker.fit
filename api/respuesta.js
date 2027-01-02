@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
       pie = '\n\nAdjuntos (los links vencen pronto):\n' + ((a && a.data) || []).map(x => linea(x.filename || 'archivo', 120) + ': ' + x.download_url).join('\n');
     }
     const cuerpo = {
-      from: 'Respuestas DealMaker <' + casilla + '>',
+      from: remitente,
       to: [destino],
       reply_to: responder,
       subject: linea(m.subject, 200) || 'Respuesta sin asunto',
